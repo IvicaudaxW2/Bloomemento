@@ -1,4 +1,4 @@
-// Bloomemento 1.0.0 offline interaction probe. Synthetic titles only.
+// Bloomemento 1.0.1 offline interaction probe. Synthetic titles only.
 // Microsoft Playwright Core (Apache-2.0) https://github.com/microsoft/playwright
 const fs=require('node:fs'),{chromium}=require('playwright-core'),{pathToFileURL}=require('node:url')
 const {body}=require('../build/source-graph.cjs'),mode=process.argv[2]||'trial'
@@ -20,7 +20,7 @@ window.reloadData=()=>{view.ui.close();view.data=structuredClone(window.latest);
 </script></body></html>`)
 ;(async()=>{
  const b=await chromium.launch(),p=await b.newPage({viewport:{width:1100,height:800},reducedMotion:'reduce'})
- const r={host:'1.0.0 / mocked Obsidian UI / local in-memory / synthetic data',network:[],errors:[]}
+ const r={host:'1.0.1 / mocked Obsidian UI / local in-memory / synthetic data',network:[],errors:[]}
  const log=()=>fs.writeFileSync('.build/clues-'+mode+'.json',JSON.stringify(r,null,2))
  try{
  p.setDefaultTimeout(2700)

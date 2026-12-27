@@ -8,7 +8,7 @@
 
 **支持 5 个平台**　哔哩哔哩 · 网易 LOFTER · 小红书 · X（原 Twitter） · Archive of Our Own（AO3）
 
-[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [安装](#安装) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](../README.md)
+[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [安装](#安装) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](../README.md)
 
 ## 打开收藏
 
@@ -52,7 +52,7 @@
 
 ## 安装
 
-1. 在[发布页](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.0)的 Assets 下载 `Bloomemento-1.0.0.zip`。同页提供 `SHA256SUMS.txt` 供校验。
+1. 在[发布页](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.1)的 Assets 下载 `Bloomemento-1.0.1.zip`。同页提供 `SHA256SUMS.txt` 供校验。
 2. 解压，把整个 `xinshangshenghua` 文件夹放进库的 `.obsidian/plugins/`。
 3. 重载 Obsidian，在「第三方插件」启用心上生花。[打开收藏](#打开收藏)
 

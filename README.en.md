@@ -8,7 +8,7 @@ You tapped the little heart and kept scrolling. Years later, you’re digging th
 
 **5 supported platforms**　Bilibili · NetEase LOFTER · Xiaohongshu (RedNote) · X (formerly Twitter) · Archive of Our Own (AO3)
 
-[Download 1.0.0](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [Install](#installation) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](docs/SETTINGS.en.md#picgo) · [简体中文](docs/README.zh-CN.md)
+[Download 1.0.1](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [Install](#installation) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](docs/SETTINGS.en.md#picgo) · [简体中文](docs/README.zh-CN.md)
 
 ## Open your collection
 
@@ -52,7 +52,7 @@ See which creators you discovered through each title and how many of their works
 
 ## Installation
 
-1. Download `Bloomemento-1.0.0.zip` from [Release assets](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.0). Use `SHA256SUMS.txt` there to verify the download.
+1. Download `Bloomemento-1.0.1.zip` from [Release assets](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.1). Use `SHA256SUMS.txt` there to verify the download.
 2. Extract it and copy the entire `xinshangshenghua` folder into your vault’s `.obsidian/plugins/`.
 3. Reload Obsidian and enable Bloomemento in Community plugins. [Open your collection](#open-your-collection)
 
