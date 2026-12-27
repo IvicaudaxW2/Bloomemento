@@ -1,0 +1,98 @@
+/* 心上生花 · 本地收藏和录入页共用卡面，沿用 slim-folio.html 的平台色和图文方向。 */
+.cv-app .cv-fans{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:17px}
+.cv-app .cv-fans button.cv-fan.pf-card,.pf-add .pf-card{padding:0;display:block;position:relative;max-width:435px;width:100%;height:auto;text-align:left;border:0;border-radius:14px;overflow:hidden;background:none;box-shadow:0 2px 6px #263e3210,0 8px 22px #192e2610;container-type:inline-size}
+.cv-app .cv-fans button.cv-fan.pf-card:hover{box-shadow:0 4px 8px #1e392b13,0 10px 24px #204a3621}
+.pf-card,.pf-add,.cv-story[data-skin]{--pf-tone:#426f64;--pf-white:#fff;--pf-soft:#566562;--pf-light:#dae1de}
+:is(.pf-card,.cv-story)[data-skin=bili]{--pf-tone:#dc3d78;--pf-light:#f6d5e0}
+:is(.pf-card,.cv-story)[data-skin=red]{--pf-tone:#e42740;--pf-light:#f6dbdb}
+:is(.pf-card,.cv-story)[data-skin=lof]{--pf-tone:#007e74;--pf-light:#d4ede9}
+:is(.pf-card,.cv-story)[data-skin=ao]{--pf-tone:#900;--pf-light:#e4cccc}
+:is(.pf-card,.cv-story)[data-skin=tw]{--pf-tone:#131518}
+.pf-card *,.pf-add *{box-sizing:border-box}
+.pf-card .pf-sheet{display:grid;grid-template-columns:minmax(0,1fr) 40%;grid-template-areas:'head art' 'copy art' 'feet art';grid-template-rows:auto 1fr auto;min-height:164px;background:white;color:#1c2526;line-height:1.45;font:14px/1.48 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;white-space:normal;word-break:normal;overflow-wrap:anywhere;position:relative;isolation:isolate;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--pf-light)}
+.pf-card .pf-sheet.pf-empty{grid-template-columns:1fr;grid-template-areas:'head' 'copy' 'feet'}
+.pf-line,.pf-base,.pf-source{display:flex;align-items:center;gap:7px;min-width:0}
+.pf-line{grid-area:head;justify-content:space-between;margin:15px 15px 0}
+.pf-card .pf-kind{font-size:11px;color:var(--pf-soft);white-space:nowrap;letter-spacing:0}
+.pf-source .pf-name{font:650 12px/1.25 'Microsoft YaHei UI',sans-serif;white-space:nowrap;letter-spacing:0}
+.pf-source img.pf-logo{display:block;width:22px;height:22px;border-radius:6px;object-fit:cover}
+.pf-card .pf-copy{grid-area:copy;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:10px 15px;gap:4px}
+.pf-card .pf-title{font-size:clamp(15px,4.7cqw,18px);font-weight:650;line-height:1.45;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pf-author,.pf-summary,.pf-note{font-size:12px;color:var(--pf-soft);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pf-author{-webkit-line-clamp:1}
+.pf-note{margin-top:3px;font-size:12px}
+.pf-card .pf-base{grid-area:feet;margin:0 15px 14px;gap:8px;font-size:11px;color:var(--pf-soft)}
+.pf-rank{display:inline-block;font:15px/1.2 'Segoe UI Symbol',sans-serif;letter-spacing:1px;color:transparent;background:linear-gradient(to right,var(--pf-tone) var(--fill),var(--pf-light) var(--fill));-webkit-background-clip:text;background-clip:text;white-space:nowrap}
+.pf-card .pf-image{grid-area:art;display:block;position:relative;overflow:hidden;align-self:stretch;background:var(--pf-light)}
+.pf-card .pf-image img.pf-cover{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;margin:0;border:0;border-radius:0}
+.pf-play{position:absolute;bottom:9px;left:9px;width:26px;height:26px;display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;background:#0005}
+.pf-play:after{content:'';border-block:5px solid transparent;border-left:8px solid white;margin-left:2px}
+.pf-card[data-skin=tw] .pf-sheet{color:#fafafa;background:#111316;--pf-tone:#f0f3f5;--pf-soft:#b0b8bf;--pf-light:#464a51;grid-template-columns:minmax(0,1fr) 41%;box-shadow:none}
+.pf-card[data-skin=tw] .pf-image{border-radius:0 13px 13px 0;mask-image:linear-gradient(90deg,transparent 0,#000 22%);margin-left:-13px;z-index:-1}
+.pf-card[data-skin=tw] .pf-author{order:-1;color:#c0c6ce;font:12px/1.35 'Segoe UI',sans-serif}
+.pf-card[data-skin=tw] .pf-name,.cv-story[data-skin=tw] .pf-name{font:21px/1 'Segoe UI Symbol','Segoe UI',sans-serif}
+:is(.pf-card,.cv-story)[data-skin=tw] .pf-name{font-size:0}
+:is(.pf-card,.cv-story)[data-skin=tw] .pf-name:after{content:'𝕏';font:22px/1 'Cambria Math','Segoe UI Symbol',sans-serif}
+.pf-card[data-skin=bili] .pf-sheet{grid-template-columns:39% minmax(0,1fr);grid-template-areas:'art head' 'art copy' 'art feet';background:linear-gradient(155deg,#fff 55%,#fff0f5)}
+.pf-card[data-skin=bili] .pf-image{margin:11px 0 11px 11px;border-radius:8px}
+.pf-card[data-skin=bili] .pf-image:after{content:'';position:absolute;inset:auto 0 0;height:4px;background:#fb7299}
+.pf-card[data-skin=bili] .pf-author{color:#994566}
+.pf-card[data-skin=bili] .pf-author:before{content:'UP';font:bold 9px Arial;border:1px solid #ec6998;color:#cf426e;border-radius:3px;margin-right:5px;padding:0 2px}
+.pf-card[data-skin=red] .pf-sheet{grid-template-columns:minmax(0,1fr) 39%;background:#fff}
+.pf-card[data-skin=red] .pf-image{margin:8px 8px 8px 0;border-radius:9px}
+.pf-card[data-skin=red] .pf-value:before{content:'♥';margin-right:4px;color:#ed2947}
+.pf-card[data-skin=red] .pf-title{font-weight:700}
+.pf-card[data-skin=lof] .pf-sheet{grid-template-areas:'head head' 'copy art' 'feet art';grid-template-columns:minmax(0,1fr) 29%;background:linear-gradient(180deg,#fff 66%,#f2fbf9)}
+.pf-card[data-skin=lof] .pf-image{margin:9px 14px 14px 0;border-radius:5px}
+.pf-card[data-skin=lof] .pf-logo,.cv-story[data-skin=lof] .pf-logo{border-radius:50%}
+.pf-card[data-skin=lof] .pf-name{letter-spacing:.08em;font-weight:800}
+.pf-card[data-skin=lof] .pf-summary{border-left:2px solid #08a396;padding-left:7px;color:#375a56}
+.pf-card[data-skin=lof] .pf-kind{color:#087d74;padding:2px 7px;border-radius:7px;background:#e6f6f2}
+.pf-card[data-skin=lof] .pf-title{font-family:SimSun,serif;font-size:18px}
+.pf-card[data-skin=ao] .pf-sheet{grid-template-columns:26% minmax(0,1fr);grid-template-areas:'head head' 'art copy' 'art feet';background:#fffdf9}
+.pf-card[data-skin=ao] .pf-line{background:#900;color:white;margin:0;padding:7px 15px}
+.pf-card[data-skin=ao] .pf-kind{color:#fff}
+:is(.pf-card,.cv-story)[data-skin=ao] .pf-name{font:700 19px/1 Georgia,serif;letter-spacing:-.03em}
+.pf-card[data-skin=ao] .pf-name:after{content:'   Archive of Our Own';font:12px/1 Georgia,serif;white-space:pre}
+.pf-card[data-skin=ao] .pf-title{color:#870f16;font:600 17px/1.4 Georgia,SimSun,serif}
+.pf-card[data-skin=ao] .pf-author{font:italic 13px/1.4 Georgia,SimSun,serif}
+.pf-card[data-skin=ao] .pf-image{margin:13px 0 14px 14px;border:3px solid white;box-shadow:0 0 0 1px #cfbcb5}
+.pf-card[data-skin=ao] .pf-base{border-top:1px dotted #b39995;padding-top:7px}
+.pf-card[data-skin] .pf-sheet.pf-empty{grid-template-columns:1fr;grid-template-areas:'head' 'copy' 'feet'}
+.cv-story[data-skin] .pf-source{color:var(--pf-tone)}
+.cv-story[data-skin] .xc-byline{border-bottom:1px solid var(--pf-light);padding-bottom:10px}
+.cv-story[data-skin=ao] h2{color:#900;font-family:Georgia,SimSun,serif}
+.cv-story[data-skin=lof] .xp-summary{border-color:#009b8e}
+.modal.pf-add.xf-modal{width:min(94vw,842px)}
+.pf-add .pf-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:26px}
+.pf-add .pf-pair{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px}
+.pf-add .pf-right{background:#ebf1ea;border-radius:14px;padding:20px;align-self:start;display:grid;gap:16px;justify-items:stretch;min-width:0}
+.pf-add .pf-tabs,.pf-add .pf-art-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pf-add .pf-tabs{margin:0 0 15px}
+.pf-add .pf-tabs .pf-tab{color:#385446;background:transparent;box-shadow:none;cursor:pointer;border:1px solid #cfddd4;border-radius:16px;padding:0 11px;height:30px;font-size:13px}
+.pf-add .pf-tabs .pf-tab[aria-pressed=true]{color:white;background:#386658;border-color:#386658}
+.pf-add .pf-right .xp-grade{margin:0}
+.pf-add .pf-right .xf-help{margin:0}
+.pf-add .pf-right .pf-art-tools{justify-content:center}
+.pf-add .pf-art-tools button.xs-plain{background:#fff;border-radius:16px;padding:0 14px;height:30px}
+.pf-add .pf-fields .xs-field{margin:0 0 10px}
+.pf-add .pf-fields .xs-field textarea{min-height:44px}
+.pf-add .xs-hint:empty{display:none}
+.pf-add .xs-actions{margin-top:10px}
+@container(max-width:290px){
+.pf-card .pf-line,.pf-card .pf-base{margin-inline:11px}
+.pf-card .pf-copy{padding-inline:11px}
+.pf-card .pf-name{font-size:11px}
+.pf-card .pf-kind{font-size:10px}
+}
+@media(max-width:760px){.pf-add .pf-layout{grid-template-columns:1fr}.pf-add .pf-right{padding:12px}.pf-add .pf-card{margin:auto}}
+
+/* 限定在平台卡片内，避免库主题的加粗文字色覆盖暗底标题。 */
+body .pf-card[data-skin] .pf-sheet .pf-copy strong.pf-title{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+body .pf-card[data-skin=ao] .pf-sheet .pf-copy strong.pf-title{color:#870f16!important}
+.pf-add .pf-fields .xs-field textarea{background:#fffefa!important;color:#233c34;border-radius:9px;border:1px solid #d6e0d9;padding:8px 10px}
+.pf-add .pf-fields .xs-field textarea:focus{border-color:#508071}
+.pf-add .pf-right .xp-grade{justify-content:center;gap:12px}
+.pf-add .pf-right .xp-stars span{background-image:linear-gradient(to right,#b8753c var(--lit,0%),#a5b8af var(--lit,0%))}
+.pf-add .pf-right .xf-help{text-align:center}
+.pf-card .pf-image[hidden]{display:none}

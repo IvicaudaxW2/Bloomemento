@@ -1,0 +1,13 @@
+{
+  "name": "xinshangshenghua",
+  "version": "1.0.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "scripts": {
+    "build": "node build-desktop.cjs",
+    "test": "npm run build && node verify-assets.cjs && node local-test.cjs && node check.cjs && node qa087.cjs && node --test qa-language.cjs find-origin-test.cjs import-origin-test.cjs year-origin-test.cjs link-key.test.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,78 @@
+// Offline Chromium fixture using Microsoft Playwright Core (Apache-2.0), see SOURCES.md.
+// The file picker and default application are test doubles. No real vault or local media.
+const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium}=require('playwright-core')
+require('./layout-qa.cjs')
+;(async()=>{
+ const b=await chromium.launch()
+ try{
+  const p=await b.newPage({viewport:{width:1080,height:820}}),errors=[]
+  p.setDefaultTimeout(3500)
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+  await p.route('**/*',r=>{errors.push('unexpected network');return r.abort()})
+  await p.setContent(fs.readFileSync('layout-qa.html','utf8'))
+  await p.evaluate(()=>{
+   flow.close();xsSetLanguage('zh')
+   let seq=0
+   if(!crypto.randomUUID)crypto.randomUUID=()=>String(++seq).padStart(36,'0')
+   const paths=new Map(),calls=[]
+   const app={loadLocalStorage:k=>paths.get(k),saveLocalStorage:(k,v)=>v?paths.set(k,v):paths.delete(k)}
+   Object.assign(xsElectron,{webUtils:{getPathForFile:f=>'/fiction/'+f.name},shell:{openPath:async path=>{calls.push(path);return ''}}})
+   Object.assign(xsNodePath,{sep:'/',isAbsolute:s=>s.startsWith('/'),extname:s=>s.slice(s.lastIndexOf('.')),basename:s=>s.split('/').pop(),parse:s=>({name:s.split('/').pop().split('.')[0]})})
+   Object.assign(xsFiles,{realpath:async s=>s,lstat:async()=>({isFile:()=>true})})
+   const v={...testView,app,applyData:async data=>{collectionCheck(data);v.data=data}}
+   Object.assign(v.data.works[0],{title:'月台以北',medium:'小说'})
+   const open=()=>new CardAdd(v,v.data.works[0]).open()
+   const root=document.createElement('main')
+   function show(){
+    root.style.height='100vh';document.body.replaceChildren(root)
+    v.ui=shelfUI(root,v.data,()=>'',async s=>{window.saved=s},{view:v,isSource:sourceLink,add:open,original:()=>{}})
+    v.ui.navigate('one')
+   }
+   window.fx={v,show,calls,paths,open}
+   open()
+  })
+  const file=async name=>p.locator('.xs-file-field input').last().setInputFiles({name,mimeType:'text/plain',buffer:Buffer.from('demo')})
+  const click=name=>p.getByRole('button',{name,exact:true}).last().click()
+  await file('雪停以前.epub')
+  assert.equal(await p.locator('[data-field=kind]').inputValue(),'小说')
+  assert.equal(await p.locator('[data-field=title]').inputValue(),'雪停以前')
+  await p.locator('[data-field=author]').fill('小满')
+  await p.locator('[data-field=summary]').fill('错过末班车的那天，他们终于把话说完了。')
+  await p.locator('.modal').screenshot({path:'../link-file.png'})
+  await click('存入收藏')
+  await p.waitForFunction(()=>fx.v.data.works[0].items.length===1)
+  await p.evaluate(()=>fx.show())
+  assert(!JSON.stringify(await p.evaluate(()=>fx.v.data)).includes('/fiction/'))
+  await p.locator('.xs-file-jump').click()
+  assert.deepEqual(await p.evaluate(()=>fx.calls),['/fiction/雪停以前.epub'])
+  assert.equal(await p.locator('.cv-dialog[open]').count(),0)
+  await p.locator('.cv-fan').first().click()
+  await click('编辑卡片')
+  await p.locator('.xf-edit input[aria-label="原帖链接"]').fill('https://archiveofourown.org/works/123456')
+  await file('随笔.txt')
+  await p.locator('.xf-edit .cv-done').click()
+  await p.locator('.cv-footer .xs-file-open').click()
+  assert.equal(await p.locator('.cv-footer a').count(),1)
+  assert.equal(await p.evaluate(()=>fx.calls.at(-1)),'/fiction/随笔.txt')
+  assert.equal(await p.evaluate(()=>fx.paths.size),1)
+  assert(!(await p.evaluate(()=>window.saved)).includes('/fiction/'))
+  await p.locator('.cv-dialog').screenshot({path:'../open-file.png'})
+  await p.evaluate(()=>{xsFiles.lstat=async()=>{throw Error('missing')}})
+  await p.locator('.cv-footer .xs-file-open').click()
+  assert.match(await p.locator('.xs-file-issue').innerText(),/文件已移动/)
+  assert.equal(await p.evaluate(()=>fx.calls.length),2)
+  await click('编辑卡片')
+  await click('取消关联')
+  await p.locator('.xf-edit .cv-done').click()
+  assert.equal(await p.locator('.cv-footer .xs-file-open').count(),0)
+  assert.equal(await p.evaluate(()=>fx.paths.size),0)
+  assert.equal(await p.locator('.cv-footer a').count(),1)
+  await p.evaluate(()=>{document.querySelector('.cv-dialog').close();new OriginalForm(fx.v,null,fx.v.data.works[0]).open()})
+  assert.equal(await p.locator('[data-field=medium]').inputValue(),'小说')
+  await p.locator('[data-field=medium]').selectOption('游戏')
+  await click('保存')
+  await p.waitForFunction(()=>fx.v.data.works[0].medium==='游戏')
+  assert.deepEqual(errors,[])
+  console.log('PASS local add, inferred title/type, open once, edit and relink, web link coexistence, device-only path, missing file, unlink, original type, no requests')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,95 @@
+.bp-dialog:has(.bp-tray:not([hidden])) .bp-state.bp-activity{display:block;min-height:1.6em}
+.bp-dialog:has(.bp-tray:not([hidden])) .bp-note{min-height:1.6em;overflow-wrap:anywhere}
+.xf-modal.modal .modal-content{scrollbar-gutter:stable;overflow-anchor:none}
+.xf-modal.modal input[type=checkbox],.xf-modal.modal .xf-tick,.xf-modal.modal .bp-candidate,.xf-modal.modal .xf-row{transition:none!important;animation:none!important}
+.xf-modal.modal .xf-foot button,.xf-modal.modal .xf-foot-label{font-variant-numeric:tabular-nums}
+.xf-modal.xp-share .xp-check{min-height:56px;margin:6px 0}
+.xf-modal.xp-share .xp-nav{flex-wrap:nowrap;gap:12px}
+.xf-modal.xp-share .xp-nav span{min-width:50px;font-variant-numeric:tabular-nums}
+.xf-modal .xp-preview{display:block;width:min(100%,36vh);height:auto;aspect-ratio:3/4;background:#e6eee8;margin:auto;border-radius:10px;box-shadow:0 3px 14px #14382912}
+.xf-modal .xp-preview.has-photo{touch-action:none;cursor:grab}
+.xf-modal .xp-preview.has-photo:active{cursor:grabbing}
+.xf-modal .xp-crop,.xf-modal .sm-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#416559}
+.xf-modal .xp-crop{max-width:320px;margin:0 auto 6px}
+.xf-modal .xp-crop input[type=range]{width:auto;min-width:52px;flex:1;accent-color:#447368}
+.xf-modal .xp-crop button,.xf-modal .xp-nav button,.xf-modal .sm-box button.xs-plain{padding:6px 14px;min-height:32px;border:1px solid #c9ddd1;background:#f1f6ef;border-radius:13px}
+.xf-modal .sm-box{margin:8px 0 14px;padding:10px 12px;border-radius:13px;background:#eef4ee;color:#30574b}
+.xf-modal .sm-note{font-size:12px;color:#496b60;margin:5px 0 0;overflow-wrap:anywhere;line-height:1.55}
+.xf-modal .sm-grid:not(:empty){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin:12px 0;max-height:34vh;overflow:auto;align-items:start}
+.xf-modal .sm-grid button.sm-cover{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;white-space:normal;height:auto;width:100%;border-radius:11px;padding:6px;background:#fffefa;text-align:left;overflow:hidden;box-shadow:none;border:1px solid #d5e0d9;color:#244a40}
+.xf-modal .sm-grid button.sm-cover:hover{border-color:#447368;background:#fafff7}
+.xf-modal .sm-cover span{display:grid;place-items:center;aspect-ratio:3/4;background:#e6eeea;color:#356859;font-size:13px;border-radius:6px}
+.xf-modal .sm-cover img{aspect-ratio:3/4;object-fit:contain;background:#e3eae4;border-radius:6px;width:100%;display:block}
+.xf-modal .sm-cover :is(strong,small){font-size:12px;line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.xf-modal .sm-cover small{font-size:11px;color:#5f796e}
+.sm-box webview.sm-guest{position:fixed;left:16px;top:16px;width:1150px!important;height:910px!important;transform-origin:top left;transform:scale(.015);pointer-events:none;opacity:.001}
+.xf-modal .sm-box [hidden]{display:none!important}
+/* Sharing uses the same paper and button hierarchy as the collection editor.
+   Obsidian styling reference https://docs.obsidian.md/Reference/CSS%20variables/About%20styling */
+.xp-share.modal{border-radius:14px;background:#fffdf8;color:#284a42;--xp-line:#d8e0d9;--xp-muted:#536c62;--xp-ink:#254e44}
+.xp-share.modal .modal-content{container:xp-paper / inline-size;padding:0 24px;scroll-padding-bottom:84px;scrollbar-gutter:stable both-edges}
+.xp-share.modal .xs-header{margin:0 0 17px;padding:20px 34px 15px 0;background:none;gap:14px;border-bottom:1px solid var(--xp-line);flex-wrap:wrap}
+.xp-share.modal .xs-header h2{display:flex;align-items:center;font-size:21px;color:var(--xp-ink)}
+.xp-share.modal .xs-header h2::before{content:'';width:5px;height:20px;border-inline:1px solid #b39b74;transform:skewX(-16deg);margin:0 10px 0 2px}
+.xp-share.modal .xs-header span,.xp-share.modal .xf-help{color:var(--xp-muted);font-size:12px;line-height:1.55}
+.xp-share.modal .xp-album{gap:28px;grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);margin:0}
+.xp-share.modal .xp-pick-head{display:flex;align-items:baseline;gap:8px;justify-content:space-between;margin-bottom:4px}
+.xp-share.modal .xp-pick-head strong{color:var(--xp-ink);font:600 18px/1.45 'Songti SC',SimSun,serif;overflow-wrap:anywhere;letter-spacing:.4px}
+.xp-share.modal .xp-pick-head span{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;color:var(--xp-muted)}
+.xp-share.modal .xp-list{max-height:clamp(166px,21vh,224px);border-color:var(--xp-line);margin:10px 0 14px;scroll-padding-block:3px}
+.xp-share.modal .xp-album .xf-tick{margin:4px 0 0;padding:5px 3px;align-items:center;min-height:32px;gap:9px;cursor:pointer}
+.xp-share.modal .xp-list .xf-tick{margin:0;padding:7px 4px;gap:10px}
+.xp-share.modal .xp-list .xf-tick+.xf-tick{border-top:1px solid #e8ebe6}
+.xp-share.modal .xp-album .xf-tick:is(:hover,:focus-within){background:#f0f4ee}
+.xp-share.modal .xp-album input[type=checkbox]{accent-color:#386658;width:16px;height:16px;min-height:16px;margin:0;cursor:pointer}
+.xp-share.modal .xp-item{min-width:0;flex:1}
+.xp-share.modal .xp-name{display:block;color:#223f37;font-size:14px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+.xp-share.modal .xp-item small,.xp-share.modal .xp-score{display:block;font-weight:400;font-size:12px;color:var(--xp-muted);line-height:1.5}
+.xp-share.modal .xp-score{font-variant-numeric:tabular-nums;color:#765033;flex-shrink:0;max-width:28%}
+.xp-share.modal .xp-album .xs-field{margin:0;font-size:13px;text-align:start}
+.xp-share.modal .xp-album .xs-field>span{font-size:13px;color:var(--xp-ink);font-weight:550;margin-bottom:5px}
+.xp-share.modal .xp-tags{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.xp-share.modal .xp-tags .xs-field{flex:1 1 124px}
+.xp-share.modal .xp-album :is(input[type=text],textarea){box-shadow:none;background:#fffefa;color:#263f39;border:1px solid #c7d4cb;border-radius:6px;min-height:36px;padding:6px 9px;font:14px/1.55 var(--font-interface,'Microsoft YaHei',sans-serif)}
+.xp-share.modal .xp-album textarea{box-sizing:border-box;width:100%;margin:0;min-height:92px;height:clamp(114px,17vh,190px);resize:vertical;display:block;font-size:13px;line-height:1.6}
+.xp-share.modal .xp-album textarea:read-only{background:#f5f5ee}
+.xp-share.modal .xp-stage{display:flex;flex-direction:column;align-items:center}
+.xp-share.modal .xp-preview{width:min(100%,36vh);border-radius:5px;margin:0;box-shadow:0 2px 6px #24382714,0 0 0 1px #d5e0d7}
+.xp-share.modal .xp-nav{gap:8px;max-width:100%;margin:10px 0;flex-wrap:wrap}
+.xp-share.modal .xp-nav span{min-width:53px;color:#425650}
+.xp-share.modal .xp-crop{width:100%;gap:8px;max-width:min(100%,36vh);margin-bottom:5px;flex-wrap:wrap}
+.xp-share.modal .xp-crop input{margin:0;min-height:18px}
+.xp-share.modal .xp-framing{width:100%}
+.xp-share.modal .xp-framing.xp-unavailable{visibility:hidden}
+.xp-share.modal .xp-compose{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:29px;font-size:13px;font-weight:550;margin-bottom:3px;color:var(--xp-ink)}
+.xp-share.modal .xp-compose>span{flex-shrink:0}
+.xp-share.modal .xp-restore[hidden]{display:none!important}
+.xp-share.modal .xp-check{background:transparent;padding:0;border:0;min-height:1.5em;margin:9px 0;color:var(--xp-muted);font-size:12px}
+.xp-share.modal .xs-actions{margin-top:0;background:#fffdf8;padding:12px 0 14px;border-top:1px solid var(--xp-line);gap:8px}
+.xp-share.modal .xp-restore{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;color:#68472a;font-size:12px;line-height:1.5;margin:0}
+.xp-share.modal :is(.xp-album,.xs-actions) button{padding:7px 13px;font:500 13px/1.45 var(--font-interface,'Microsoft YaHei',sans-serif);height:auto;min-height:36px;border-radius:6px;border:1px solid #c7d4cb;background:#fffefb;box-shadow:none;color:#275247;cursor:pointer;white-space:normal;overflow-wrap:anywhere;max-width:100%;transition:none;transform:none}
+.xp-share.modal .xp-album .xp-remember{background:#e8f1eb;border-color:#bbcfc5;font-weight:550;min-inline-size:6.4em}
+.xp-share.modal .xp-album .xp-remember:disabled{color:#3b6257;opacity:1;background:#f2f6f1;border-color:#dbe4dc}
+.xp-share.modal .xp-album :is(.xp-nav,.xp-crop) button{min-height:32px;padding:5px 10px}
+.xp-share.modal .xp-restore button{font-size:12px;font-weight:550;text-align:end;text-decoration:underline;text-underline-offset:3px;min-height:28px;padding:2px 0;border:none;background:none}
+.xp-share.modal .xs-actions button{min-width:68px;font-weight:550;padding:8px 14px}
+.xp-share.modal .xs-actions button.mod-cta{border-color:transparent;background:#315f54!important;color:#fff!important}
+.xp-share.modal .xs-actions button.xs-plain{margin-inline-end:auto;background:transparent;box-shadow:none}
+.xp-share.modal button:disabled{cursor:default;opacity:.62}
+.xp-share.modal :is(.xp-album,.xs-actions) button:not(:disabled):hover{background:#eaf2eb;border-color:#8eac9f}
+.xp-share.modal .xs-actions button.mod-cta:not(:disabled):hover{background:#244e42!important}
+.xp-share.modal :is(button,input,textarea,select):focus-visible{outline:2px solid #336456;outline-offset:2px}
+.xp-share.modal .xp-list input:focus-visible{outline-offset:1px}
+@container xp-paper (max-width:600px){
+ .xp-share.modal .xp-album{display:block}
+ .xp-share.modal .xp-stage{margin-top:18px}
+ .xp-share.modal .xp-framing.xp-unavailable{display:none}
+ .xp-share.modal .xs-header{padding-block:14px;gap:6px}
+ .xp-share.modal .xs-actions button{padding:7px 10px;min-width:50px}
+}
+@media (max-width:520px){
+ .xp-share.modal .modal-content{padding-inline:14px;scrollbar-gutter:auto}
+ .xp-share.modal .xs-header{gap:2px 12px}
+ .xp-share.modal .xs-header h2{font-size:18px}
+ .xp-share.modal .xp-pick-head strong{font-size:16px}
+}

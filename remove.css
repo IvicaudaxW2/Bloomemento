@@ -1,0 +1,52 @@
+.cv-app .cv-delete-tools,.cv-app .cv-ask-actions,.cv-app .cv-event,.cv-app .cv-removed{display:flex;align-items:center;gap:15px}
+.cv-app .cv-delete-tools:has(>button[hidden]:only-child),.cv-app .cv-removed[hidden],.cv-app .cv-ask:not([open]){display:none!important}
+.cv-app button.cv-remove,.cv-app button.cv-recent{flex-shrink:0;white-space:nowrap;font-size:14px;line-height:24px;padding:5px 0;color:#a14949}
+.cv-app button.cv-remove:hover,.cv-app button.cv-recent:hover{text-decoration:underline;text-underline-offset:4px;color:#963838}
+.cv-app button.cv-recent{color:#4a6a64;font-size:13px}
+.cv-app button.cv-remove-selected,.cv-app button.cv-confirm,.cv-app button.cv-neutral,.cv-app button.cv-recover{background:#ffefeb;color:#963f42;border-radius:20px;line-height:20px;padding:6px 15px;font-size:13px;white-space:nowrap}
+.cv-app button.cv-confirm,.cv-app button.cv-remove-selected:not(:disabled):hover,.cv-app button.cv-confirm:hover{background:#a2484a;color:#fff}
+.cv-app button.cv-neutral,.cv-app button.cv-recover{background:#e8f0ea;color:#355951}
+.cv-app button.cv-neutral:hover,.cv-app button.cv-recover:hover{background:#dcece3;color:#254d42}
+.cv-batch-works .cv-remove-selected{margin-left:auto}
+.cv-app .cv-batch.cv-batch-works{margin-top:14px}
+.cv-app .cv-batch-works:not([hidden])+.cv-books{margin-top:18px}
+.cv-app .cv-picking .cv-tick{right:-6px;top:-6px;border-color:#759a8d;background:#fff}
+.cv-app .cv-picking [aria-pressed=true] .cv-tick{background:#456d65;border-color:white;color:white}
+.cv-app .cv-picking [aria-pressed=true] .cv-tick svg{opacity:1}
+.cv-app .cv-picking [aria-pressed=true]{outline:2px solid #578270;outline-offset:3px}
+.cv-app .cv-picking .cv-movie:is(:hover,:focus-visible){transform:none}
+.cv-app .cv-footer .cv-remove{margin-left:auto;margin-right:8px;font-size:13px}
+.cv-app dialog.cv-ask{position:fixed;inset:0;height:fit-content!important;width:min(410px,92vw);max-height:86vh;margin:auto;padding:25px;border:1px solid #dfe5dc;box-shadow:0 12px 54px #23373148;overflow:auto;background:#fffef9;color:#334d49;border-radius:13px}
+.cv-ask::backdrop{background:#20352f66;backdrop-filter:blur(4px)}
+.cv-app .cv-ask h2{color:#2c4f46;font:700 21px/1.35 var(--serif);margin-bottom:15px}
+.cv-app .cv-delete-list{font:500 15px/1.55 var(--sans);max-height:26vh;overflow:auto;overflow-wrap:anywhere;margin-bottom:12px}
+.cv-app .cv-delete-list p{padding:4px 10px;border-left:2px solid #95aea2;background:#eff4ed9c}
+.cv-app .cv-warning,.cv-app .cv-hint,.cv-app .cv-write-error{font-size:13px;line-height:1.75;color:#51645f}
+.cv-app .cv-write-error:not(:empty){padding:6px 0 12px;color:#983b42}
+.cv-ask-actions{margin-top:20px;justify-content:flex-end}
+.cv-app .cv-ask-actions button{font-size:14px;min-width:80px;padding:9px 18px}
+.cv-event{justify-content:space-between;border-top:1px solid #e3ebe5;padding:12px 0}
+.cv-log{font:13px/1.6 var(--sans);overflow-wrap:anywhere}
+.cv-log strong,.cv-log span{display:block}
+.cv-log span{color:#596e68}
+.cv-app .cv-removed{position:absolute;z-index:5;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#294e47;color:white;padding:7px 12px 7px 19px;border-radius:28px;box-shadow:0 4px 14px #263d3436;font-size:14px}
+.cv-app .cv-removed button.cv-undo{color:#fff3c9}
+.cv-app .cv-removed button.cv-icon:hover{background:#fff2;color:white}
+.cv-app:has(.cv-removed:not([hidden])) .cv-page{padding-bottom:72px}
+@container(max-width:770px){.cv-app .cv-library .cv-shelf-head{gap:10px}.cv-app .cv-delete-tools{gap:12px}.cv-app .cv-library .cv-shelf-title{display:block}}
+@container(max-width:550px){
+ .cv-app .cv-library .cv-shelf-head{display:grid;grid-template-columns:1fr auto;grid-template-areas:'labels tools' 'views views';gap:9px}
+ .cv-app .cv-library .cv-line{display:none}
+ .cv-app .cv-library .cv-shelf-title{grid-area:labels}
+ .cv-app .cv-delete-tools{grid-area:tools}
+ .cv-app .cv-views{grid-area:views;justify-self:start}
+ .cv-app .cv-batch:not(.cv-batch-works){display:grid;grid-template-columns:repeat(3,1fr)}
+ .cv-app .cv-batch:not(.cv-batch-works)[hidden]{display:none}
+ .cv-app .cv-batch:not(.cv-batch-works) .cv-remove-selected{grid-row:1;grid-column:3}
+ .cv-app .cv-shelf-head .cv-remove,.cv-app .cv-shelf-head .cv-manager{font-size:13px}
+ .cv-app .cv-inside .cv-logo{width:90px}
+ .cv-app .cv-inside .cv-return,.cv-app .cv-inside .cv-remove{font-size:13px}
+ .cv-app .cv-chosen{text-align:center;margin:0}
+ .cv-app .cv-footer .cv-remove{margin-right:0}
+ .cv-app .cv-footer button.cv-done{padding:9px 19px}
+}

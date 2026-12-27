@@ -1,0 +1,60 @@
+/* 分类栏和批量管理沿用小红书版 folio-organize.css 的层级。 */
+.cv-app .cv-collection .cv-shelf-head{margin:19px 0 4px;gap:14px}
+.cv-app .cv-filterbar,.cv-app .cv-categories,.cv-app .cv-kind,.cv-app .cv-picker,.cv-app .cv-batch,.cv-app .cv-note{display:flex;align-items:center}
+.cv-app .cv-batch[hidden],.cv-app .cv-note[hidden]{display:none}
+.cv-app button.cv-manager,.cv-app button.cv-all,.cv-app button.cv-undo,.cv-app button.cv-back-all{font-size:14px;color:#37685f;padding:5px 1px;font-weight:550;white-space:nowrap}
+.cv-app button.cv-manager:hover,.cv-app button.cv-all:hover,.cv-app button.cv-undo:hover,.cv-app button.cv-back-all:hover{text-decoration:underline;text-underline-offset:4px}
+.cv-app .cv-filterbar{justify-content:space-between;gap:15px;margin-bottom:16px;border-bottom:1px solid #79988b57}
+.cv-categories{gap:clamp(12px,3.8cqw,38px)}
+.cv-app button.cv-filter{gap:7px;line-height:24px;padding:8px 3px 11px;color:#526b66;position:relative;font-size:15px;border-radius:0}
+.cv-app .cv-filter small{font:13px/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.cv-app button.cv-filter[aria-pressed=true]{color:#28594e;font-weight:700}
+.cv-app button.cv-filter[aria-pressed=true]::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:3px;background:#568473}
+.cv-app .cv-filter:not([aria-pressed=true]):hover{color:#1e4d44}
+.cv-app .cv-find{border:0;border-radius:0;padding:0 6px 0 10px;height:33px;background:transparent;gap:6px;max-width:39%;margin-bottom:4px;border-left:1px solid #789c8e66}
+.cv-app .cv-find:focus-within{background:#ffffff80;border-color:#45796b}
+.cv-app .cv-find input[type=search]{height:32px;width:min(16cqw,151px);font-size:13px}
+.cv-app .cv-find svg{width:16px;height:16px}
+.cv-app .cv-kind{position:absolute;bottom:9px;left:10px;gap:4px;border-radius:5px;padding:4px 8px;background:#142725b8;color:#fffef5;font-size:12px;line-height:1.25;backdrop-filter:blur(4px)}
+.cv-app .cv-kind svg{width:14px;height:14px}
+.cv-app .cv-fans .cv-empty{text-align:center;padding:35px 0 60px;font-size:14px}
+.cv-app .cv-empty .cv-back-all{margin-left:17px}
+.cv-app .cv-picker{gap:7px;margin-bottom:17px;flex-wrap:wrap}
+.cv-picker .cv-label{margin-right:5px}
+.cv-app button.cv-assign{border:1px solid #b8cdc5;color:#456a64;background:#fffef99c;line-height:20px;font-size:13px;padding:4px 12px;border-radius:16px}
+.cv-app button.cv-assign[aria-pressed=true],.cv-app button.cv-assign:not(:disabled):hover{background:#527c71;color:white;border-color:#527c71}
+.cv-app .cv-batch{margin:-3px 0 14px;padding:8px 13px;border:1px solid #bed3c9;border-radius:9px;background:#fbfffaaa;gap:10px;flex-wrap:wrap}
+.cv-chosen,.cv-to{font-size:13px;color:#45665d}
+.cv-to{margin-left:auto}
+.cv-app .cv-note{margin-top:-2px;margin-bottom:12px;gap:16px;font-size:13px;color:#436b61}
+.cv-app .cv-note button.cv-icon{margin-left:auto;width:24px;height:24px}
+.cv-app .cv-managing button.cv-fan[aria-pressed=true]{outline:3px solid #548275;outline-offset:1px}
+.cv-tick{position:absolute;right:10px;top:10px;height:23px;width:23px;border:1.5px solid white;border-radius:50%;box-shadow:0 1px 5px #142c2c51;display:grid;place-items:center;background:#fffcfae0}
+.cv-app .cv-tick svg{opacity:0}
+.cv-app .cv-fan[aria-pressed=true] .cv-tick{background:#3f7768;color:white}
+.cv-app .cv-fan[aria-pressed=true] .cv-tick svg{opacity:1;stroke-width:2.5}
+.cv-app .cv-story h2{margin:10px 0 15px}
+.cv-app .cv-story .cv-rating{margin-bottom:14px}
+.cv-app .cv-story .cv-footer{padding-top:16px}
+.cv-app .cv-collection .cv-box{width:min(100%,440px,61vh)}
+.cv-app .cv-collection .cv-name{margin:0 auto 13px}
+.cv-app .cv-fan-text{min-height:77px}
+.cv-app .cv-fan-line{padding-top:6px}
+@media(min-width:761px) and (max-height:700px){.cv-app .cv-bar.cv-inside{padding-top:5px}.cv-inside .cv-logo{width:102px}.cv-app .cv-collection .cv-box{width:min(94%,56vh)}.cv-app .cv-collection .cv-shelf-head{margin-top:12px}.cv-app .cv-fans{padding-bottom:10px}}
+@container(max-width:640px){
+ .cv-app .cv-filterbar{flex-wrap:wrap;gap:8px;border-bottom:0;margin-bottom:12px}
+ .cv-app .cv-categories{gap:0;justify-content:space-between;width:100%;border-bottom:1px solid #79988b57}
+ .cv-app button.cv-filter{font-size:14px;padding:6px 4px;gap:6px}
+ .cv-app .cv-find{width:100%;max-width:none;margin:0;padding-left:4px;border:0;border-bottom:1px solid #77988544}
+ .cv-app .cv-find input[type=search]{flex:1}
+ .cv-app .cv-batch{gap:7px;padding:6px 8px}
+ .cv-app .cv-batch button.cv-assign{padding:3px 8px;font-size:12px}
+ .cv-to{display:none}.cv-chosen{margin-right:auto}.cv-app .cv-collection .cv-box{width:min(100%,424px)}
+ .cv-app .cv-kind{padding:3px 6px;bottom:6px;left:6px}
+}
+@media(max-width:475px){
+ .cv-app .cv-picker{gap:5px;margin-bottom:12px}.cv-app .cv-picker button.cv-assign{padding:3px 10px}
+ .cv-app .cv-story h2{font-size:19px;margin:6px 0 11px}.cv-app .cv-picker .cv-label{margin-right:3px}
+ .cv-app .cv-story .cv-input{height:88px}.cv-app .cv-story{padding:14px 18px}
+}
+@media(prefers-reduced-motion:reduce){.cv-app .cv-inlay{animation:none!important}}

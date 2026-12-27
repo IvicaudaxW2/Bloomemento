@@ -1,0 +1,22 @@
+.xs-file-field{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0;padding:10px 12px;border:1px dashed var(--background-modifier-border,#becfc8);border-radius:12px}
+.xs-file-field>[hidden],.cv-app .cv-footer button.xs-file-link[hidden],.cv-app .xs-file-issue:empty{display:none!important}
+.xs-file-field>span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xs-file-field>small,.cv-app .xs-file-issue{flex-basis:100%;font-size:12px;color:var(--text-muted,#527369);overflow-wrap:anywhere}
+.xs-file-field button.xs-file-pick,.cv-app .cv-footer button:is(.xs-file-open,.xs-file-link){font:inherit;font-weight:600;min-height:38px;height:auto;white-space:normal;border-radius:10px;padding:6px 12px;background:var(--background-modifier-hover,#e2f0ec);color:var(--text-accent,#28604e);cursor:pointer}
+.cv-app .cv-footer:has(.xs-file-link){flex-wrap:wrap;gap:8px}
+.xs-file-field button.xs-file-path-toggle{min-height:32px;height:auto;font-size:13px;font-weight:500;cursor:pointer;background:transparent;box-shadow:none;padding:4px 6px;color:var(--text-accent,#28604e);text-decoration:underline;text-underline-offset:3px}
+.xs-file-field .xs-file-path{flex:1 1 100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;direction:ltr;text-align:left;font:12px/1.6 var(--font-monospace,monospace);padding:6px 9px;border-radius:6px;background:var(--background-secondary,#edf2ee);color:var(--text-normal,#26473e)}
+.xs-file-field:focus-within{border-color:var(--interactive-accent,#55796c);border-style:solid}
+.xs-file-field button.xs-file-pick:focus{outline:2px solid currentColor;outline-offset:2px}
+.cv-app .xs-file-issue{order:10;color:var(--text-error,#934740)}
+.xs-file-host{grid-column:1/-1;min-width:0}
+
+.cv-app .pf-card .pf-base:has(:is(.xs-file-jump,.xs-file-relink)){flex-wrap:wrap;gap:4px 6px}
+.cv-app .pf-card :is(.xs-file-jump,.xs-file-relink){cursor:pointer;font-weight:650;font-size:12px;padding:4px 6px;border:1px solid currentColor;border-radius:8px;line-height:1.35;margin-inline-start:auto}
+.cv-app .pf-card :is(.xs-file-jump,.xs-file-relink):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* Keep the action inside compact stacked cards without covering the title or serial. */
+.cv-app .xd-deck .pf-sheet:has(.xs-file-jump,.xs-file-relink) .pf-title{-webkit-line-clamp:1}
+.cv-app .xd-deck .pf-sheet:has(.xs-file-jump,.xs-file-relink) .pf-base{margin-block-end:6px;row-gap:2px}
+.cv-app .xd-deck .pf-card :is(.xs-file-jump,.xs-file-relink){padding-block:2px}
+.cv-app .xd-deck .pf-card[data-skin=ao] .pf-sheet:has(.xs-file-jump,.xs-file-relink) .pf-line{margin-top:0}
+.cv-app .xd-deck .pf-card[data-skin=ao] .pf-sheet:has(.xs-file-jump,.xs-file-relink) .pf-base{padding-top:3px}

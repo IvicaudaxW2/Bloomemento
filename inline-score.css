@@ -1,0 +1,12 @@
+.cv-app .pf-card .pf-rank.xr-rate{display:inline-flex;flex:0 1 105px;min-width:76px;max-width:105px;align-items:center;height:25px;margin:-4px 0;letter-spacing:0;cursor:pointer;background:none;user-select:none;touch-action:manipulation}
+.cv-app .pf-rank.xr-rate>span{display:inline-block;width:20%;text-align:center;line-height:25px;font-size:18px;color:transparent;background:linear-gradient(to right,var(--pf-tone) var(--lit),var(--pf-light) var(--lit));background-clip:text;-webkit-background-clip:text}
+.cv-app .pf-rank.xr-rate.xr-preview>span{--pf-tone:#c5853d}
+.cv-app .pf-rank.xr-rate:focus-visible{outline:2px solid #6fb194;outline-offset:2px;border-radius:4px}
+.cv-app .cv-batch button.xs-share-many{background:#356458;color:#fff;min-height:34px;padding:5px 12px;border-radius:10px;font:600 14px/1.3 var(--sans);white-space:nowrap}
+.cv-app .cv-batch button.xs-share-many:not(:disabled):hover{background:#264b40;color:white}
+.cv-app .pf-card .pf-value{white-space:nowrap}
+.cv-app .cv-batch .cv-to{margin-left:0}
+.cv-app .sf-dock .cv-batch{column-gap:8px}
+.cv-app .cv-fans{overflow-anchor:none}
+body>.xs-follow-card{box-sizing:border-box;margin:0;font:600 14px/1.35 "Microsoft YaHei UI",sans-serif;transform-origin:top left;pointer-events:none!important;z-index:2147483645}
+body>.xs-follow-card *{pointer-events:none!important}
