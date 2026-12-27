@@ -8,7 +8,7 @@
 
 **第一次安装**　选择 Releases → Assets 下的 `Bloomemento-1.0.0.zip`。解压整份插件文件夹，按[安装说明](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.0/README.md#安装)启用。
 
-**从试用版更新**　先[导出备份到库外](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.0/STORAGE.md)。停用插件，只替换 `main.js`、`manifest.json` 和 `styles.css`，保留原来的收藏、封面和设置。文件校验值见 `SHA256SUMS.txt`。
+**从试用版更新**　先[导出备份到库外](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.0/docs/STORAGE.md)。停用插件，只替换 `main.js`、`manifest.json` 和 `styles.css`，保留原来的收藏、封面和设置。文件校验值见 `SHA256SUMS.txt`。
 
 ## English
 

@@ -2,7 +2,7 @@
 
 [返回 README](../README.md) · [English](SETTINGS.en.md)
 
-点 Obsidian 左下角的齿轮，在左栏「第三方插件」下选择 **Bloomemento · 心上生花**。如果列表很长，在设置里搜 `Bloomemento`。
+点 Obsidian 左下角的齿轮，在左栏「第三方插件」下选择 **Bloomemento**。如果列表很长，在设置里搜 `Bloomemento`。
 
 ![插件设置入口](settings.png)
 

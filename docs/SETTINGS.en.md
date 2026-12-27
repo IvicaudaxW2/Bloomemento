@@ -2,7 +2,7 @@
 
 [Back to README](../README.en.md) · [简体中文](STORAGE.md)
 
-Click the gear in the lower left of Obsidian. Under Community plugins, choose **Bloomemento · 心上生花**, or search for `Bloomemento` in Settings.
+Click the gear in the lower left of Obsidian. Under Community plugins, choose **Bloomemento**, or search for `Bloomemento` in Settings.
 
 ![Settings search in the Chinese interface](settings.png)
 

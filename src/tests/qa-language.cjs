@@ -44,8 +44,11 @@ test('Every locale offers localized actions including restore, import and sort',
 test('Desktop name and existing plugin ID',()=>{
  const manifest=require('../../manifest.json')
  assert.equal(manifest.id,'xinshangshenghua')
- assert.match(manifest.name,/Bloomemento/)
- assert.match(manifest.name,/心上生花/)
+ // Obsidian directory name rules https://docs.obsidian.md/Reference/Manifest#name
+ assert.equal(manifest.name,'Bloomemento')
+ const app=host('zh')
+ app.xsSetLanguage('zh')
+ assert.equal(app.xt('心上生花'),'心上生花')
 })
 test('Common actions stay aligned when translators edit a row',()=>{
  const app=host('en')
