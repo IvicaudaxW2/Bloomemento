@@ -53,4 +53,27 @@ async function test(){
   await fs.rmdir(dir)
  }
 }
-test().catch(e=>{console.error(e);process.exitCode=1})
+
+async function testPicCleanup(){
+ const run = async({busy=0,sendFails=false,collision=false}={})=>{
+   const notes=[],removed=[]
+   const driver={
+    mkdtemp:async p=>p+'sample',
+    open:async(_file,flags,mode)=>{assert.equal(flags,'wx');assert.equal(mode,0o600);if(collision)throw Object.assign(Error('occupied'),{code:'EEXIST'});return {writeFile:async()=>{},close:async()=>{}}},
+    unlink:async file=>{removed.push(file);if(busy-->0)throw Object.assign(Error('busy'),{code:'EBUSY'})},
+    rmdir:async()=>{if(collision||busy>=0)throw Object.assign(Error('directory not empty'),{code:'ENOTEMPTY'})}
+   }
+   const mock = new Function('xsFiles','xsNodePath','xsOs','uid','format','Notice','xt','window',
+    require('../build/source-graph.cjs').body('cos.js')+
+    '\npicReady=async()=>true;checkPic=async()=>true;sendPicGo=async()=>'+(sendFails?' {throw Error("upload failed")}':' "ok"')+';return cloudPicture')(
+      driver,path,os,()=>'sample',()=>'png',class{constructor(m){notes.push(m)}},k=>k,{setTimeout})
+   const result=await mock({bytes:Buffer.from('test')},{}).catch(e=>e.message)
+   return [result,removed.length,notes.length]
+ }
+ assert.deepEqual(await run({busy:1}),['ok',2,0])
+ assert.deepEqual(await run({busy:4}),['ok',3,1])
+ assert.deepEqual(await run({busy:4,sendFails:true}),['upload failed',3,1])
+ assert.deepEqual(await run({collision:true}),['occupied',0,1])
+ console.log('PASS PicGo cleanup, busy file, persistent failure, preserved upload status, protected existing file')
+}
+test().then(testPicCleanup).catch(e=>{console.error(e);process.exitCode=1})

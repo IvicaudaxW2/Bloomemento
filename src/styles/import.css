@@ -1,8 +1,8 @@
 /* 只隐藏原有收藏的封面目录，不隐藏任何其他笔记或修改原图。 */
 
-.cv-app button.xf-link,.cv-app button.xf-adjust{border-radius:24px!important;padding:0 15px!important;color:#305d54!important;background:#f8faf2ad!important;box-shadow:inset 0 0 0 1px #27524826!important;font:500 14px/1.5 inherit;height:38px;white-space:nowrap;cursor:pointer}
-.cv-app button.xf-gear,.cv-app button.xf-adjust{background:transparent!important;box-shadow:none!important;padding:0 5px!important;font-size:13px}
-.cv-app button.xf-link:hover,.cv-app button.xf-adjust:hover{background:#e2eee8!important}
+.cv-app button.xf-link,.cv-app button.xf-adjust{border-radius:24px;padding:0 15px;color:#305d54;background:#f8faf2ad;box-shadow:inset 0 0 0 1px #27524826;font:500 14px/1.5 inherit;height:38px;white-space:nowrap;cursor:pointer}
+.cv-app button.xf-gear,.cv-app button.xf-adjust{background:transparent;box-shadow:none;padding:0 5px;font-size:13px}
+.cv-app button.xf-link:hover,.cv-app button.xf-adjust:hover{background:#e2eee8}
 .cv-app .xf-edit{display:flex;gap:6px;flex-wrap:wrap}
 .cv-app .xf-edit input,.cv-app .xf-edit select{width:100%;border:1px solid #ccd8cd;background:#fffef8;color:#344d45;height:32px}
 .xf-modal.modal{--xf:#315f54;--xf-b:#d3e2d9;--xf-muted:#626e67;background:#fafbf6;color:#253f36;border-radius:20px;max-height:91vh;width:min(94vw,530px)}
@@ -15,7 +15,7 @@
 .xf-modal .xf-form .xs-field{margin:0}
 .xf-modal .xf-form input,.xf-modal .xf-form select,.xf-modal .xf-form button{height:39px}
 .xf-modal :is(input[type=text],select){background-color:#fffefa;color:#304d44;box-shadow:0 0 0 1px #d9e3da;border:none;border-radius:8px;min-width:0}
-.xf-modal .mod-cta{background:#37695d!important;color:#fffefa!important;border-radius:20px;font-weight:550;padding:0 18px}
+.xf-modal .mod-cta{background:#37695d;color:#fffefa;border-radius:20px;font-weight:550;padding:0 18px}
 .xf-modal .xs-plain,.xf-modal .xs-actions button:not(.mod-cta),.xf-modal .xf-foot button:not(.mod-cta){color:var(--xf);background:#f5f8f2;box-shadow:inset 0 0 0 1px #d5e2d7;border-radius:20px}
 .xf-modal :is(.xf-top,.xf-opt,.xf-foot,.xf-bulk,.xf-reason,.xf-tick){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .xf-modal :is(.xf-top,.xf-opt,.xf-bulk){margin:12px 0}
@@ -48,7 +48,7 @@
 @container(max-width:800px){.cv-app .cv-toptools{justify-content:end;flex-wrap:wrap;gap:7px}.cv-app .cv-toptools .cv-search input[type=search]{width:118px}.cv-app .cv-toptools .xf-link{height:32px;font-size:12px}}
 @media(max-width:700px){.xf-modal .xf-form{grid-template-columns:1fr 112px}.xf-modal .xf-form .xs-field:first-child{grid-column:span 2}.xf-modal .xf-row{grid-template-columns:20px 65px 1fr}.xf-modal .xf-row select:first-of-type{grid-column:2/4}.xf-modal .xf-row select:last-of-type{grid-column:3}.xf-modal .xf-photo{width:65px}}
 
-.xf-modal [hidden]{display:none!important}
+.xf-modal [hidden]{display:none}
 .xf-modal .xf-section .xf-form{margin:12px 0}
 
 .xf-modal .xf-temp-web{display:flex;width:100%;height:clamp(230px,42vh,510px);background:white;border:1px solid var(--xf-b);border-radius:12px;overflow:hidden}
@@ -57,11 +57,11 @@
 
 .xf-modal .xf-warning{padding:10px 15px;border:1px solid #e8ceae;border-radius:12px;background:#fff5e6;color:#7a4229;font-size:13px;line-height:1.55;margin-top:8px}
 .xf-modal .xf-warning .xf-tick{margin-top:7px}
-.xf-modal .xf-section:has(.xf-auto:not([hidden])) .xf-temp-web{height:clamp(180px,32vh,480px)}
+.xf-modal .xf-section .xf-auto-frame .xf-temp-web{height:clamp(180px,32vh,480px)}
 .xf-modal details.xf-help button{margin:4px 6px 6px 0}
 .xf-modal .xf-section .xf-auto .xf-side{max-width:300px}
 
-.xf-session-settings [hidden]{display:none!important}
+.xf-session-settings [hidden]{display:none}
 .xf-preferences button{margin:4px 8px 6px 0}
 .xf-preferences h4{margin-top:20px}
 .xf-preferences summary{cursor:pointer}

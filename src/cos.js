@@ -1,6 +1,7 @@
 import { uid } from './desktop.js'
 import { xsFiles, xsHttp, xsNet, xsNodePath, xsOs } from './imports.js'
-import { format, https } from './legacy.js'
+import { format, https, Notice } from './legacy.js'
+import { xt } from './locale.js'
 import { xsAllowed, xsGuardConnection, xsNeedAccess } from './preferences.js'
 // Molunerfinn / PicGo Server 2.4.1 https://picgo.github.io/PicGo-Doc/zh/guide/advance.html
 // Tencent COS https://cloud.tencent.com/document/product/436/74373
@@ -95,21 +96,37 @@ function checkPic(link,bytes){
    xsGuardConnection(req);req.on('error',fail);req.on('timeout',()=>req.destroy(Error('timeout')))
  })
 }
+// Only remove the file created by this request. A scanner can briefly hold it on Windows.
+async function xsPicCleanup(remove){
+ for(let attempt=0;attempt<3;attempt++){
+   try{await remove();return true}
+   catch(e){
+     if(e?.code==='ENOENT')return true
+     if(attempt===2||!['EBUSY','EPERM','EACCES'].includes(e?.code))return false
+     await new Promise(resolve=>window.setTimeout(resolve,80*(attempt+1)))
+   }
+ }
+ return false
+}
 async function cloudPicture(photo,{host,port}){
  const os=xsOs,path=xsNodePath,fs=xsFiles
  const {bytes}=photo,ext=format(bytes)
  if(bytes.length>4194304)throw Error('size')
  if(!await picReady(port))throw Error('offline')
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'xsh-pic-'))
- const file=path.join(dir,uid()+'.'+ext)
+ let file
  try{
-   await fs.writeFile(file,bytes,{flag:'wx'})
+   const target=path.join(dir,uid()+'.'+ext)
+   const handle=await fs.open(target,'wx',0o600)
+   file=target
+   try{await handle.writeFile(bytes)}finally{await handle.close()}
    const url=await sendPicGo(file,host,port)
    try{await checkPic(url,bytes)}catch{const e=Error('readback');e.candidate=url;throw e}
    return url
  }finally{
-   await fs.unlink(file).catch(()=>{})
-   await fs.rmdir(dir).catch(()=>{})
+   const cleaned=!file||await xsPicCleanup(()=>fs.unlink(file))
+   const empty=await xsPicCleanup(()=>fs.rmdir(dir))
+   if(!cleaned||!empty)new Notice(xt('无法清理 PicGo 临时文件夹。请关闭占用图片的程序，再检查系统临时目录中的文件夹。')+' '+path.basename(dir),13000)
  }
 }
 function goodLocal(file){return typeof file==='string'&&/^[\w-]+\.(?:webp|jpg|png)$/.test(file)}

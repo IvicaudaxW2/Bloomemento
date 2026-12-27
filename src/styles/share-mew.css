@@ -1,7 +1,7 @@
-.bp-dialog:has(.bp-tray:not([hidden])) .bp-state.bp-activity{display:block;min-height:1.6em}
-.bp-dialog:has(.bp-tray:not([hidden])) .bp-note{min-height:1.6em;overflow-wrap:anywhere}
+.bp-dialog.bp-tray-open .bp-state.bp-activity{display:block;min-height:1.6em}
+.bp-dialog.bp-tray-open .bp-note{min-height:1.6em;overflow-wrap:anywhere}
 .xf-modal.modal .modal-content{scrollbar-gutter:stable;overflow-anchor:none}
-.xf-modal.modal input[type=checkbox],.xf-modal.modal .xf-tick,.xf-modal.modal .bp-candidate,.xf-modal.modal .xf-row{transition:none!important;animation:none!important}
+.xf-modal.modal input[type=checkbox],.xf-modal.modal .xf-tick,.xf-modal.modal .bp-candidate,.xf-modal.modal .xf-row{transition:none;animation:none}
 .xf-modal.modal .xf-foot button,.xf-modal.modal .xf-foot-label{font-variant-numeric:tabular-nums}
 .xf-modal.xp-share .xp-check{min-height:56px;margin:6px 0}
 .xf-modal.xp-share .xp-nav{flex-wrap:nowrap;gap:12px}
@@ -22,8 +22,8 @@
 .xf-modal .sm-cover img{aspect-ratio:3/4;object-fit:contain;background:#e3eae4;border-radius:6px;width:100%;display:block}
 .xf-modal .sm-cover :is(strong,small){font-size:12px;line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .xf-modal .sm-cover small{font-size:11px;color:#5f796e}
-.sm-box webview.sm-guest{position:fixed;left:16px;top:16px;width:1150px!important;height:910px!important;transform-origin:top left;transform:scale(.015);pointer-events:none;opacity:.001}
-.xf-modal .sm-box [hidden]{display:none!important}
+.sm-box .sm-guest{position:fixed;left:16px;top:16px;width:1150px;height:910px;transform-origin:top left;transform:scale(.015);pointer-events:none;opacity:.001}
+.xf-modal .sm-box [hidden]{display:none}
 /* Sharing uses the same paper and button hierarchy as the collection editor.
    Obsidian styling reference https://docs.obsidian.md/Reference/CSS%20variables/About%20styling */
 .xp-share.modal{border-radius:14px;background:#fffdf8;color:#284a42;--xp-line:#d8e0d9;--xp-muted:#536c62;--xp-ink:#254e44}
@@ -63,7 +63,7 @@
 .xp-share.modal .xp-framing.xp-unavailable{visibility:hidden}
 .xp-share.modal .xp-compose{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:29px;font-size:13px;font-weight:550;margin-bottom:3px;color:var(--xp-ink)}
 .xp-share.modal .xp-compose>span{flex-shrink:0}
-.xp-share.modal .xp-restore[hidden]{display:none!important}
+.xp-share.modal .xp-restore[hidden]{display:none}
 .xp-share.modal .xp-check{background:transparent;padding:0;border:0;min-height:1.5em;margin:9px 0;color:var(--xp-muted);font-size:12px}
 .xp-share.modal .xs-actions{margin-top:0;background:#fffdf8;padding:12px 0 14px;border-top:1px solid var(--xp-line);gap:8px}
 .xp-share.modal .xp-restore{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;color:#68472a;font-size:12px;line-height:1.5;margin:0}
@@ -73,11 +73,11 @@
 .xp-share.modal .xp-album :is(.xp-nav,.xp-crop) button{min-height:32px;padding:5px 10px}
 .xp-share.modal .xp-restore button{font-size:12px;font-weight:550;text-align:end;text-decoration:underline;text-underline-offset:3px;min-height:28px;padding:2px 0;border:none;background:none}
 .xp-share.modal .xs-actions button{min-width:68px;font-weight:550;padding:8px 14px}
-.xp-share.modal .xs-actions button.mod-cta{border-color:transparent;background:#315f54!important;color:#fff!important}
+.xp-share.modal .xs-actions button.mod-cta{border-color:transparent;background:#315f54;color:#fff}
 .xp-share.modal .xs-actions button.xs-plain{margin-inline-end:auto;background:transparent;box-shadow:none}
 .xp-share.modal button:disabled{cursor:default;opacity:.62}
 .xp-share.modal :is(.xp-album,.xs-actions) button:not(:disabled):hover{background:#eaf2eb;border-color:#8eac9f}
-.xp-share.modal .xs-actions button.mod-cta:not(:disabled):hover{background:#244e42!important}
+.xp-share.modal .xs-actions button.mod-cta:not(:disabled):hover{background:#244e42}
 .xp-share.modal :is(button,input,textarea,select):focus-visible{outline:2px solid #336456;outline-offset:2px}
 .xp-share.modal .xp-list input:focus-visible{outline-offset:1px}
 @container xp-paper (max-width:600px){

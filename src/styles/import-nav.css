@@ -1,7 +1,7 @@
 /* 心上生花 · 导入窗口，限本插件，不改 Obsidian 的其他窗口 */
 .modal.xin-dialog.xf-modal{background:#fcfcf8;border-radius:20px;padding:0;color:#25493f;width:min(94vw,514px);--xin-ink:#21483f;--xin-rule:#d9e3da;--xin-muted:#526b61;--xin-paper:#fcfcf8;--xin-serif:"Songti SC","STSong","SimSun",serif}
 .modal.xin-dialog.xf-modal.xf-wide{width:min(94vw,850px)}
-.modal.xin-dialog .modal-content{padding:0 24px 24px;color:var(--xin-ink);scrollbar-width:thin}
+.modal.xin-dialog .modal-content{padding:0 24px 24px;color:var(--xin-ink)}
 .modal.xin-dialog .modal-close-button{position:absolute;top:17px;right:17px;width:32px;height:32px;display:grid;place-items:center;color:#567268;border-radius:50%;font:21px/1 Arial}
 .xin-dialog .xin-bar{display:flex;align-items:center;gap:10px;min-height:70px;padding-right:37px}
 .xin-dialog .xin-bar h2{flex:1;margin:0;font:600 22px/1.35 var(--xin-serif);color:var(--xin-ink);letter-spacing:.03em}
@@ -16,7 +16,8 @@
 .xin-dialog .xin-bar button.xin-confirm{width:auto;color:#8e402f;font-size:13px;padding:0 8px}
 .xin-dialog .xin-confirm:before{display:none}
 .xin-dialog .xin-menu{border:1px solid var(--xin-rule);border-radius:14px;background:#fff;position:relative}
-.xin-dialog .xin-menu button.xin-choice{display:grid;grid-template-columns:74px minmax(0,1fr) 12px;align-items:center;gap:18px;text-align:left;width:100%;height:auto;min-height:105px;border-radius:14px 14px 0 0;padding:16px 21px;white-space:normal;transition:background .16s ease}
+.xin-dialog .xin-menu button.xin-choice{display:grid;grid-template-columns:74px minmax(0,1fr) 12px;align-items:center;gap:18px;text-align:left;width:100%;height:auto;min-height:105px;border-radius:14px 14px 0 0;padding:16px 21px;white-space:normal}
+@media(prefers-reduced-motion:no-preference){.xin-dialog .xin-menu button.xin-choice{transition:background .16s ease}}
 .xin-dialog .xin-menu button.xin-choice+button.xin-choice{border-top:1px dashed #c9d8cd;border-radius:0 0 14px 14px}
 .xin-dialog .xin-menu:before,.xin-dialog .xin-menu:after{content:'';height:14px;width:7px;position:absolute;z-index:1;pointer-events:none;top:calc(50% - 7px);left:-1px;border-radius:0 10px 10px 0;background:var(--xin-paper);border:1px solid var(--xin-rule);border-left:none}
 .xin-dialog .xin-menu:after{left:auto;right:-1px;transform:rotate(180deg)}
@@ -29,7 +30,8 @@
 .xin-dialog .xin-art i{position:absolute;display:block;box-sizing:border-box}
 .xin-dialog .xin-base{inset:14px 4px 6px;border-radius:5px;background:#80b8a5;border:1px solid #679f8c}
 .xin-dialog .xin-base:before{content:'';position:absolute;top:-6px;left:-1px;width:27px;height:8px;border-radius:5px 5px 0 0;background:#80b8a5}
-.xin-dialog .xin-page{inset:7px 10px 12px 12px;transform:rotate(10deg);border:1px solid #c0cdbb;background:linear-gradient(90deg,transparent 11%,#97b5a8 11% 70%,transparent 70%) 0 7px/100% 2px no-repeat,linear-gradient(90deg,transparent 11%,#c0d0c8 11% 54%,transparent 54%) 0 13px/100% 2px no-repeat,#fffdf4;border-radius:3px;transition:transform .22s}
+.xin-dialog .xin-page{inset:7px 10px 12px 12px;transform:rotate(10deg);border:1px solid #c0cdbb;background:linear-gradient(90deg,transparent 11%,#97b5a8 11% 70%,transparent 70%) 0 7px/100% 2px no-repeat,linear-gradient(90deg,transparent 11%,#c0d0c8 11% 54%,transparent 54%) 0 13px/100% 2px no-repeat,#fffdf4;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){.xin-dialog .xin-page{transition:transform .22s}}
 .xin-dialog .xin-face{inset:24px 5px 6px 3px;background:linear-gradient(160deg,#d9eee1,#94cdb8);border:1px solid #81b9a5;border-top-color:#acd4c6;border-radius:4px 4px 7px 6px;transform:skewX(-7deg);box-shadow:inset 0 1px #fff9}
 .xin-dialog .xin-seal{left:30px;top:36px;width:9px;height:9px;background:#42846f;transform:rotate(-43deg)}
 .xin-dialog .xin-seal:before,.xin-dialog .xin-seal:after{content:'';position:absolute;border-radius:50%;left:0;top:-5px;width:9px;height:9px;background:inherit}
@@ -67,7 +69,7 @@
 .xin-dialog .xin-watch:hover .xin-page{transform:rotate(3deg) translateY(-4px)}
 .xin-dialog .xin-watch-tools{font-variant-numeric:tabular-nums}
 .xin-dialog .xin-watch-tools .xf-side{max-width:none;line-height:1.55}
-.xin-dialog .xin-watch-tools select[hidden]{display:none!important}
+.xin-dialog .xin-watch-tools select[hidden]{display:none}
 .xin-dialog .xf-section .xf-auto .xin-watch-tools button{min-height:42px}
 @media(max-width:500px){
  .modal.xin-dialog .modal-content{padding-inline:16px}
@@ -78,4 +80,4 @@
  .xin-dialog .xin-copy small{font-size:12px}
  .xin-dialog .xin-menu:before,.xin-dialog .xin-menu:after{display:none}
 }
-@media(prefers-reduced-motion:reduce){.xin-dialog .xin-menu *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.xin-dialog .xin-menu *{transition:none}}

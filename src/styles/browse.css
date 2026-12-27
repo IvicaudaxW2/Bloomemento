@@ -24,10 +24,10 @@
 .bp-dialog .bp-foot button:first-child{margin-right:auto}
 .bp-dialog .bp-tray{display:flex;flex-direction:column;gap:10px}
 .bp-dialog .bp-batch{order:-1;margin-top:14px}
-.bp-dialog .bp-list{max-height:48vh;overflow:auto;scrollbar-width:thin;padding:5px}
+.bp-dialog .bp-list{max-height:48vh;overflow:auto;padding:5px}
 .bp-dialog .bp-candidate,.bp-dialog .bp-edit{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px;border-bottom:1px solid #dfe8de}
 .bp-dialog .bp-candidate{cursor:pointer}
-.bp-dialog .bp-candidate:has(input:checked){background:#e8f4ec}
+.bp-dialog .bp-candidate.bp-checked{background:#e8f4ec}
 .bp-dialog .bp-candidate b{color:#284b44;overflow-wrap:anywhere}
 .bp-dialog .bp-tray small{display:block;color:#56766b;font-size:12px;overflow-wrap:anywhere}
 .bp-dialog .bp-edit{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 92px 62px}
@@ -35,7 +35,7 @@
 .bp-dialog .bp-in small{grid-column:1/-1}
 .bp-dialog .bp-in input,.bp-dialog .bp-edit select{width:100%;min-width:0}
 .bp-dialog .bp-batch select{max-width:55%}
-.bp-dialog [hidden],.xin-dialog .bp-other[hidden],.pf-add .bp-one[hidden]{display:none!important}
+.bp-dialog [hidden],.xin-dialog .bp-other[hidden],.pf-add .bp-one[hidden]{display:none}
 @media(max-width:720px){.bp-dialog .bp-edit{grid-template-columns:minmax(0,1fr) 78px 52px}.bp-edit .bp-in{grid-column:1/-1}}
 @media(max-width:480px){.bp-other{grid-template-columns:1fr}.bp-other .bp-tile{min-height:42px}.bp-dialog .bp-line{gap:4px}}
 
@@ -61,21 +61,21 @@
 
 /* 自绘箭头固定在字段右侧。输入式作者框有候选时才展示，保留原生列表的点击区。 */
 body :is(.cv-app,.xs-modal,.xf-modal,.xf-preferences) :is(select:not([multiple]),input[list][data-xs-suggest="yes"]){
-  background-image:linear-gradient(45deg,transparent 46%,#39685b 47%,#39685b 69%,transparent 70%),linear-gradient(135deg,transparent 46%,#39685b 47%,#39685b 69%,transparent 70%)!important;
-  background-repeat:no-repeat!important;
-  background-size:7px 8px,7px 8px!important;
-  background-position:right 16px center,right 10px center!important;
-  padding-inline-end:34px!important;box-sizing:border-box;text-overflow:ellipsis
+  background-image:linear-gradient(45deg,transparent 46%,#39685b 47%,#39685b 69%,transparent 70%),linear-gradient(135deg,transparent 46%,#39685b 47%,#39685b 69%,transparent 70%);
+  background-repeat:no-repeat;
+  background-size:7px 8px,7px 8px;
+  background-position:right 16px center,right 10px center;
+  padding-inline-end:34px;box-sizing:border-box;text-overflow:ellipsis
 }
-body :is(.cv-app,.xs-modal,.xf-modal,.xf-preferences) select:not([multiple]){appearance:none!important;-webkit-appearance:none!important;cursor:pointer}
-body :is(.cv-app,.xs-modal,.xf-modal) input[list][data-xs-suggest="yes"]::-webkit-calendar-picker-indicator{opacity:0!important;display:block!important;cursor:pointer;margin-right:-30px;width:24px}
-@media(forced-colors:active){body :is(.cv-app,.xs-modal,.xf-modal,.xf-preferences) select:not([multiple]){appearance:auto!important;background-image:none!important}}
+body :is(.cv-app,.xs-modal,.xf-modal,.xf-preferences) select:not([multiple]){appearance:none;-webkit-appearance:none;cursor:pointer}
+body :is(.cv-app,.xs-modal,.xf-modal) input[list][data-xs-suggest="yes"]::-webkit-calendar-picker-indicator{opacity:0;display:block;cursor:pointer;margin-right:-30px;width:24px}
+@media(forced-colors:active){body :is(.cv-app,.xs-modal,.xf-modal,.xf-preferences) select:not([multiple]){appearance:auto;background-image:none}}
 
 .xf-modal .xp-paths{margin:0 0 12px;color:#436b61;background:#eaf3ed;padding:10px 14px;border-radius:10px;overflow-wrap:anywhere;user-select:text;font-size:13px;line-height:1.75}
 .xf-modal .xp-cover-box{background:#edf5ee;border-radius:14px;padding:12px 14px;gap:14px;margin:0 0 16px}
 .xf-modal .xp-cover-box img,.xf-modal .xp-missing{height:82px;width:62px;border-radius:7px;object-fit:cover}
 .xf-modal .xp-missing{display:grid;place-items:center;border:1px dashed #88a89d;font-size:13px;color:#436c60}
-.xf-modal .xp-cover-box [hidden]{display:none!important}
+.xf-modal .xp-cover-box [hidden]{display:none}
 .xf-modal .xp-options,.bp-classify{display:grid;gap:5px}
 .xf-modal .xp-options button,.bp-dialog .bp-candidate button{padding:7px 12px;background:#fff;border:1px solid #a6c5b7;border-radius:10px;color:#265446;min-height:36px;cursor:pointer;box-shadow:none}
 .xf-modal .xp-options button:first-of-type{background:#306252;color:white}
@@ -88,4 +88,4 @@ body :is(.cv-app,.xs-modal,.xf-modal) input[list][data-xs-suggest="yes"]::-webki
  .bp-dialog .bp-list .bp-edit .bp-thumb{grid-column:1/-1;width:100%;height:auto;max-height:70px}
  .bp-dialog .bp-list .bp-edit .bp-in,.bp-dialog .bp-list .bp-edit>button{grid-column:1/-1}
 }
-.bp-dialog .bp-classify select{padding-inline-start:6px!important;font-size:13px!important}
+.bp-dialog .bp-classify select{padding-inline-start:6px;font-size:13px}

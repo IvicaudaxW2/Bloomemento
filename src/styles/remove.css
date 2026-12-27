@@ -1,5 +1,5 @@
 .cv-app .cv-delete-tools,.cv-app .cv-ask-actions,.cv-app .cv-event,.cv-app .cv-removed{display:flex;align-items:center;gap:15px}
-.cv-app .cv-delete-tools:has(>button[hidden]:only-child),.cv-app .cv-removed[hidden],.cv-app .cv-ask:not([open]){display:none!important}
+.cv-app .cv-removed[hidden],.cv-app .cv-ask:not([open]){display:none}
 .cv-app button.cv-remove,.cv-app button.cv-recent{flex-shrink:0;white-space:nowrap;font-size:14px;line-height:24px;padding:5px 0;color:#a14949}
 .cv-app button.cv-remove:hover,.cv-app button.cv-recent:hover{text-decoration:underline;text-underline-offset:4px;color:#963838}
 .cv-app button.cv-recent{color:#4a6a64;font-size:13px}
@@ -16,7 +16,7 @@
 .cv-app .cv-picking [aria-pressed=true]{outline:2px solid #578270;outline-offset:3px}
 .cv-app .cv-picking .cv-movie:is(:hover,:focus-visible){transform:none}
 .cv-app .cv-footer .cv-remove{margin-left:auto;margin-right:8px;font-size:13px}
-.cv-app dialog.cv-ask{position:fixed;inset:0;height:fit-content!important;width:min(410px,92vw);max-height:86vh;margin:auto;padding:25px;border:1px solid #dfe5dc;box-shadow:0 12px 54px #23373148;overflow:auto;background:#fffef9;color:#334d49;border-radius:13px}
+.cv-app dialog.cv-ask{position:fixed;inset:0;height:fit-content;width:min(410px,92vw);max-height:86vh;margin:auto;padding:25px;border:1px solid #dfe5dc;box-shadow:0 12px 54px #23373148;overflow:auto;background:#fffef9;color:#334d49;border-radius:13px}
 .cv-ask::backdrop{background:#20352f66;backdrop-filter:blur(4px)}
 .cv-app .cv-ask h2{color:#2c4f46;font:700 21px/1.35 var(--serif);margin-bottom:15px}
 .cv-app .cv-delete-list{font:500 15px/1.55 var(--sans);max-height:26vh;overflow:auto;overflow-wrap:anywhere;margin-bottom:12px}
@@ -32,7 +32,7 @@
 .cv-app .cv-removed{position:absolute;z-index:5;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#294e47;color:white;padding:7px 12px 7px 19px;border-radius:28px;box-shadow:0 4px 14px #263d3436;font-size:14px}
 .cv-app .cv-removed button.cv-undo{color:#fff3c9}
 .cv-app .cv-removed button.cv-icon:hover{background:#fff2;color:white}
-.cv-app:has(.cv-removed:not([hidden])) .cv-page{padding-bottom:72px}
+.cv-app.cv-toast-visible .cv-page{padding-bottom:72px}
 @container(max-width:770px){.cv-app .cv-library .cv-shelf-head{gap:10px}.cv-app .cv-delete-tools{gap:12px}.cv-app .cv-library .cv-shelf-title{display:block}}
 @container(max-width:550px){
  .cv-app .cv-library .cv-shelf-head{display:grid;grid-template-columns:1fr auto;grid-template-areas:'labels tools' 'views views';gap:9px}

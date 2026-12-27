@@ -2,7 +2,7 @@ dialog.xs-tuner,dialog.xs-tuner *{box-sizing:border-box}
 dialog.xs-tuner{color-scheme:light;--type:'Microsoft YaHei UI','PingFang SC',sans-serif;--song:'Noto Serif SC','Songti SC','SimSun',serif;--sea:#335f5e;--ink:#254446;--sub:#607977;--rule:#d8e1de;background:#fdfefa;color:var(--ink);font:14px/1.5 var(--type);padding:0;margin:auto;border:0;border-radius:13px;box-shadow:0 18px 90px #19323736,0 2px 6px #19323710;width:min(888px,95vw);max-width:95vw;max-height:94dvh;overflow:auto;overscroll-behavior:contain}
 dialog.xs-tuner[open]{display:grid;grid-template-columns:52% 48%}
 dialog.xs-tuner::backdrop{background:#172a2a57;backdrop-filter:blur(4px)}
-dialog.xs-tuner [hidden]{display:none!important}
+dialog.xs-tuner [hidden]{display:none}
 dialog.xs-tuner button{font:inherit;background:transparent;color:inherit;padding:0;box-shadow:none;border:0;cursor:pointer;line-height:1.2;letter-spacing:0;border-radius:0;height:auto}
 dialog.xs-tuner button:focus-visible,dialog.xs-tuner [tabindex]:focus-visible,dialog.xs-tuner input:focus-visible,dialog.xs-tuner .tu-custom-color:focus-within{outline:2px solid #498583;outline-offset:3px}
 dialog.xs-tuner .tu-left{display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(128deg,#e4edeb,#f2f2eb 95%);position:relative;padding:26px 0 29px;min-width:0}
@@ -10,12 +10,12 @@ dialog.xs-tuner .tu-cap{display:flex;align-items:center;gap:14px;justify-content
 dialog.xs-tuner .tu-kind{font:13px var(--type);letter-spacing:.08em;padding-right:14px;border-right:1px solid #9aabaa;color:#526e70;white-space:nowrap}
 dialog.xs-tuner .tu-name{font:600 19px/1.5 var(--song);letter-spacing:.045em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 dialog.xs-tuner .tu-sample{width:min(97%,428px);margin:auto}
-dialog.xs-tuner .tu-sample .cv-app,dialog.xs-tuner .tu-sample .cv-library,dialog.xs-tuner .tu-sample .cv-books,dialog.xs-tuner .tu-sample .cv-movie{background:none!important;box-shadow:none!important;border:0!important;display:block!important;isolation:auto;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;overflow:visible!important}
-dialog.xs-tuner .tu-sample .cv-app:before,dialog.xs-tuner .tu-sample .cv-app:after,dialog.xs-tuner .tu-stage .cv-movie:before,dialog.xs-tuner .tu-stage .cv-movie:after{display:none!important}
+dialog.xs-tuner .tu-sample .cv-app,dialog.xs-tuner .tu-sample .cv-library,dialog.xs-tuner .tu-sample .cv-books,dialog.xs-tuner .tu-sample .cv-movie{background:none;box-shadow:none;border:0;display:block;isolation:auto;width:100%;max-width:none;margin:0;padding:0;min-height:0;height:auto;overflow:visible}
+dialog.xs-tuner .tu-sample .cv-app:before,dialog.xs-tuner .tu-sample .cv-app:after,dialog.xs-tuner .tu-stage .cv-movie:before,dialog.xs-tuner .tu-stage .cv-movie:after{display:none}
 dialog.xs-tuner .tu-stage .cv-movie{pointer-events:none;touch-action:none}
 dialog.xs-tuner .tu-stage{touch-action:none;user-select:none;outline-offset:0}
-dialog.xs-tuner .tu-stage.tu-grab{cursor:grabbing!important}
-dialog.xs-tuner .tu-stage *{animation:none!important;transition:none!important}
+dialog.xs-tuner .tu-stage.tu-grab{cursor:grabbing}
+dialog.xs-tuner .tu-stage *{animation:none;transition:none}
 dialog.xs-tuner .tu-guide{display:flex;align-items:center;gap:6px;color:#57716e;font:13px/1.45 var(--type);margin-top:7px}
 dialog.xs-tuner .tu-strip{display:flex;gap:13px;align-items:center;justify-content:center;margin-top:22px}
 dialog.xs-tuner .tu-strip .tu-thumb{padding:0;width:38px;height:47px;border-radius:3px;box-shadow:0 1px 3px #152b3021;opacity:.72}
@@ -78,11 +78,11 @@ dialog.xs-tuner p.tu-warning{margin:0;color:#8f4b39}
  .cv-app .cv-library .cv-shelf-head .tu-trigger{font-size:12px;padding-left:9px}
 }
 @media(max-width:365px){dialog.xs-tuner .tu-right{padding-inline:14px}dialog.xs-tuner .tu-swatches .tu-swatch,dialog.xs-tuner .tu-custom-color{width:20px;height:20px}dialog.xs-tuner .tu-actions{gap:8px}dialog.xs-tuner #tu-done{padding-inline:11px}}
-dialog.xs-tuner button,dialog.xs-tuner input{min-height:0!important;min-width:0!important}dialog.xs-tuner input[type=range]:focus-visible{outline:1px dotted #497872;outline-offset:0;border-radius:4px}dialog.xs-tuner button.tu-cross{min-height:34px!important}
+dialog.xs-tuner button,dialog.xs-tuner input{min-height:0;min-width:0}dialog.xs-tuner input[type=range]:focus-visible{outline:1px dotted #497872;outline-offset:0;border-radius:4px}dialog.xs-tuner button.tu-cross{min-height:34px}
 
-.cv-app .cv-library .cv-shelf-head .tu-trigger{min-height:18px!important;letter-spacing:.03em}dialog.xs-tuner .tu-right:has(.tu-ink[hidden]){justify-content:space-between}dialog.xs-tuner .tu-right:has(.tu-ink[hidden]) footer{margin-top:0}dialog.xs-tuner .tu-cross{cursor:pointer}dialog.xs-tuner .tu-stage:focus-visible{outline-offset:-1px}
+.cv-app .cv-library .cv-shelf-head .tu-trigger{min-height:18px;letter-spacing:.03em}dialog.xs-tuner .tu-right.tu-no-ink{justify-content:space-between}dialog.xs-tuner .tu-right.tu-no-ink footer{margin-top:0}dialog.xs-tuner .tu-cross{cursor:pointer}dialog.xs-tuner .tu-stage:focus-visible{outline-offset:-1px}
 
-dialog.xs-tuner{position:fixed;inset:0;height:fit-content!important;min-height:0;text-align:left;direction:ltr}
+dialog.xs-tuner{position:fixed;inset:0;height:fit-content;min-height:0;text-align:left;direction:ltr}
 dialog.xs-tuner .tu-stage{cursor:grab}
 dialog.xs-tuner .tu-strip{max-width:95%;padding:6px;overflow-x:auto;justify-content:safe center}
 dialog.xs-tuner .tu-strip .tu-thumb{flex:none}
@@ -90,7 +90,7 @@ dialog.xs-tuner .tu-right{gap:20px}
 dialog.xs-tuner .tu-heading h2{line-height:1.4}
 dialog.xs-tuner button.tu-cross{font-size:24px}
 dialog.xs-tuner .tu-crop.tu-orient{margin-top:0;gap:6px;flex-wrap:wrap}
-dialog.xs-tuner .tu-crop button{padding-inline:6px;white-space:nowrap;min-width:40px!important}
+dialog.xs-tuner .tu-crop button{padding-inline:6px;white-space:nowrap;min-width:40px}
 dialog.xs-tuner .tu-crop.tu-orient button{flex:1}
 dialog.xs-tuner .tu-label{margin-bottom:5px}
 dialog.xs-tuner .tu-label .tu-current{font-size:12px}
@@ -100,7 +100,7 @@ dialog.xs-tuner .tu-left .cv-app{height:auto;min-height:0}
 dialog.xs-tuner input[type=range]{padding:0;box-shadow:none;border:0}
 dialog.xs-tuner .tu-thumb img{margin:0}
 dialog.xs-tuner .tu-actions button{white-space:normal}
-dialog.xs-tuner #tu-done{min-width:86px!important}
+dialog.xs-tuner #tu-done{min-width:86px}
 dialog.xs-tuner .tu-swatches{flex-wrap:wrap;height:auto;gap:9px 5px}
 dialog.xs-tuner .tu-ink{min-height:65px}
 dialog.xs-tuner .tu-custom-color{overflow:hidden;color:var(--ink)}

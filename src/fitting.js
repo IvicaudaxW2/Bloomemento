@@ -96,7 +96,7 @@ function xsAdjust(parent,items,view,save,edit=false){
    for(const [b,v] of [[auto,'auto'],[portrait,'portrait'],[landscape,'landscape']]){
      b.hidden=fixed;b.setAttribute('aria-pressed',String(s.orientation===v))
    }
-   ink.hidden=!cn;label.textContent=say(cn,en)
+   ink.hidden=!cn;right.classList.toggle('tu-no-ink',ink.hidden);label.textContent=say(cn,en)
    value.textContent=s.color?s.color.toUpperCase():r.ink?say('取自封面','From image'):say('默认色','Default')
    for(const [key,b] of chips)b.setAttribute('aria-pressed',String(s.color===key))
    custom.classList.toggle('tu-picked',!chips.has(s.color))

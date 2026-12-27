@@ -16,30 +16,32 @@
  background:radial-gradient(ellipse at 12% -10%,color-mix(in srgb,var(--interactive-accent,#64aa95) 9%,transparent),transparent 58%),var(--background-primary,#fafbf8);
 }
 .cv-app[data-xs-look=host] .cv-petals{opacity:.115}
-.cv-app[data-xs-look=host] :is(.cv-bar,.cv-library,.cv-collection,.cv-reader-top,.cv-reader,.cv-page) :is(.cv-shelf-title h2,.cv-stats,.cv-search,.cv-search input[type=search],.xf-link:not(.xp-add),.cv-back,.cv-empty,.cv-shelf-head h2){color:var(--text-normal,#34504a)!important}
-.cv-app[data-xs-look=host] :is(.cv-search,.sf-dock,.cv-views,.cv-switch,.cv-filterbar select,.cv-shelf-head select){color:var(--text-normal,#34504a)!important;background:var(--background-secondary,#f0f3f0)!important;border-color:var(--background-modifier-border,#c8d6d3)!important}
+.cv-app[data-xs-look=host] :is(.cv-bar,.cv-library,.cv-collection,.cv-reader-top,.cv-reader,.cv-page) :is(.cv-shelf-title h2,.cv-stats,.cv-search,.cv-search input[type=search],.xf-link:not(.xp-add),.cv-back,.cv-empty,.cv-shelf-head h2){color:var(--text-normal,#34504a)}
+.cv-app[data-xs-look=host] :is(.cv-search,.sf-dock,.cv-views,.cv-switch,.cv-filterbar select,.cv-shelf-head select){color:var(--text-normal,#34504a);background:var(--background-secondary,#f0f3f0);border-color:var(--background-modifier-border,#c8d6d3)}
+.cv-app[data-xs-look=host] .sf-dock .sf-strip .sf-create:only-child,
 .cv-app[data-xs-look=host] :is(.cv-bar,.cv-shelf-head,.cv-reader-top,.sf-dock) button:not(.xp-add,.cv-manager,.sf-transfer,.cv-remove,[aria-pressed=true]){
- background-color:transparent!important;color:var(--text-normal,#34504a)!important;box-shadow:none!important
+ background-color:transparent;color:var(--text-normal,#34504a);box-shadow:none
 }
 .cv-app[data-xs-look=host] :is(.cv-bar,.cv-shelf-head,.cv-reader-top,.sf-dock) button:is(.xp-add,.cv-manager,.sf-transfer,[aria-pressed=true]){
- color:var(--text-on-accent,#fff)!important;background:var(--interactive-accent,#3c7367)!important
+ color:var(--text-on-accent,#fff);background:var(--interactive-accent,#3c7367)
 }
+.cv-app[data-xs-look=host] .cv-library select.bm-medium{color:var(--text-normal,#34504a);background-color:var(--background-secondary,#f0f3f0);border-color:var(--background-modifier-border,#c8d6d3)}
 .cv-app[data-xs-look=host] .cv-search input[type=search]::placeholder{color:var(--text-muted,#758781)}
 .cv-app[data-xs-look=host] :is(.cv-movie,.cv-spine,.cv-panel,.cv-ask,.cv-fan,.cv-dialog,.cv-paper){--ink:#2d4d50;--slate:#667975;--teal:#426e68;--blue:#47746f;color-scheme:light}
 .theme-dark .cv-app[data-xs-look=host] .cv-logo{filter:brightness(1.95) saturate(.72)}
 .theme-dark .cv-app[data-xs-look=host] :is(.cv-movie,.cv-spine,.cv-panel,.cv-ask){color:#2d4d50}
 .theme-dark .cv-app[data-xs-look=host] :is(.cv-detail h1,.cv-reader h1,.cv-work-title,.cv-work h1,.cv-reader-top h2,.cv-meta h1){color:var(--text-normal)}
 .xs-wide-text .cv-bar,.xs-wide-text .cv-views,.xs-wide-text .cv-shelf-head,.xs-wide-text .cv-reader-top{flex-wrap:wrap;row-gap:8px}
-.xs-wide-text .cv-bar button{max-width:100%;height:auto!important;min-height:34px;white-space:normal;overflow-wrap:anywhere}
+.xs-wide-text .cv-bar button{max-width:100%;height:auto;min-height:34px;white-space:normal;overflow-wrap:anywhere}
 .xs-wide-text .cv-search{min-width:0;max-width:100%}
 .xs-wide-text .cv-shelf-head select{max-width:100%}
 
-.nav-folder.xs-legacy-folder,.xs-backups .xs-file{display:none!important}
+.nav-folder.xs-legacy-folder,.xs-backups .xs-file{display:none}
 
-.cv-app[data-xs-look=host] .cv-inlay :is(.cv-label,.cv-number,.cv-clear,.cv-leads){color:#39615b!important}
-.cv-app[data-xs-look=host] .xc-original :is(.xc-english,.xp-place,.xp-place summary,.xc-credit,.xc-adjust){color:color-mix(in srgb,var(--text-normal,#34504a) 85%,var(--background-primary,#fff))!important}
+.cv-app[data-xs-look=host] .cv-inlay :is(.cv-label,.cv-number,.cv-clear,.cv-leads){color:#39615b}
+.cv-app[data-xs-look=host] .xc-original :is(.xc-english,.xp-place,.xp-place summary,.xc-credit,.xc-adjust){color:color-mix(in srgb,var(--text-normal,#34504a) 85%,var(--background-primary,#fff))}
 .cv-app[data-xs-look=host] .xc-original .xp-place[open] div{background:var(--background-secondary);color:var(--text-normal)}
-.theme-dark .cv-app[data-xs-look=host] button.cv-remove{color:var(--text-error,#f39595)!important}
+.theme-dark .cv-app[data-xs-look=host] button.cv-remove{color:var(--text-error,#f39595)}
 .cv-app[data-xs-look=host] .sf-dock button.cv-filter{border-radius:8px;padding:6px;min-height:32px}
 .cv-app[data-xs-look=host] .sf-dock .cv-filterbar{flex-wrap:wrap;gap:8px;overflow:visible}
 .cv-app[data-xs-look=host] .sf-dock .cv-filterbar .xc-side{flex:1 1 400px;display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}

@@ -38,7 +38,7 @@ function xsPickStart(flow,mode=false){
  },'xs-plain')
  home.hidden=true
  const prompt=element(source,'p','xf-help',xt('临时登录最长 20 分钟，关闭后需重新登录。'))
- const frame=element(source,'div')
+ const frame=element(source,'div',scroll?'xf-auto-frame':'')
  const privateState=element(source,'div','xf-help')
  privateState.setAttribute('role','status')
  

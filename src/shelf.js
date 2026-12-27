@@ -112,6 +112,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
   function redrawWarning(){
     const saved=drafts.previous(),current=drafts.text()
     const text=[...saved.map(r=>r.text),current].filter(Boolean).join('\n\n')
+    app.classList.toggle('xs-warning-visible',problem||saved.length>0)
     for(const box of banners){
       box.replaceChildren()
       box.hidden=!problem&&!saved.length
@@ -186,7 +187,11 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
   xsLocalRoot(app);app.setAttribute?.("data-xs-look",bridge.view?.plugin?.xsLook||"host");root.replaceChildren(app);app.append(flowerShade(),page,modal);app.insertBefore(banners[0],page);modal.append(banners[1],panel);redrawWarning()
   // 删除和恢复只有在清单写入成功后才重绘。分类或点评尚未保存时先等待。
   const ask=el('dialog','cv-ask'),toast=div('cv-removed')
-  toast.hidden=true;toast.setAttribute('aria-live','polite');app.append(ask,toast)
+  function showToast(visible){
+    toast.hidden=!visible
+    app.classList.toggle('cv-toast-visible',visible)
+  }
+  showToast(false);toast.setAttribute('aria-live','polite');app.append(ask,toast)
   let busy=false,homeTop=0,railLeft=0
   ask.oncancel=e=>{if(busy)e.preventDefault()}
   ask.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();if(busy)e.preventDefault()}}
@@ -220,7 +225,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     ask.close();after()
   }
   function refreshCollection(){
-    toast.hidden=true
+    showToast(false)
     if(showing&&bin.live().includes(showing))openWork(showing)
     else home()
   }
@@ -267,8 +272,8 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         if(modal.open){modal.onclose=null;modal.close();panel.replaceChildren()}
         if(!parent)query=''
         refreshCollection()
-        toast.replaceChildren(el('span','',xt('已删除 ')+what),btn('cv-undo',xt('撤销'),()=>history(event)),named('close',xt('关闭删除提示'),()=>{toast.hidden=true}))
-        toast.hidden=false
+        toast.replaceChildren(el('span','',xt('已删除 ')+what),btn('cv-undo',xt('撤销'),()=>history(event)),named('close',xt('关闭删除提示'),()=>{showToast(false)}))
+        showToast(true)
       })
     })
     options.append(cancel,confirm)
@@ -335,7 +340,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     return b
   }
 
-  function review(owner,workView){
+  function review(owner,workView,inlay,medium){
     const d=div('cv-review cv-scorebox'),top=div('cv-row'),id='cv-note-'+(++seq)
     const label=workView?xt('我的原作点评'):xt('我的衍生作品点评')
     const field=el('textarea','cv-input');field.id=id
@@ -351,7 +356,10 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     const clear=btn('cv-clear',xt('清空'),()=>set(null))
     clear.setAttribute('aria-label',xt('清空')+' · '+xt('我的评分'))
     pen.setAttribute('aria-controls',id)
-    const expanded=()=>pen.setAttribute('aria-expanded',String(!field.hidden))
+    const expanded=()=>{
+      pen.setAttribute('aria-expanded',String(!field.hidden))
+      inlay?.classList.toggle('cv-writing',!field.hidden)
+    }
     expanded();pen.addEventListener('click',expanded);field.addEventListener('blur',expanded)
     const scale=stars(owner.rating,n=>set(n))
     scale.setAttribute('role','group');scale.setAttribute('aria-label',workView?xt('原作评分'):xt('衍生作品评分'))
@@ -362,8 +370,10 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     }
     function set(n){owner.rating=n;update();mark(owner)}
     update()
-    top.append(el('span','cv-label',xt('我的评分')),signal(),pen)
-    rating.append(scale,number,clear);d.append(top,rating,field)
+    const controls=medium==='tv'||medium==='controller'?d:top
+    controls.append(el('span','cv-label',xt('我的评分')),signal(),pen)
+    if(controls===top)d.append(top)
+    rating.append(scale,number,clear);d.append(rating,field)
     return d
   }
   function frame(p){
@@ -372,6 +382,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     main.addEventListener('load',()=>{
       if(!xsSmallPhoto(main))return
       box.classList.add('cv-thumbnail')
+      if(box.parentElement===panel)panel.classList.add('cv-small-photo')
       box.append(el('span','cv-dimensions',main.naturalWidth+' × '+main.naturalHeight+' px'))
     },{once:true})
     box.append(image(p.cover,'','cv-blur'),main)
@@ -451,19 +462,18 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     text.append(el('h2','',w.title))
     const english=dossier(w).englishTitle
     if(english){const line=el('span','xc-en',english);line.title=english;text.append(line)}
-    text.append(meta)
-    if(w.review.trim()){const note=div('cv-excerpt');note.append(el('span','',w.review.trim()));text.append(note)}
+    const info=div('bm-info'),heading=div('bm-key')
+    info.append(heading,text,meta)
+    if(w.review.trim()){const note=div('cv-excerpt');note.append(el('span','',w.review.trim()));info.append(note)}
     const count=div('cv-amount')
     count.append(icon('stack'),el('span','',itemCount(w)))
     xsFace(b,w,image(w.cover,'','bm-img'),index,bridge.view)
-    const info=div('bm-info'),heading=div('bm-key')
     if(b.dataset.medium==='film'){
       const h=text.querySelector('h2')
       const words=w.title.split(/(?<=[a-z])(?=[A-Z])/)
       if(words.length>1){h.replaceChildren();words.forEach((v,i)=>{if(i)h.append(el('wbr'));h.append(doc.createTextNode(v))})}
     }
     heading.append(el('span','',xsFormatName(w)),count)
-    info.append(heading,text)
     b.append(info)
     return b
   }
@@ -705,7 +715,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         cover.setAttribute('aria-hidden','true')
         inlay.append(cover)
       }
-      inlay.append(pairControl(w),review(w,true));wrap.append(inlay,plate(w,wrap))
+      inlay.append(pairControl(w),review(w,true,inlay,wrap.dataset.medium));wrap.append(inlay,plate(w,wrap))
       if(wrap.dataset.medium==='game'){
         for(const grip of ['left','right']){
           const pad=div('bm-pad bm-'+grip)
@@ -864,7 +874,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     refine.setAttribute('aria-controls','bm-filters-'+(++seq))
     platform.parentElement.id=refine.getAttribute('aria-controls')
     tabs.after(refine)
-    const series=xsSeriesUI({w,bin,model,root:seriesBar,ask,showAsk,commit,controls:batch,
+    const series=xsSeriesUI({w,bin,model,root:seriesBar,collection:body,ask,showAsk,commit,controls:batch,
       thumb:src=>image(src,'','sf-thumb'),
       created:(id,name)=>{
         series.render()
@@ -887,6 +897,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     })
     batch.append(shareMany,transfer,el('span','cv-to',xt('分类')),...destinations,del)
     function feedback(text,undo){
+      notice.classList.remove('bm-relink-note')
       notice.replaceChildren(el('span','',text))
       if(undo)notice.append(btn('cv-undo',xt('撤销'),undo))
       notice.append(named('close',xt('关闭提示'),()=>{notice.hidden=true}))
@@ -933,6 +944,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       const undo=btn('cv-undo',xt('撤销'),()=>{
         if(model.undo()){mark();notice.hidden=true;render()}
       })
+      notice.classList.remove('bm-relink-note')
       notice.replaceChildren(el('span','',message),undo,named('close',xt('关闭提示'),()=>{notice.hidden=true}))
       notice.hidden=false
     }
@@ -955,7 +967,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       })
     }
     function render(focus){
-      if(notice.querySelector('.bm-reconnect')){notice.hidden=true;notice.replaceChildren()}
+      if(notice.classList.contains('bm-relink-note')){notice.hidden=true;notice.classList.remove('bm-relink-note');notice.replaceChildren()}
       series.render()
       const countsBySite=new Map()
       for(const post of bin.live(w))countsBySite.set(fanSite(post),(countsBySite.get(fanSite(post))||0)+1)
@@ -996,14 +1008,15 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         card.setAttribute('aria-label',(managing?xt('选择 '):xsHasOfficial([p])?say('查看作品 ','View item '):xt('查看衍生作品 '))+p.title)
         card.classList.add('pf-card');card.dataset.entry=p.id
         const photo=xsFanArt(w,p)
-        xsCardFace(card,p,photo?imageURL(photo):'')
+        const sheet=xsCardFace(card,p,photo?imageURL(photo):'')
         if(!managing&&p.localRef){
           const mapped=xsFileMapped(bridge.view?.app,p.localRef)
           const open=el('span',mapped?'xs-file-jump':'xs-file-relink',mapped?xt('打开文件')+' ↗':xsWord('重新关联','Relink'))
           open.title=mapped?xt('打开本地文件'):xsWord('在本机重新关联','Relink on this device')
           open.tabIndex=0
           open.setAttribute('role','button');open.setAttribute('aria-label',open.title+' · '+p.title)
-          card.querySelector('.pf-base').append(open)
+          sheet.classList.add('xs-with-file')
+          sheet.querySelector('.pf-base').append(open)
           open.onpointerdown=e=>e.stopPropagation()
           open.onkeydown=e=>{
             if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)open.click()}
@@ -1022,6 +1035,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
             if(!message||!card.isConnected||managing||modal.open||ask.open)return
             const action=btn('bm-reconnect',xsWord('重新关联','Relink'),reconnect)
             action.setAttribute('aria-label',action.textContent+' · '+p.title)
+            notice.classList.add('bm-relink-note')
             notice.replaceChildren(el('span','',message),action,named('close',xt('关闭提示'),()=>{notice.hidden=true}))
             notice.hidden=false
           }
@@ -1100,9 +1114,9 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         groups.get(w).marked.clear()
         openWork(w)
         toast.replaceChildren(el('span','',posts.length+xt(' 篇已移至《')+dest.title+'》'),btn('cv-undo',xt('查看'),()=>{
-          toast.hidden=true;groups.get(dest).select('');openWork(dest,'',moved[0])
-        }),named('close',xt('关闭提示'),()=>{toast.hidden=true}))
-        toast.hidden=false
+          showToast(false);groups.get(dest).select('');openWork(dest,'',moved[0])
+        }),named('close',xt('关闭提示'),()=>{showToast(false)}))
+        showToast(true)
       },()=>{w.items=source;dest.items=other})
     })
     move.disabled=true
@@ -1234,6 +1248,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         const caption=el('h2','bm-edit-title',xt('编辑卡片'));caption.id=heading.id
         form.append(options.list,cover,actions)
         heading.replaceWith(caption,form);body.querySelector('.xc-byline')?.remove()
+        panel.classList.add('cv-editing')
         title.focus()
       })
       edit.prepend(icon('pen'));top.insertBefore(edit,close)
@@ -1262,6 +1277,8 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       const prev=named('back',xt('上一张'),()=>step(-1)),next=named('next',xt('下一张'),()=>step(1))
       prev.disabled=idx===0;next.disabled=idx===entries.length-1
       controls.append(prev,el('span','',smallCount(idx+1)+' / '+smallCount(entries.length)),next)
+      panel.classList.remove('cv-editing','cv-small-photo')
+      modal.classList.toggle('xd-text-only',!figure)
       panel.classList.toggle('xd-text',!figure)
       if(entries.length>1)(figure||body).append(controls)
       if(figure)panel.replaceChildren(figure,body)

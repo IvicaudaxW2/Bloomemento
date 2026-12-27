@@ -1,4 +1,4 @@
-.xf-modal .sm-box [hidden]{display:none!important}
+.xf-modal .sm-box [hidden]{display:none}
 .xf-modal.bm-year.modal{width:min(94vw,680px);background:#faf9f2;color:#23483f}
 .bm-year .by-bar,.bm-year .by-tabs{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap}
 .bm-year .by-tabs button.by-tab{background:none;color:#315d53;font-size:14px;min-height:32px;padding:4px 11px;box-shadow:none;border-radius:20px;border:0}

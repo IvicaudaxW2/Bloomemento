@@ -6,7 +6,7 @@
 .cv-app .cv-batch button.xs-share-many:not(:disabled):hover{background:#264b40;color:white}
 .cv-app .pf-card .pf-value{white-space:nowrap}
 .cv-app .cv-batch .cv-to{margin-left:0}
-.cv-app .sf-dock .cv-batch{column-gap:8px}
+.cv-app .sf-dock .cv-batch{gap:7px 8px}
 .cv-app .cv-fans{overflow-anchor:none}
-body>.xs-follow-card{box-sizing:border-box;margin:0;font:600 14px/1.35 "Microsoft YaHei UI",sans-serif;transform-origin:top left;pointer-events:none!important;z-index:2147483645}
-body>.xs-follow-card *{pointer-events:none!important}
+body>.xs-follow-card{box-sizing:border-box;margin:0;font:600 14px/1.35 "Microsoft YaHei UI",sans-serif;transform-origin:top left;pointer-events:none;z-index:2147483645}
+body>.xs-follow-card *{pointer-events:none}

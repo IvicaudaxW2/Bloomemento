@@ -416,6 +416,7 @@ const xsStrings={
   "只影响新图，旧封面不会移动。": "New images only. Old covers stay put.",
   "检查本机端口": "Test local port",
   "端口可连接，尚未验证图床。": "Port reachable. Hosting not verified.",
+  "无法清理 PicGo 临时文件夹。请关闭占用图片的程序，再检查系统临时目录中的文件夹。": "Could not clear the PicGo temporary folder. Close apps using the image, then check this folder in your system temp directory.",
   "请启动 PicGo。": "Start PicGo.",
   "请核对域名和端口。": "Check domain and port.",
   "上传并核验已有封面": "Upload and verify covers",

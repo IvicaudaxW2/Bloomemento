@@ -8,7 +8,7 @@ You tapped the little heart and kept scrolling. Years later, you’re digging th
 
 **5 supported platforms**　Bilibili · NetEase LOFTER · Xiaohongshu (RedNote) · X (formerly Twitter) · Archive of Our Own (AO3)
 
-[Download 1.0.0](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [Install](#installation) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](docs/SETTINGS.en.md#picgo) · [简体中文](README.md)
+[Download 1.0.0](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [Install](#installation) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](docs/SETTINGS.en.md#picgo) · [简体中文](docs/README.zh-CN.md)
 
 ## Open your collection
 
@@ -66,7 +66,7 @@ Click the gear in the lower left and search for `Bloomemento`. Local collections
 
 ## Data and connections
 
-The plugin can read archives you select and files you link outside the vault. Linked files stay in place, so back them up separately. Share images are saved under Pictures.
+The plugin can read archives you select and files you link outside the vault. Linked files stay in place, so back them up separately. Share images are saved under Pictures. If you enable PicGo, Bloomemento writes the image to a temporary folder for upload and tries to remove it afterward. If cleanup fails, the plugin shows the folder name.
 
 Browsing and link previews contact the selected platform. Some pages require sign-in. Cover searches use TVmaze, Bangumi, optional TMDB or a manual ShortMew search. The X API and TMDB require your credentials. Third-party fees may apply.
 

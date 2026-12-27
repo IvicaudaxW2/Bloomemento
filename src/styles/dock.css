@@ -5,7 +5,7 @@
  border:1px solid #bfd4c86e;border-radius:16px;
  background:linear-gradient(112deg,#eef6f1f7,#faf9f0f7);
  box-shadow:0 6px 16px #2c493e0d;backdrop-filter:blur(16px);
- max-height:52vh;overflow:auto;scrollbar-width:thin
+ max-height:52vh;overflow:auto
 }
 .cv-app .cv-collection .sf-dock .cv-shelf-head{margin:0;gap:7px 12px;flex-wrap:wrap}
 .cv-app .sf-dock .cv-filterbar{margin:0;border:0}
@@ -14,14 +14,14 @@
 .cv-app .sf-dock .cv-note{line-height:1.5;overflow-wrap:anywhere}
 .cv-app .sf-dock .cv-shelf-title{flex-shrink:0}
 .cv-app .sf-dock button.cv-manager,.cv-app .sf-dock button.sf-transfer,.cv-app .cv-reader-top button.sf-transfer{
- min-height:34px;padding:5px 13px!important;border-radius:10px!important;
- background:#356458!important;color:white!important;
- font-size:14px;font-weight:600;white-space:nowrap;box-shadow:none!important
+ min-height:34px;padding:5px 13px;border-radius:10px;
+ background:#356458;color:white;
+ font-size:14px;font-weight:600;white-space:nowrap;box-shadow:none
 }
-.cv-app .sf-dock button.cv-manager:hover,.cv-app button.sf-transfer:hover{background:#234d42!important;color:white!important;text-decoration:none}
+.cv-app .sf-dock button.cv-manager:hover,.cv-app button.sf-transfer:hover{background:#234d42;color:white;text-decoration:none}
 .cv-app .sf-dock .sf-strip{
  margin:6px 0;gap:7px;flex-wrap:nowrap;overflow-x:auto;
- scrollbar-width:thin;align-items:center;padding:3px 1px 5px;
+ align-items:center;padding:3px 1px 5px;
  overscroll-behavior-x:contain
 }
 .cv-app .sf-strip button{flex:none}
@@ -32,7 +32,7 @@
 .cv-app .sf-strip button[data-folder][aria-pressed=true]{background:#356859;color:white}
 .cv-app .sf-strip button.sf-new{border-color:#5c9680;box-shadow:0 0 0 2px #b4e1ce inset}
 .cv-app .sf-strip.sf-dragging button[data-folder]{border:1px dashed #538875}
-.cv-app .sf-strip.sf-dragging button.sf-over[data-folder]{background:#1e5d4a!important;color:white;box-shadow:0 0 0 3px #c9e6d4 inset}
+.cv-app .sf-strip.sf-dragging button.sf-over[data-folder]{background:#1e5d4a;color:white;box-shadow:0 0 0 3px #c9e6d4 inset}
 .cv-app .sf-dock .sf-name{max-width:156px}
 body>.xs-follow-card{
  position:fixed;top:0;left:0;z-index:180;pointer-events:none;display:flex;gap:9px;align-items:center;
@@ -47,8 +47,8 @@ body>.xs-follow-card span{overflow:hidden;white-space:nowrap;text-overflow:ellip
 .cv-app .cv-managing .pf-card[data-skin=ao] .cv-tick{top:4px;right:9px}
 .cv-app .cv-managing .cv-fan:not([aria-pressed=true]) .cv-tick{background:#fffc;border:1px solid #718c82}
 .cv-app .sf-origin{filter:opacity(.55)}
-.cv-app .cv-collection:has(.sf-tab[data-folder]) button.cv-fan{cursor:grab;user-select:none;-webkit-user-drag:none}
-.cv-app .cv-collection:has(.sf-tab[data-folder]) button.cv-fan:active{cursor:grabbing}
+.cv-app .cv-collection.sf-populated button.cv-fan{cursor:grab;user-select:none;-webkit-user-drag:none}
+.cv-app .cv-collection.sf-populated button.cv-fan:active{cursor:grabbing}
 .cv-app .sf-editor .sf-destination{width:100%;height:44px;font:15px var(--sans);color:#244e42;background-color:#f8fbf7;border:1px solid #a6c4b8;border-radius:9px;padding:4px 12px}
 .cv-app .sf-editor strong{overflow-wrap:anywhere}
 .cv-app .cv-reader-top{flex-wrap:wrap;gap:6px}
@@ -58,12 +58,12 @@ body>.xs-follow-card span{overflow:hidden;white-space:nowrap;text-overflow:ellip
 .cv-app .cv-collection .cv-fan{scroll-margin-block-start:210px}
 @container(max-width:740px){
  .cv-app .sf-dock{margin-inline:-6px;padding:8px;max-height:46vh}
- .cv-app .sf-dock .cv-filterbar{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+ .cv-app .sf-dock .cv-filterbar{flex-wrap:nowrap;overflow:auto}
  .cv-app .sf-dock .xc-side{flex:0 0 505px;display:flex;margin-bottom:0}
  .cv-app .sf-dock .cv-categories{flex:none}
  .cv-app .sf-dock .cv-shelf-head .cv-line{display:none}
  .cv-app .sf-dock .cv-shelf-head .cv-manager{order:-1}
  .cv-app .sf-dock .cv-shelf-head .cv-shelf-title{order:-2;margin-right:auto}
- .cv-app .sf-dock .cv-batch{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+ .cv-app .sf-dock .cv-batch{flex-wrap:nowrap;overflow:auto}
  .cv-app .sf-dock .cv-batch>*{flex:none}
 }

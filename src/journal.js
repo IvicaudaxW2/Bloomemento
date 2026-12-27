@@ -64,7 +64,7 @@ class BMJournal extends Modal{
    }
   }
   const inspect=(name,rr)=>{
-   detail=true;this.observe?.disconnect();body.replaceChildren()
+   detail=true;this.observe?.disconnect();body.replaceChildren();body.classList.toggle('bj-night-page',false)
    btn(body,'‹ '+chapters[page][0],()=>show(page),'bj-return')
    intro(name,num(rr.length));entries(body,rr);root.scrollTop=0
   }
@@ -179,6 +179,7 @@ class BMJournal extends Modal{
    const latest=groups.get(last.time)
    const nightTitle=latest.length>1?t('一同存下了 '+num(latest.length),num(latest.length)+' saved together'):t('存下了'+(last.p.title?title(last.p):'一件作品'),'Saved '+(last.p.title||xt(last.site)))
    intro((cn?'凌晨 '+Number(last.time.slice(0,2))+' 点 '+last.time.slice(3)+' 分':last.time)+' · '+nightTitle,date(last.d)+t('，这天凌晨存下了 '+num(batch.length)+'作品，来自 '+size(batch)+' 部原作。',' · '+num(batch.length)+' across '+size(batch)+' originals.'))
+   body.classList.toggle('bj-night-page',true)
    const pair=div(body,'bj-pair')
    if(groups.size>1)pair.classList.add('bj-linked')
    for(const r of groups.size>1?[first,last]:[last]){
@@ -301,7 +302,7 @@ class BMJournal extends Modal{
   }
   const show=n=>{
    this.observe?.disconnect()
-   detail=false;page=n;body.replaceChildren();root.scrollTop=0
+   detail=false;page=n;body.replaceChildren();body.classList.toggle('bj-night-page',false);root.scrollTop=0
    for(const [i,b] of [...tabs.children].entries())pressed(b,i===page)
    back.hidden=!page
    next.textContent=n===chapters.length-1?t('回到收藏','Close'):chapters[n+1][0]+' ›'

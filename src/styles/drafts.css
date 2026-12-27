@@ -1,5 +1,5 @@
-.cv-app:has(> .xs-save-warning:not([hidden])){display:flex;flex-direction:column}
-.cv-app:has(> .xs-save-warning:not([hidden])) > .cv-page{min-height:0;flex:1}
+.cv-app.xs-warning-visible{display:flex;flex-direction:column}
+.cv-app.xs-warning-visible > .cv-page{min-height:0;flex:1}
 .cv-app .xs-save-warning[hidden]{display:none}
 .cv-app .xs-save-warning{
  flex:none;position:relative;z-index:3;max-height:46%;overflow:auto;

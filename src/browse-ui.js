@@ -149,6 +149,7 @@ class BrowsePicks extends Modal{
      urlTools.hidden=mode!=='browse'
      modalEl.classList.toggle('bp-open',!!guest||mode!=='browse')
      tray.hidden=mode==='browse';batch.hidden=!editing
+     modalEl.classList.toggle('bp-tray-open',!tray.hidden)
      if(editing){
        list.replaceChildren()
        const works=[['',xt('选择原作')],['+',xt('＋ 新增原作')],...workChoices(view.data)]
@@ -303,7 +304,9 @@ class BrowsePicks extends Modal{
        }
        const bind=()=>{const x=all.get(key(item.url));if(x){x.candidate=updateItem;updateItem(x)}}
        bind()
-       c.onchange=()=>{if(!toggle(item,c.checked))c.checked=false;else bind()}
+       const highlight=()=>line.classList.toggle('bp-checked',c.checked)
+       highlight()
+       c.onchange=()=>{if(!toggle(item,c.checked))c.checked=false;else bind();highlight()}
      }
      draw()
    }

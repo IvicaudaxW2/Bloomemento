@@ -1,6 +1,6 @@
 .cv-app .cv-toptools,.cv-app .cv-shelf-head,.cv-app .cv-delete-tools,.cv-app .cv-footer{flex-wrap:wrap;row-gap:7px}
-.cv-app .cv-toptools{justify-content:flex-end;column-gap:9px}
-.cv-app button.xp-add{background:#356859!important;color:#fffefa!important}
+.cv-app .cv-toptools{justify-content:flex-end;gap:7px 9px}
+.cv-app button.xp-add{background:#356859;color:#fffefa}
 .cv-app .cv-footer{gap:7px}
 .cv-app .cv-footer .xf-adjust{font-size:12px}
 .cv-app .cv-fan-text .xp-summary,.cv-app .cv-story .xp-summary{border-left:2px solid #9dcdb5;padding:1px 9px;margin:6px 0;color:#44685c;font-size:13px;overflow-wrap:anywhere;white-space:pre-line}
@@ -32,5 +32,5 @@
 .xf-modal .xp-nav{justify-content:center;gap:18px;margin:8px auto;font-size:13px}
 .xf-modal .xp-album textarea{font-size:13px;line-height:1.6}
 .xf-modal .xf-bulk{gap:7px}
-@container(max-width:850px){.cv-app .cv-bar:not(.cv-inside){display:grid;justify-items:center;justify-content:center}.cv-app .cv-toptools{justify-content:center}.cv-app .cv-shelf-head{column-gap:9px}}
+@container(max-width:850px){.cv-app .cv-bar:not(.cv-inside){display:grid;justify-items:center;justify-content:center}.cv-app .cv-toptools{justify-content:center}.cv-app .cv-shelf-head{gap:7px 9px}}
 @media(max-width:640px){.xf-modal .xp-album{display:block}.xf-modal .xs-pair{display:block}.xf-modal .xp-stage img{max-height:42vh}.xf-modal .xp-stage{margin-top:20px}}

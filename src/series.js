@@ -5,7 +5,7 @@ import { button, element, norm } from './legacy.js'
 import { xt } from './locale.js'
 // 每部原作独立分组。卡片只保存系列 ID，移出或解散不会删除二创。
 // 分组交互参考 Raindrop.io 团队 https://help.raindrop.io/collections
-function xsSeriesUI({w,bin,model,root,ask,showAsk,commit,controls,refresh,assign,thumb,created}){
+function xsSeriesUI({w,bin,model,root,collection,ask,showAsk,commit,controls,refresh,assign,thumb,created}){
  const folders=()=>w.series||[]
  const cards=()=>bin.live(w)
  const find=id=>folders().find(f=>f.id===id)
@@ -73,6 +73,7 @@ function xsSeriesUI({w,bin,model,root,ask,showAsk,commit,controls,refresh,assign
  }
  function render(){
    const all=cards(),records=folders(),offset=root.scrollLeft
+   collection.classList.toggle('sf-populated',records.length>0)
    root.replaceChildren()
    const groups=new Map()
    for(const p of all){

@@ -35,6 +35,7 @@ function xsCardFace(container,p,photo){
  const title=element(text,'strong','pf-title',p.title||xt('作品标题'))
  title.title=p.title||''
  const author=fanByline(p)
+ title.classList.toggle('pf-compact',!!(p.summary&&(author||site==='AO3')))
  if(author||site==='AO3')element(text,'span','pf-author',site==='AO3'?(author?'by '+author:xt('匿名')):author)
  if(p.summary)element(text,'span','pf-summary',p.summary)
  if(p.review)element(text,'span','pf-note',p.review)
@@ -45,6 +46,7 @@ function xsCardFace(container,p,photo){
  const label=p.rating?p.rating/2+xt(' 星'):xt('未评')
  element(base,'span','pf-value',label)
  const originLabel=xsOriginLabel(p.origin)
+ base.classList.toggle('pf-with-origin',!!originLabel)
  if(originLabel)element(base,'span','bm-origin',originLabel)
  if(photo){
    const art=element(root,'span','pf-image')
