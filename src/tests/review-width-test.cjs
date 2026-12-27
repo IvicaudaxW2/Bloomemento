@@ -2,12 +2,12 @@
 // Microsoft Playwright (Apache-2.0) https://github.com/microsoft/playwright, see SOURCES.md.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const {chromium}=require('playwright-core')
-const {body}=require('./source-graph.cjs')
+const {body}=require('../build/source-graph.cjs')
 const read=file=>fs.readFileSync(file,'utf8')
 function fixture(){
  let html
  const localFs={readFileSync:read,writeFileSync:(_,s)=>{html=s}}
- vm.runInNewContext(read('layout-qa.cjs'),{require:name=>{assert.equal(name,'node:fs');return localFs}})
+ vm.runInNewContext(read('src/tests/layout-qa.cjs'),{require:name=>{assert.equal(name,'node:fs');return localFs}})
  return html
 }
 ;(async()=>{
@@ -21,7 +21,7 @@ function fixture(){
   await page.setContent(fixture())
   // Exercise edited modules against the existing runtime, without rebuilding it.
   await page.addScriptTag({content:'(()=>{\n'+body('import-ui.js')+'\nwindow.reassignProbe=xsReassign;window.ImportProbe=LikeFlow})()'})
-  await page.addStyleTag({content:read('finishing.css')})
+  await page.addStyleTag({content:read('src/styles/finishing.css')})
   const mode=process.argv[2]||'manual'
   await page.evaluate(()=>{
     flow.close();xsSetLanguage('zh')
@@ -56,13 +56,13 @@ function fixture(){
     })
     report.widths.push(result)
     if(result.title<112||result.linkHidden||result.clipped||result.overlaps||!result.save)report.issues.push(screen)
-    if(screen===1360||screen===701||screen===540)await page.screenshot({path:'../review-width-'+screen+'-'+mode+'.png',animations:'disabled'})
+    if(screen===1360||screen===701||screen===540)await page.screenshot({path:'.build/review-width-'+screen+'-'+mode+'.png',animations:'disabled'})
   }
   await page.locator('.xs-title-input input').first().fill('借伞')
   await page.locator('.xf-row input[type=checkbox]').last().uncheck()
   await page.locator('.xf-row .xs-status select').first().selectOption('视频')
   report.usable=await page.evaluate(()=>mix.rows[0].title==='借伞'&&mix.rows[0].category==='视频'&&mix.rows[2].selected===false&&mix.save.textContent.includes('2'))
-  fs.writeFileSync('../review-width-'+mode+'.json',JSON.stringify(report,null,2))
+  fs.writeFileSync('.build/review-width-'+mode+'.json',JSON.stringify(report,null,2))
   console.log(report.issues,report.usable,report.widths.map(x=>[x.viewport,x.dialog,x.inputBox,x.title,x.linkHidden]))
   assert(!report.issues.length&&report.usable&&!errors.length)
  }finally{await browser.close()}

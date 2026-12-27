@@ -3,7 +3,7 @@
 const ts=require('typescript')
 const fs=require('node:fs'),path=require('node:path')
 function inspect(file){
- const raw=fs.readFileSync(path.join(__dirname,file),'utf8')
+ const raw=fs.readFileSync(path.join(__dirname,'..',file),'utf8')
  const tree=ts.createSourceFile(file,raw,ts.ScriptTarget.ES2022,true,ts.ScriptKind.JS)
  const imports=[],provides=new Set(),edits=[]
  for(const n of tree.statements){

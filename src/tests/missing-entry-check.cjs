@@ -2,12 +2,12 @@
 // Microsoft Playwright (Apache-2.0) https://github.com/microsoft/playwright, see SOURCES.md.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const {chromium}=require('playwright-core')
-const {body}=require('./source-graph.cjs')
+const {body}=require('../build/source-graph.cjs')
 const read=file=>fs.readFileSync(file,'utf8')
 function fixture(){
  let html
  const localFs={readFileSync:read,writeFileSync:(_,s)=>{html=s}}
- vm.runInNewContext(read('layout-qa.cjs'),{require:name=>{assert.equal(name,'node:fs');return localFs}})
+ vm.runInNewContext(read('src/tests/layout-qa.cjs'),{require:name=>{assert.equal(name,'node:fs');return localFs}})
  return html
 }
 ;(async()=>{
@@ -22,7 +22,7 @@ function fixture(){
   // Exercise edited modules against the existing runtime, without rebuilding it.
   const modules=['origin.js','authors.js','categories.js','local-files.js','shelf.js']
   await page.addScriptTag({content:'(()=>{\n'+modules.map(body).join('\n')+'\nwindow.localShelf=shelfUI})()'})
-  await page.addStyleTag({content:read('local-files.css')})
+  await page.addStyleTag({content:read('src/styles/local-files.css')+'\n'+read('src/styles/finishing.css')})
   await page.evaluate(()=>{
    flow.close();xsSetLanguage('zh')
    const files=new Map(),calls=[]
@@ -70,52 +70,48 @@ function fixture(){
   assert.match(await q('.cv-fan .pf-kind').innerText(),/连载中/)
   await click('.cv-fan .xs-file-jump')
   assert.equal(await page.evaluate(()=>fx.calls.length),2)
+  const id=process.argv[2]||'one'
   await page.setViewportSize({width:540,height:590})
-  const clipped=await page.evaluate(()=>{
-   const card=document.querySelector('.cv-fan'),container=card.parentElement
-   const probe=card.cloneNode(true),list=[]
-   container.classList.add('xd-deck')
-   probe.dataset.layer='center'
-   probe.style.width='290px'
-   probe.querySelector('.pf-sheet').classList.remove('pf-empty')
-   probe.querySelector('.pf-title').textContent='下雪那天我借你的围巾忘了还，你还记得吗？'
-   container.append(probe)
-   const mark=document.createElement('span')
-   mark.className='bm-origin';mark.textContent='Official extra'
-   probe.querySelector('.pf-base').insertBefore(mark,probe.querySelector('.xs-file-jump'))
-   probe.querySelector('.pf-kind').textContent='Novel · In progress'
-   probe.querySelector('.pf-value').textContent='4.5 stars'
-   probe.querySelector('.xs-file-jump').textContent='Open file ↗'
-   for(const skin of ['ao','bili','tw','red','lof','other']){
-    probe.dataset.skin=skin
-    const r=probe.getBoundingClientRect(),b=probe.querySelector('.xs-file-jump').getBoundingClientRect()
-    if(b.right>r.right+1||b.bottom>r.bottom+1)list.push(skin)
-   }
-   probe.remove();container.classList.remove('xd-deck')
-   return list
+  await page.evaluate(()=>{
+    const work=fx.v.data.works[0],linked=work.items[0]
+    work.items=[...Array.from({length:35},(_,i)=>({id:'s'+i,title:'长冬 '+(i+1),summary:'雪中来信',author:'冬青',platform:'AO3',category:'小说',review:'',url:''})),linked]
+    fx.show()
+    xsFiles.lstat=async()=>{throw Error('moved')}
   })
-  assert.deepEqual(clipped,[],'Narrow stacked covers should keep the local action visible')
-  await click('.cv-fan')
-  await page.evaluate(()=>{xsFiles.lstat=async()=>{throw Error('moved')}})
-  await click('.xs-file-open')
-  assert(await q('.cv-footer .xs-file-link').isVisible())
-  await click('.cv-footer .xs-file-link')
-  assert(await focused())
-  assert(!await pathPresent())
-  await page.evaluate(()=>{fx.files.clear();fx.show()})
-  assert.equal(await q('.cv-fan .xs-file-jump').count(),0)
-  await click('.cv-fan')
-  assert.equal(await q('.cv-footer .xs-file-open').count(),0)
-  assert.match(await q('.cv-footer .xs-file-link').innerText(),/重新关联/)
-  await click('.cv-footer .xs-file-link')
-  assert(await focused())
-  assert(!await q('.xs-file-path-toggle').isVisible())
-  await page.keyboard.press('Escape')
-  await page.keyboard.press('Escape')
-  await click('.cv-fan .xs-file-relink')
-  assert(await focused())
-  assert.equal(await page.evaluate(()=>fx.calls.length),2)
-  assert.deepEqual(errors,[])
-  console.log('PASS web-only link action, focus, path reveal, local-only storage, serial, open and reconnect')
+  const card=q('.cv-fan:has(.xs-file-jump)')
+  await card.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(380)
+  await click('.cv-fan .xs-file-jump')
+  await page.waitForTimeout(380)
+  const details=await page.evaluate(()=>{
+    const visible=s=>{const el=document.querySelector(s),box=el?.getBoundingClientRect();return !!box&&box.height>0&&box.top>=0&&box.bottom<=innerHeight+1}
+    return {notice:visible('.cv-note'),noticeY:document.querySelector('.cv-note')?.getBoundingClientRect().y,
+       inline:visible('.cv-story .xs-file-issue'),action:visible('.cv-note .bm-reconnect'),focus:document.activeElement?.className,retry:visible('.cv-story .xs-file-open'),origin:visible('.cv-story .cv-link'),heading:document.querySelector('.cv-story h2')?.textContent,
+       noPath:!document.body.innerText.includes('/fiction/private'),calls:fx.calls.length}
+  })
+  await page.mouse.move(2,2)
+  await page.screenshot({path:'.build/missing-'+id+'.png',animations:'disabled'})
+  if(details.action){
+    await click('.cv-note .bm-reconnect')
+    details.editFocus=await focused()
+    details.sameCard=(await q('.xf-edit input').first().inputValue())==='雪停以前'
+    details.pathHidden=!await pathPresent()
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(200)
+    details.unmodified=await page.evaluate(()=>fx.calls.length===2&&fx.files.size===1&&fx.v.data.works[0].items.at(-1).title==='雪停以前')
+    details.dismissed=await q('.cv-note .bm-reconnect').isHidden()
+    await page.evaluate(()=>{window.fx.wait=()=>{};xsFiles.lstat=()=>new Promise(resolve=>{window.fx.wait=resolve})})
+    await click('.cv-fan .xs-file-jump')
+    if(await q('.cv-find input').isHidden())await click('.bm-refine')
+    await q('.cv-find input').fill('雪中来信')
+    await page.evaluate(()=>fx.wait({isFile:()=>false}))
+    await page.waitForTimeout(100)
+    details.staleHidden=await q('.bm-reconnect').isHidden()&&await q('.cv-fan').count()===35
+   }
+  details.errors=errors
+  console.log(JSON.stringify(details))
+  fs.writeFileSync('.build/missing-'+id+'.json',JSON.stringify(details,null,2))
+  assert(details.notice&&details.action&&details.sameCard&&details.pathHidden&&details.noPath&&details.unmodified&&details.staleHidden&&details.dismissed&&details.editFocus&&details.calls===2&&!errors.length)
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1})

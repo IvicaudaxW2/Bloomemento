@@ -1,7 +1,7 @@
 // Local checks based on Obsidian's release instructions:
 // https://docs.obsidian.md/plugins/releasing/submit-plugin
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
-const read=name=>fs.readFileSync(path.resolve(__dirname,name))
+const read=name=>fs.readFileSync(path.resolve(__dirname,'../..',name))
 const info=JSON.parse(read('manifest.json'))
 assert.equal(info.id,'xinshangshenghua')
 assert.equal(info.isDesktopOnly,true)

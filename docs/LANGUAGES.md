@@ -10,4 +10,4 @@
 - 用户输入、作品名、作者和平台原始字段保持原样。分类选择框只翻译可见的选项，底层仍保存同一个分类值，切换语言后能继续筛选旧收藏。
 
 
-语言代号参考 Obsidian 团队的 [语言资源](https://github.com/obsidianmd/obsidian-translations)。测试来源见 [来源与署名](SOURCES.md)。
+语言代号参考 Obsidian 团队的 [语言资源](https://github.com/obsidianmd/obsidian-translations)。测试来源见 [来源与署名](../SOURCES.md)。

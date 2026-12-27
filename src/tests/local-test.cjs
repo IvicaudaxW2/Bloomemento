@@ -8,7 +8,7 @@ const storage=new Map()
 const app={vault:{adapter:{read:async()=>raw}},saveLocalStorage:(k,v)=>v===null?storage.delete(k):storage.set(k,v),loadLocalStorage:k=>storage.get(k)}
 const tag=()=>({files:[],setAttribute(){},click(){}})
 const api=new Function('xsFiles','xsNodePath','xsElectron','xt','uid','element','button',
- require('./source-graph.cjs').body('local-files.js')+'\nreturn {xsCheckFile,xsOpenFile,xsFileField}')(
+ require('../build/source-graph.cjs').body('local-files.js')+'\nreturn {xsCheckFile,xsOpenFile,xsFileField}')(
  fs,path,electron,s=>s,require('node:crypto').randomUUID,root=>{const el=tag();(root.children??=[]).push(el);return el},tag)
 async function test(){
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'bloomemento-test-'))

@@ -2,12 +2,12 @@
 // In-memory fixture mirrors layout-qa.cjs. No vault, network, OS clipboard or operating system image writes.
 const fs=require('node:fs'),ts=require('typescript'),{chromium}=require('playwright-core')
 const read=name=>fs.readFileSync(name,'utf8'),mode=process.argv[2]||'trial',before=mode==='before'
-const build=read('build-desktop.cjs')
+const build=read('src/build/build-desktop.cjs')
 const modules=key=>[...build.split('const '+key+'=[')[1].split(']')[0].matchAll(/'([^']+)'/g)].map(m=>m[1])
-const raw=require('./source-graph.cjs').join(['imports.js','legacy.js',...modules('sources')])
+const raw=require('../build/source-graph.cjs').join(['imports.js','legacy.js',...modules('sources')])
 const script=ts.transpileModule(raw,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText
-const sheet=['legacy.css',...modules('styles')].map(read).join('\n')
-const shell=read('layout-qa.cjs').split('const head='+String.fromCharCode(96))[1].split('const testView=')[0].replace(/^[$][{]code\.replaceAll.+$/m,()=>script.replaceAll('</script','<\\/script')).replace('$'+'{styles}',()=>sheet)
+const sheet=['legacy.css',...modules('styles')].map(file=>read('src/styles/'+file)).join('\n')
+const shell=read('src/tests/layout-qa.cjs').split('const head='+String.fromCharCode(96))[1].split('const testView=')[0].replace(/^[$][{]code\.replaceAll.+$/m,()=>script.replaceAll('</script','<\\/script')).replace('$'+'{styles}',()=>sheet)
 const fixture=String.raw`
 const fake={id:'a',title:'月台以北',items:[
  {id:'w1',origin:'extra',category:'小说',author:'小满',title:'写在车票背面',url:'https://archiveofourown.org/works/1111',summary:'雨夜借伞，末班车正好进站。',review:'把这一段读了两遍。',rating:10},
@@ -50,7 +50,7 @@ window.launch=(lang='zh',annual=false,config='')=>{
  await p.route('**/*',route=>{r.network.push(route.request().url());return route.abort()})
  const q=s=>p.locator(s),post=q('[data-field=post]'),tags=q('[data-field=tags]'),ticks=q('.xp-list input'),save=q('.xs-actions .mod-cta')
  const check=(name,ok)=>r.checks[name]=!!ok
- const shot=async n=>q('.xp-share').screenshot({path:'../share-'+n+'-'+mode+'.png'})
+ const shot=async n=>q('.xp-share').screenshot({path:'.build/share-'+n+'-'+mode+'.png'})
  const ready=async()=>p.waitForFunction(()=>document.querySelector('.xp-share .mod-cta')?.disabled===false)
  const open=async(...args)=>{await p.evaluate(args=>launch(...args),args);await ready()}
  try{
@@ -153,7 +153,7 @@ window.launch=(lang='zh',annual=false,config='')=>{
   check('layout',r.sizes.every(x=>x.extra<=1&&x.footBottom<=0&&x.shortest>=32&&!x.cut))
  }catch(err){r.errors.push(err.stack.slice(0,500))}
  finally{
-  console.log(JSON.stringify(r));fs.writeFileSync('../share-'+mode+'.json',JSON.stringify(r,null,2))
+  console.log(JSON.stringify(r));fs.writeFileSync('.build/share-'+mode+'.json',JSON.stringify(r,null,2))
   await b.close()
   if(r.errors.length||r.network.length||!before&&Object.values(r.checks).includes(false))process.exitCode=1
  }

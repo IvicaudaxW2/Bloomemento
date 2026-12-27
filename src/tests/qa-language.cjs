@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),test=require('node:test')
 function host(lang){
  const files=['locale-data','locale','languages','pages','manage']
- return vm.runInNewContext(files.map(f=>require('./source-graph.cjs').body(f+'.js')).join('\n')+'\n;({xt,xsWord,xsUnits,xsLocalRoot,xsSetLanguage,xsLanguageNames,xsStrings,rows:xsActionRows,keys:xsActionKeys})',{xsHost:{getLanguage:()=>lang}})
+ return vm.runInNewContext(files.map(f=>require('../build/source-graph.cjs').body(f+'.js')).join('\n')+'\n;({xt,xsWord,xsUnits,xsLocalRoot,xsSetLanguage,xsLanguageNames,xsStrings,rows:xsActionRows,keys:xsActionKeys})',{xsHost:{getLanguage:()=>lang}})
 }
 for(const [input,code,title,dir] of [['hi-IN','hi','मेरा संग्रह','ltr'],['fil-PH','fil','Koleksiyon ko','ltr'],['tl','fil','Koleksiyon ko','ltr'],['ur_PK','ur','میرا مجموعہ','rtl'],['zh-Hant-HK','zh-TW','我的收藏','ltr'],['en-GB','en-GB','My collection','ltr']]){
  test('Host '+input,()=>{
@@ -42,7 +42,7 @@ test('Every locale offers localized actions including restore, import and sort',
  }
 })
 test('Desktop name and existing plugin ID',()=>{
- const manifest=require('./manifest.json')
+ const manifest=require('../../manifest.json')
  assert.equal(manifest.id,'xinshangshenghua')
  assert.match(manifest.name,/Bloomemento/)
  assert.match(manifest.name,/心上生花/)
@@ -58,7 +58,7 @@ test('Common actions stay aligned when translators edit a row',()=>{
 // Exercise the real poster and caption functions. Only the canvas and host are stubs.
 function albumHost(){
  const files=['locale-data','locale','languages','pages','manage','legacy','origin','likes-flow','authors','medium-fields','signature','album']
- const code=files.map(f=>require('./source-graph.cjs').body(f+'.js')).join('\n')
+ const code=files.map(f=>require('../build/source-graph.cjs').body(f+'.js')).join('\n')
  const labels=[]
  const gradient=()=>({addColorStop(){}})
  const ctx=new Proxy({createLinearGradient:gradient,createRadialGradient:gradient,measureText:s=>({width:[...s].length*8}),fillText:s=>labels.push(s)},{get:(obj,key)=>obj[key]??(()=>{})})

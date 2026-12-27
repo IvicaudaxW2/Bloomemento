@@ -2,12 +2,12 @@
 // Microsoft Playwright (Apache-2.0) https://github.com/microsoft/playwright, see SOURCES.md.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const {chromium}=require('playwright-core')
-const {body}=require('./source-graph.cjs')
+const {body}=require('../build/source-graph.cjs')
 const read=file=>fs.readFileSync(file,'utf8')
 function fixture(){
  let html
  const localFs={readFileSync:read,writeFileSync:(_,s)=>{html=s}}
- vm.runInNewContext(read('layout-qa.cjs'),{require:name=>{assert.equal(name,'node:fs');return localFs}})
+ vm.runInNewContext(read('src/tests/layout-qa.cjs'),{require:name=>{assert.equal(name,'node:fs');return localFs}})
  return html
 }
 ;(async()=>{
@@ -21,7 +21,7 @@ function fixture(){
   await page.setContent(fixture())
   // Exercise edited modules against the existing runtime, without rebuilding it.
   await page.addScriptTag({content:'(()=>{\n'+body('import-ui.js')+'\nwindow.reassignProbe=xsReassign;window.ImportProbe=LikeFlow})()'})
-  await page.addStyleTag({content:read('finishing.css')})
+  await page.addStyleTag({content:read('src/styles/finishing.css')})
   const mode=process.argv[2]||'manual'
   await page.evaluate(()=>{
     flow.close();xsSetLanguage('zh')
@@ -38,7 +38,7 @@ function fixture(){
   await box.nth(1).uncheck()
   result.partial=await state()
   await page.mouse.move(8,5);await page.waitForTimeout(330)
-  await page.screenshot({path:'../bulk-'+mode+'.png',animations:'disabled'})
+  await page.screenshot({path:'.build/bulk-'+mode+'.png',animations:'disabled'})
   await all.click();result.reselect=await state()
   await all.click();result.none=await state()
   await all.click();await box.nth(1).uncheck()
@@ -70,7 +70,7 @@ function fixture(){
   result.afterNone=await state()
   result.errors=errors
   console.log(JSON.stringify(result))
-  fs.writeFileSync('../bulk-'+mode+'.json',JSON.stringify(result,null,2))
+  fs.writeFileSync('.build/bulk-'+mode+'.json',JSON.stringify(result,null,2))
   assert.equal(result.partial[0],'全选')
   assert.equal(result.partial[1],2)
   assert.equal(result.reselect[0],'取消全选')

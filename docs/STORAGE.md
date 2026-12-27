@@ -1,10 +1,10 @@
 # 心上生花 · 插件设置
 
-[返回 README](README.md) · [English](SETTINGS.en.md)
+[返回 README](../README.md) · [English](SETTINGS.en.md)
 
 点 Obsidian 左下角的齿轮，在左栏「第三方插件」下选择 **Bloomemento · 心上生花**。如果列表很长，在设置里搜 `Bloomemento`。
 
-![插件设置入口](docs/settings.png)
+![插件设置入口](settings.png)
 
 只想收藏链接、写点评、关联本地文件或导入 X 归档，直接用默认设置就行。
 
@@ -20,7 +20,7 @@
 
 ## 备份与恢复
 
-![迁移目录、每日备份、导出、缺图检测和恢复入口](docs/backup.png)
+![迁移目录、每日备份、导出、缺图检测和恢复入口](backup.png)
 
 **更换收藏目录**
 
@@ -40,7 +40,7 @@
 
 也可以从收藏首页点「封面设置」。**只改新图片的保存位置用这里，要搬整个收藏用上面的「迁移目录」。**
 
-![本机封面文件夹](docs/cover-folder.png)
+![本机封面文件夹](cover-folder.png)
 
 **存到本机**　「本机封面文件夹」留空即可。想放到指定文件夹，就填库内路径，例如 `收藏/封面`，点「保存设置」。只影响新图，旧图留在原处。
 
@@ -55,7 +55,7 @@
 
 **填写示例**　如果 PicGo 返回 `https://i.imgur.com/example.png`，图片域名只填 `i.imgur.com`。端口填本机服务端口，例如 `36677`。图床密钥留在 PicGo 里。
 
-![PicGo 的图片域名、端口与上传确认](docs/picgo.png)
+![PicGo 的图片域名、端口与上传确认](picgo.png)
 
 关闭收藏页后，本次上传许可失效。上传会使用系统临时目录。图床收到文件后，插件才能验证返回地址。[支持的图床和封面来源](COVER-SOURCES.md)
 

@@ -1,7 +1,7 @@
 // Offline fixtures. Read the actual import paths without opening any site or vault.
 const test=require('node:test')
 const assert=require('node:assert/strict')
-const {body}=require('./source-graph.cjs')
+const {body}=require('../build/source-graph.cjs')
 const modules=['legacy.js','collection-bin.js','categories.js','origin.js','original.js','medium-fields.js','likes-flow.js','browse.js']
 const code=modules.map(body).join('\n')
 const {commitLikes,deriveRows,xsSavePicks,xsBrowseRows}=new Function(

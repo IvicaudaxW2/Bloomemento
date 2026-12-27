@@ -1,8 +1,8 @@
 const {test}=require('node:test'), assert=require('node:assert/strict'),fs=require('node:fs')
-const {body}=require('./source-graph.cjs')
+const {body}=require('../build/source-graph.cjs')
 const fixture=()=>[{category:'图片',title:'番外！',platform:'X'},{category:'小说',title:'旅行',origin:'extra',platform:'AO3'},{category:'图片',title:'雨夜',origin:'fan',platform:'X'},{category:'图片',title:'海报',origin:'official',platform:'X'}]
 const init=()=>{
- const full=['origin.js','authors.js','categories.js'].filter(f=>fs.existsSync(f)).map(f=>body(f)).join('\n')
+ const full=['origin.js','authors.js','categories.js'].filter(f=>fs.existsSync('src/'+f)).map(f=>body(f)).join('\n')
  return Function('xsWord','norm','address','statusURL','dossier','simpleLabel','nameForms',full+'\nreturn {fanCategories,matchesLibrary}')(c=>c,x=>String(x||'').trim().replace(/\s+/g,' '),()=>null,()=>null,()=>({leads:[],leadAliases:[],aliases:[]}),x=>x,()=>[])
 }
 test('作品性质和媒体分类可交叉筛选，切换时不保留隐藏的勾选',()=>{

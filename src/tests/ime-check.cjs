@@ -1,9 +1,9 @@
 // Bloomemento 1.0.0 offline interaction probe. Synthetic titles only.
 // Microsoft Playwright Core (Apache-2.0) https://github.com/microsoft/playwright
 const fs=require('node:fs'),{chromium}=require('playwright-core'),{pathToFileURL}=require('node:url')
-const {body}=require('./source-graph.cjs'),mode=process.argv[2]||'trial'
+const {body}=require('../build/source-graph.cjs'),mode=process.argv[2]||'trial'
 const pre=fs.readFileSync('layout-qa.html','utf8').split('const testView=')[0]
-fs.writeFileSync('../ime.html',pre+`
+fs.writeFileSync('.build/ime.html',pre+`
 ;(()=>{
 ${['authors.js','categories.js','shelf.js'].map(body).join('\n')}
 window.currentShelf=shelfUI
@@ -21,19 +21,19 @@ window.reloadData=()=>{view.ui.close();view.data=structuredClone(window.latest);
 ;(async()=>{
  const b=await chromium.launch(),p=await b.newPage({viewport:{width:1100,height:800},reducedMotion:'reduce'})
  const r={host:'1.0.0 / mocked Obsidian UI / local in-memory / synthetic data',network:[],errors:[]}
- const log=()=>fs.writeFileSync('../ime-'+mode+'.json',JSON.stringify(r,null,2))
+ const log=()=>fs.writeFileSync('.build/ime-'+mode+'.json',JSON.stringify(r,null,2))
  try{
  p.setDefaultTimeout(2700)
  p.on('pageerror',e=>r.errors.push(e.message))
  await p.route(/^https?:/,route=>{r.network.push('blocked');route.abort()})
  const q=s=>p.locator(s).first(),wait=async(ms=220)=>p.waitForTimeout(ms)
- const shot=async n=>{await p.mouse.move(3,3);await wait(300);await p.screenshot({path:'../'+n+'.png',animations:'disabled'})}
+ const shot=async n=>{await p.mouse.move(3,3);await wait(300);await p.screenshot({path:'.build/'+n+'.png',animations:'disabled'})}
  const click=async s=>{await q(s).click();await wait()}
  const add=()=>click('.cv-toptools button:has-text("添加作品")')
  const card=async(title,note,url='')=>{if(url)await q('[data-field=link]').fill(url);await q('[data-field=title]').fill(title);await q('[data-field=summary]').fill(note);await wait()}
  const submit=async()=>{await click('.modal .mod-cta');if(await p.locator('.modal').count()&&!(await p.locator('.pf-add').count()))throw Error(await q('.modal .xs-actions').innerText())}
- await p.goto(pathToFileURL('../ime.html').href);await wait()
- await p.addStyleTag({content:fs.readFileSync('finishing.css','utf8')})
+ await p.goto(pathToFileURL('.build/ime.html').href);await wait()
+ await p.addStyleTag({content:fs.readFileSync('src/styles/finishing.css','utf8')})
  const act=async fn=>{await p.evaluate(fn);await wait()}
  await act(()=>{
    const work=(id,title,items)=>({id,title,items,cover:'',rating:null,leads:[],review:'',addedAt:'2026-01-08T10:00:00Z'})
@@ -99,6 +99,6 @@ window.reloadData=()=>{view.ui.close();view.data=structuredClone(window.latest);
  await commit('小满')
  checks.authorCommit=await n('.xc-item')===3
  if(r.errors.length||r.network.length||!Object.values(checks).every(Boolean))process.exitCode=1
- }catch(e){r.errors.push(String(e.message).slice(0,270));await p.screenshot({path:'../clues-error.png'});process.exitCode=1}
+ }catch(e){r.errors.push(String(e.message).slice(0,270));await p.screenshot({path:'.build/clues-error.png'});process.exitCode=1}
  finally{log();console.log(JSON.stringify(r));await b.close()}
 })()

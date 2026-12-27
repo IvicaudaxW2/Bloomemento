@@ -271,7 +271,7 @@ async function main(){
  const item=(m,cls)=>m.contentEl.all().find(n=>n.className===cls)
  const vm=require('vm')
  ok(f.nav.other.children.length===5&&f.nav.other.children.slice(1).every(b=>b['aria-label']),'四平台入口有独立的可访问名称')
- const rawUI=read('browse-ui.js')+read('browse.js')
+ const rawUI=read('src/browse-ui.js')+read('src/browse.js')
  ok(!/scroll(?:To|By|IntoView)|setInterval|fetch\(|requestUrl|\.cookie|localStorage|sessionStorage|\.click\(|MutationObserver/.test(rawUI),'四站不带自动翻页、自动滚动、后台读取或请求')
  for(const [site,url,clean,category] of urls){
    const vv=view();vv.ui.reveal=()=>{}

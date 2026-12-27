@@ -8,7 +8,7 @@
 
 **支持 5 个平台**　哔哩哔哩 · 网易 LOFTER · 小红书 · X（原 Twitter） · Archive of Our Own（AO3）
 
-[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [安装](#安装) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](README.en.md)
+[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [安装](#安装) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](docs/STORAGE.md#picgo-图床) · [English](README.en.md)
 
 ## 打开收藏
 
@@ -62,7 +62,7 @@
 
 ![在插件设置里调整语言、背景和联网](docs/settings.png)
 
-**封面默认保存在本机。** 已有 PicGo 的用户，在收藏首页点「封面设置」，开启上传，填写图片域名和本机端口（默认 `36677`）。[图床配置图解](STORAGE.md#picgo-图床) · [迁移与备份](STORAGE.md#备份与恢复)
+**封面默认保存在本机。** 已有 PicGo 的用户，在收藏首页点「封面设置」，开启上传，填写图片域名和本机端口（默认 `36677`）。[图床配置图解](docs/STORAGE.md#picgo-图床) · [迁移与备份](docs/STORAGE.md#备份与恢复)
 
 ## 数据与联网
 
@@ -72,4 +72,8 @@
 
 作者本人使用 X 网页导入期间，暂未遇到账号受限或停用的情况。使用前请查看 [X 自动化规则](https://help.x.com/en/rules-and-policies/x-automation)。
 
-[界面语言](LANGUAGES.md) · [源码构建](DEVELOPMENT.md) · [来源与署名](SOURCES.md) · [PolyForm 非商业许可](LICENSE)
+[界面语言](docs/LANGUAGES.md) · [源码构建](docs/DEVELOPMENT.md) · [来源与署名](SOURCES.md) · [PolyForm 非商业许可](LICENSE)
+
+## 从源码构建
+
+在仓库根目录使用 Node.js 22 或 24。先运行 `npm ci`，再运行 `npm test` 构建并测试。只需构建时运行 `npm run build`。插件文件 `main.js`、`manifest.json` 和 `styles.css` 都在根目录。

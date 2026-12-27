@@ -8,7 +8,7 @@ You tapped the little heart and kept scrolling. Years later, you’re digging th
 
 **5 supported platforms**　Bilibili · NetEase LOFTER · Xiaohongshu (RedNote) · X (formerly Twitter) · Archive of Our Own (AO3)
 
-[Download 1.0.0](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [Install](#installation) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](SETTINGS.en.md#picgo) · [简体中文](README.md)
+[Download 1.0.0](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [Install](#installation) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](docs/SETTINGS.en.md#picgo) · [简体中文](README.md)
 
 ## Open your collection
 
@@ -62,7 +62,7 @@ Click the gear in the lower left and search for `Bloomemento`. Local collections
 
 ![The plugin in Obsidian settings, shown in Chinese](docs/settings.png)
 
-**Covers stay on your device by default.** To upload through PicGo, open **Cover settings** on the shelf, enable uploads and enter the image hostname and local port (default `36677`). [PicGo setup](SETTINGS.en.md#picgo) · [Backup and restore](SETTINGS.en.md#backup-and-restore)
+**Covers stay on your device by default.** To upload through PicGo, open **Cover settings** on the shelf, enable uploads and enter the image hostname and local port (default `36677`). [PicGo setup](docs/SETTINGS.en.md#picgo) · [Backup and restore](docs/SETTINGS.en.md#backup-and-restore)
 
 ## Data and connections
 
@@ -72,4 +72,8 @@ Browsing and link previews contact the selected platform. Some pages require sig
 
 The author has not experienced account restrictions or suspension while using the X web import. Check [X’s automation rules](https://help.x.com/en/rules-and-policies/x-automation) before using it.
 
-[Languages](LANGUAGES.md) · [Build](DEVELOPMENT.md) · [Credits](SOURCES.md) · [PolyForm Noncommercial](LICENSE)
+[Languages](docs/LANGUAGES.md) · [Build](docs/DEVELOPMENT.md) · [Credits](SOURCES.md) · [PolyForm Noncommercial](LICENSE)
+
+## Build from source
+
+Use Node.js 22 or 24 at the repository root. Run `npm ci`, then `npm test` to build and test. To build only, run `npm run build`. The plugin files `main.js`, `manifest.json` and `styles.css` are written to the root.

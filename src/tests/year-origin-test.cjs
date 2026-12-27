@@ -28,7 +28,7 @@ function fixture(lang='zh'){
    xsFanArt:()=>'',xsMediaForm:()=>({}),Modal,element,button,header:m=>m.contentEl,activeDocument:doc,
    collectionBin:data=>({live:w=>w?data:[work]}),
    bmChronicle:s=>{const rows=s.rows.map(r=>({...r,credits:[],site:r.p.platform,ord:r.d.getDate()}));return {rows,books:group(rows,r=>r.w),days:group(rows,r=>r.ord),authors:new Map(),ranked:m=>[...m]}}}
- const src=['signature.js','album.js','yearbook.js','journal.js'].map(file=>fs.readFileSync(path.join(__dirname,file),'utf8').replace(/^(?:import|export) .*$/gm,'')).join('\n')
+ const src=['signature.js','album.js','yearbook.js','journal.js'].map(file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8').replace(/^(?:import|export) .*$/gm,'')).join('\n')
  const api=vm.runInNewContext(src+'\n;({xsPostText,xsPoster,XSYearbook,BMJournal})',env)
  const tree=n=>[n,...(n.children||[]).flatMap(tree)]
  function page(Type,data){

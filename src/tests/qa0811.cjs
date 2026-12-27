@@ -112,7 +112,7 @@ require('./layout-qa.cjs')
   assert(status.oldUI&&status.names.some(n=>n.includes('备份'))&&status.backup&&status.owner,JSON.stringify(status))
   assert.deepEqual(errors,[])
   await p.setViewportSize({width:850,height:920})
-  await p.locator('.modal').last().screenshot({path:'../backup-dialog.png'})
+  await p.locator('.modal').last().screenshot({path:'.build/backup-dialog.png'})
   console.log('PASS native and legacy settings, migration path, network status, language, explorer visibility, backup modal, popout, offline')
  }finally{await b.close()}
 })().catch(e=>{console.error(e.message.slice(0,600));process.exitCode=1})

@@ -6,7 +6,7 @@ require('./layout-qa.cjs')
  try{
  const errors=[],external=[]
  const markup=fs.readFileSync('layout-qa.html','utf8')
- const locales=Object.keys(require('node:vm').runInNewContext(['locale-data.js','locale.js','languages.js','pages.js'].map(f=>require('./source-graph.cjs').body(f)).join('\n')+'\n;xsLanguageNames'))
+ const locales=Object.keys(require('node:vm').runInNewContext(['locale-data.js','locale.js','languages.js','pages.js'].map(f=>require('../build/source-graph.cjs').body(f)).join('\n')+'\n;xsLanguageNames'))
  if(locales.length!==54)throw Error('wrong locale count '+locales.length)
  for(const lang of locales)for(const width of [1150,480]){
  const p=await b.newPage({viewport:{width,height:800},colorScheme:width===480?'dark':'light'})

@@ -4,8 +4,8 @@
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
   "scripts": {
-    "build": "node build-desktop.cjs",
-    "test": "npm run build && node verify-assets.cjs && node local-test.cjs && node check.cjs && node qa087.cjs && node --test qa-language.cjs find-origin-test.cjs import-origin-test.cjs year-origin-test.cjs link-key.test.cjs"
+    "build": "node src/build/build-desktop.cjs",
+    "test": "npm run build && node src/tests/verify-assets.cjs && node src/tests/local-test.cjs && node src/tests/check.cjs && node src/tests/qa087.cjs && node --test src/tests/qa-language.cjs src/tests/find-origin-test.cjs src/tests/import-origin-test.cjs src/tests/year-origin-test.cjs src/tests/link-key.test.cjs"
   },
   "devDependencies": {
     "typescript": "5.9.3"

@@ -10,7 +10,7 @@ async function main(){
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'xin-collection-'))
  const file=rel=>path.join(root,...rel.split('/'))
  const a={getBasePath:()=>root,read:f=>fs.readFile(file(f),'utf8'),readBinary:f=>fs.readFile(file(f)),write:(f,v)=>fs.writeFile(file(f),v),mkdir:f=>fs.mkdir(file(f)),exists:async f=>{try{await fs.stat(file(f));return true}catch{return false}},list:async f=>({files:(await fs.readdir(file(f))).map(name=>f+'/'+name)})}
- const plugin=()=>({manifest:require('./manifest.json'),app:{vault:{configDir:'.obsidian',adapter:a,getFiles:()=>[]},workspace:{getLeavesOfType:()=>[]}}})
+ const plugin=()=>({manifest:require('../../manifest.json'),app:{vault:{configDir:'.obsidian',adapter:a,getFiles:()=>[]},workspace:{getLeavesOfType:()=>[]}}})
  let pl=plugin()
  const {index,privatePics}=api.locations(pl)
  await fs.mkdir(file(privatePics),{recursive:true})

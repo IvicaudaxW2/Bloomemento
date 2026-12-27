@@ -2,7 +2,7 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
 const vm=require('node:vm')
-const {body}=require('./source-graph.cjs')
+const {body}=require('../build/source-graph.cjs')
 const src=['legacy.js','original.js','browse.js'].map(body).join('\n')
 const {parse,key,xsDuplicate,xsWorkLink,xsVisibleWorks,xsBrowseRows}=new Function(
   'xsHost','xsHttps','xsZip','xsBuffer','likeKinds','bpCover',
