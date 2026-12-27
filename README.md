@@ -1,4 +1,42 @@
-# 心上生花 · Bloomemento
+# Bloomemento · 心上生花
+
+**Bloomemento** is an Obsidian desktop plugin for collecting fanfiction, art, edits, and official extras. Open a favorite book, show, or game to find everything you saved from X, Bilibili, LOFTER, Xiaohongshu (RedNote), and Archive of Our Own (AO3).
+
+**Import X likes in batches.** Bloomemento automatically matches posts to titles in your collection, skips duplicates, and leaves uncertain matches for you to review. Rate your favorites, jot down the scene you keep replaying, and share a few picks with a friend.
+
+[Download 1.0.0](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [English guide](README.en.md) · [简体中文](#心上生花) · [安装](#安装)
+
+<details>
+<summary>Quick start in English</summary>
+
+**Installation**
+
+1. Download `Bloomemento-1.0.0.zip` from [Release assets](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.0). Use `SHA256SUMS.txt` there to verify the download.
+2. Extract it and copy the entire `xinshangshenghua` folder into your vault’s `.obsidian/plugins/`.
+3. Reload Obsidian and enable Bloomemento in Community plugins.
+
+**Open your collection**
+
+Click the **disc icon** on the left ribbon. If it’s hidden, press **Ctrl + P** (**⌘ + P** on Mac) and search for **Open my collection**.
+
+Choose **New work**, open the title and select **Add to collection**. A card can hold both the original post and a link to a file on your computer.
+
+Search by title, creator, series, summary or your own notes. Type “never sent” to find *The Thirteenth Letter* from a note you left months ago. Inside a title, filter by platform, creator or category and sort by rating or date.
+
+**Bulk import**
+
+- **X** — Import `data/like.js` from your archive offline, or use the built-in browser to detect posts as you scroll. Automatic scrolling is optional.
+- **Bilibili, LOFTER, RedNote and AO3** — Browse and select the works you want to keep.
+
+Add aliases and character names to help Bloomemento match works to titles. It checks for duplicates, suggests categories and leaves uncertain matches for review.
+
+**Share images**
+
+Choose **Share images** inside a title and select up to **ten works**. For example, picking an edit and an official extra from *Northbound* gives you [an overview](docs/share-en.png), two individual cards and an editable caption.
+
+</details>
+
+## 心上生花
 
 原作里，两个人错过了末班车。后来有人把最后三十秒倒着剪了一遍，让他们赶上了。
 
@@ -7,10 +45,6 @@
 **心上生花**是给爱囤粮的人做的 Obsidian 桌面插件。把散落各处的同人文、剪辑、画作和官方番外按原作收在一起。打星、写点评，想重温时翻出来，也能挑几篇分享给朋友。
 
 **支持 5 个平台**　哔哩哔哩 · 网易 LOFTER · 小红书 · X（原 Twitter） · Archive of Our Own（AO3）
-
-**Bloomemento** is an Obsidian desktop plugin for collecting fanfiction, art, edits, and official extras. Open a favorite book, show, or game to find everything you saved from X, Bilibili, LOFTER, Xiaohongshu (RedNote), and Archive of Our Own (AO3).
-
-**Import X likes in batches.** Bloomemento automatically matches posts to titles in your collection, skips duplicates, and leaves uncertain matches for you to review. Rate your favorites, jot down the scene you keep replaying, and share a few picks with a friend.
 
 [下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [安装](#安装) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](docs/STORAGE.md#picgo-图床) · [English](README.en.md)
 
