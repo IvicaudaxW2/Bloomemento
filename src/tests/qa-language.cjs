@@ -107,3 +107,72 @@ test('Share images and captions use the chosen locale, including no-art and annu
  await app.xsPoster({},source,[user],2026,1)
  for(const s of ['心上生花','我的点评','没有寄出去'])assert.ok(app.labels.includes(s))
 })
+
+function importHost(){
+ const files=['locale-data','locale','languages','pages','manage','legacy','origin','collection-bin','categories','likes-flow','authors','medium-fields','import-ui']
+ const src=files.map(f=>require('../build/source-graph.cjs').body(f+'.js')).join('\n')
+ return vm.runInNewContext(src+'\n;({xt,xsSetLanguage,LikeFlow,xsLanguageNames,deriveRows,pickWork,xsMatchText})',
+  {URL,xsHost:{Modal:class{}},xsHttps:{},xsZip:{},xsBuffer:{}})
+}
+test('Manual X selections survive translation and keep the original link and internal category',async()=>{
+ const api=importHost()
+ const data={works:[{id:'one',title:'视频',items:[]},{id:'two',title:'Other',items:[]}]}
+ const raw=[{url:'https://x.com/demo/status/121',pickedWork:'one',pickedKind:'图片'}]
+ for(const code of Object.keys(api.xsLanguageNames)){
+  api.xsSetLanguage(code)
+  const flow=new api.LikeFlow({app:{},data})
+  flow.stage=flow.render=()=>{};flow.notice={}
+  await flow.offer(raw,api.xt('手选链接'),false,true)
+  const [r]=flow.rows
+  assert.deepEqual([r.work,r.category,r.url,r.selected],['one','图片',raw[0].url,true],code)
+  assert.ok(r.title.includes(api.xt('图片')),code+' '+r.title)
+ }
+})
+test('Import evidence, untitled likes, and fallback messages respect the active locale',()=>{
+ const api=importHost()
+ const works=[{id:'one',title:'Northbound',englishTitle:'NightTrain',aliases:['Moonlight'],leads:['Ellie','Jack'],items:[]},{id:'two',title:'Across',items:[]}]
+ const cases=['#NightTrain','#Moonlight','#Ellie #Jack','#Ellie','#EllieJack','Jack and Ellie','Northbound on my shelf','#Across #Moonlight','unrelated']
+ const raw=cases.map((body,i)=>({url:'https://x.com/demo/status/'+(121+i),body:body+' #fanart'}))
+ for(const code of Object.keys(api.xsLanguageNames)){
+   api.xsSetLanguage(code)
+   const {rows}=api.deriveRows(raw,{works})
+   assert.equal(rows.length,cases.length)
+   assert.deepEqual(Array.from(rows,r=>r.work),['one','one','one','','one','one','one','',''],code)
+   const labels=rows.map(r=>r.reason+' '+r.title).concat(['背景风格','已复制','升级备份已保存，部分封面缺失。','暂时没有新内容，可能已到底或加载较慢。'].map(api.xt)).join('\n')
+   if(!['zh','zh-TW','ja'].includes(code))assert.doesNotMatch(labels,/\p{Script=Han}/u,code+' '+labels)
+   if(code==='ja')assert.doesNotMatch(labels,/角色|别名|原文含|待确认|未匹配原作|的图片|背景风格/)
+ }
+ api.xsSetLanguage('en')
+ const original='作者的图片'
+ const r=api.deriveRows([{url:raw[0].url,title:original,body:'#Northbound #fanart'}],{works}).rows[0]
+ assert.equal(r.title,original)
+ assert.match(r.reason,/#Northbound/)
+})
+test('Match labels switch languages without changing embedded user titles or hashtags',()=>{
+ const api=importHost()
+ const original='Part · 视频 · End'
+ for(const from of ['zh','zh-TW','en']){
+  api.xsSetLanguage(from)
+  const w={id:'w',title:original,aliases:['Moonlight'],items:[]}
+  const a=api.pickWork(original,[w]),b=api.pickWork('#Moonlight',[w])
+  api.xsSetLanguage('en')
+  assert.equal(api.xsMatchText(a.reasonKey||a.reason),'Post mentions “'+original+'”')
+  assert.equal(api.xsMatchText(b.reasonKey||b.reason),'Alias #Moonlight')
+  assert.equal(api.xsMatchText('別名 #月台'),'Alias #月台')
+  assert.equal(api.xsMatchText('原文含作品名或別名「'+original+'」'),'Post mentions “'+original+'”')
+  assert.equal(api.xsMatchText('角色 #Jack + #Ellie'),'Character #Jack + #Ellie')
+ }
+})
+
+test('All English fallback entries and localized source names use the intended script',()=>{
+ const api=host('en')
+ for(const code of Object.keys(api.xsLanguageNames)){
+  api.xsSetLanguage(code)
+  if(code==='zh'||code==='zh-TW')continue
+  assert.equal(api.xt('短喵'),'ShortMew',code)
+  if(code==='ja')continue
+  for(const key of Object.keys(api.xsStrings.en)){
+   assert.doesNotMatch(api.xt(key),/\p{Script=Han}/u,code+' '+key)
+  }
+ }
+})

@@ -6,7 +6,7 @@ import { cloudPlan, copyCovers, cosURL, goodLocal, locatePhoto, picReady, withCo
 import { uid } from './desktop.js'
 import { xsImportNav } from './import-nav.js'
 import { Modal, Notice, button, download, element, field, format, header, norm, picker } from './legacy.js'
-import { commitLikes, deriveRows, likeArchive, likeKinds, statusURL, workLabels, xsFresh } from './likes-flow.js'
+import { commitLikes, deriveRows, likeArchive, likeKinds, statusURL, workLabels, xsFresh, xsLikeTitle } from './likes-flow.js'
 import { xsLocalRoot, xt } from './locale.js'
 import { OriginalForm } from './original.js'
 import { xsAccess, xsAllowed, xsLocationNote, xsOwner, xsPathLabel, xsRemember } from './preferences.js'
@@ -197,7 +197,7 @@ function xsReassign(rows,raw,data,workId,targets){
  for(const row of rows){
    const rec=map.get(row.id)
    if(!rec)continue
-   row.reason=rec.reason;row.matchedWork=rec.work
+   row.reason=rec.reason;row.reasonKey=rec.reasonKey;row.matchedWork=rec.work
    if(targets.has(row.id)){
      row.work=workId;row.manual=true
      if(!row.touched)row.selected=!!(row.work&&row.category)
@@ -330,7 +330,7 @@ class LikeFlow extends Modal{
     const out=this.body.querySelector('.xf-rows')
     if(out)out.scrollTop=pos
     if(expanded&&this.body.querySelector('details'))this.body.querySelector('details').open=true
-    this.notice.textContent=this.summary+xt(' · 已新增《')+w.title+'》'+(ids.size?xt('，已指定 ')+ids.size+xt(' 篇'):xt('，已重新匹配。'))
+    this.notice.textContent=this.summary+xt(' · 已新增《')+w.title+xt('》')+(ids.size?xt('，已指定 ')+ids.size+xt(' 篇'):xt('，已重新匹配。'))
   }).open()
  }
  words(){
@@ -351,18 +351,18 @@ class LikeFlow extends Modal{
     }catch{this.notice.textContent=xt('识别词未保存，检查本地文件。')}
   },'mod-cta')
  }
- async offer(raw,label,auto){
+ async offer(raw,label,auto,manual=false){
    this.stage('review')
    const {rows,invalid,audit}=deriveRows(raw,this.view.data)
    this.audit=this.check?.length?deriveRows(this.check,this.view.data).audit:audit;this.check=[];this.raw=raw
-   if(label==='手选链接'){
+   if(manual){
      const picks=new Map(raw.map(p=>[statusURL(p.url)?.id,p]))
      for(const r of rows){
        const p=picks.get(r.id)
        if(!p)continue
        r.work=workChoices(this.view.data).some(([id])=>id===p.pickedWork)?p.pickedWork:''
        r.manual=!!r.work;r.category=likeKinds.includes(p.pickedKind)?p.pickedKind:''
-       r.title=(r.author||'X')+' 的'+(r.category||xt('收藏'))+' · '+r.id.slice(-5)
+       r.title=xsLikeTitle(r.author,r.category)+' · '+r.id.slice(-5)
        r.selected=!!(r.work&&r.category)
        r.reason=xt('手动挑选')
      }
@@ -389,13 +389,13 @@ class LikeFlow extends Modal{
    const works=workChoices(this.view.data)
    if(this.audit?.length){
      const report=element(body,"details","xc-audit")
-     element(report,"summary","","核对已收藏的 "+this.audit.length+" 篇 · "+this.audit.filter(x=>x.equal).length+" 篇与原归属一致")
-     element(report,"p","xf-help","只核对前 200 篇已收藏记录，不修改原归属。")
+     element(report,"summary","",xt('核对已收藏的 ')+this.audit.length+xt(' 篇 · ')+this.audit.filter(x=>x.equal).length+xt(' 篇与原归属一致'))
+     element(report,"p","xf-help",xt('只核对前 200 篇已收藏记录，不修改原归属。'))
      const list=element(report,"div","xc-audit-list")
      for(const row of this.audit){
        const line=element(list,"div","")
        element(line,"b","",row.title+" · "+row.work)
-       element(line,"span","",row.equal?"一致":row.suggestion?"也可能属于《"+row.suggestion+"》":"保留原归属")
+       element(line,"span","",row.equal?xt('一致'):row.suggestion?xt('也可能属于《')+row.suggestion+xt('》'):xt('保留原归属'))
        element(line,"small","",row.reason)
      }
    }
@@ -424,13 +424,14 @@ class LikeFlow extends Modal{
     const sync=()=>{row.classList.toggle('picked',tick.checked);r.selected=tick.checked;syncToggle();this.count()}
     tick.onchange=()=>{r.touched=true;sync()};row.classList.toggle('picked',r.selected)
     const art=element(row,'div','xf-photo')
-    if(r.cover&&this.view.loc.demo){const im=element(art,'img');im.src=this.view.sourceFor(r.cover);im.alt=''}
+    const showKind=()=>{art.textContent=xt(r.category||'X')}
+    if(r.cover&&this.view.loc.demo){const im=element(art,'img');im.onerror=showKind;im.alt='';im.src=this.view.sourceFor(r.cover)}
     else if(r.media&&xsAllowed){
       const img=element(art,'img')
       img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.loading='lazy';img.alt=''
-      img.onerror=()=>{art.textContent=r.category||'X'}
+      img.onerror=showKind
       img.src=r.media
-    }else art.textContent=r.category||'X'
+    }else showKind()
     const main=element(row,'div','xf-main')
     const titleBox=element(main,'label','xs-title-input')
     const name=element(titleBox,'input')
@@ -444,7 +445,7 @@ class LikeFlow extends Modal{
     const why=element(main,'div','xs-why')
     const explain=()=>{
       const title=works.find(([id])=>id===r.work)?.[1]
-      why.textContent=r.manual?(title?xt('手动指定《')+title+'》':xt('请选原作')):r.reason
+      why.textContent=r.manual?(title?xt('手动指定《')+title+xt('》'):xt('请选原作')):r.reason
       why.title=line.title=r.manual?xt('自动判断 · ')+r.reason:r.reason
     }
     explain()
@@ -466,7 +467,7 @@ class LikeFlow extends Modal{
      if(w.value==='+'){w.value=r.work;this.newWork([r]);return}
      r.manual=true;r.work=w.value;syncDetails();explain()
     }
-    t.onchange=()=>{r.category=t.value;syncDetails()}
+    t.onchange=()=>{r.category=t.value;if(!art.firstElementChild)showKind();syncDetails()}
    }
    this.count()
  }

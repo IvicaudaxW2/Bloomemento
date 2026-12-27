@@ -4,7 +4,7 @@ import { xsSerialOptions } from './categories.js'
 import { choices, workChoices, xsImportOrigin, xsReviewTarget, xsSessionLabel } from './import-ui.js'
 import { Modal, Notice, button, element, header, key, norm } from './legacy.js'
 import { likeKinds } from './likes-flow.js'
-import { xt } from './locale.js'
+import { xsUnits, xt } from './locale.js'
 import { bpEnrich, bpMatch, bpNav, bpSameTab } from './lookup.js'
 import { OriginalForm, xsDuplicate } from './original.js'
 import { xsSourceMark } from './platforms.js'
@@ -252,7 +252,7 @@ class BrowsePicks extends Modal{
          return
        }
        finish();opts.done?.()
-       view.ui.reveal(first);new Notice(xt('已收好 ')+size+xt(' 篇')+site+'作品')
+       view.ui.reveal(first);new Notice(xt('已收好 ')+xsUnits(size,' 篇')+' · '+xt(site))
      }catch(e){note.textContent=e.message==='duplicate'?xt('存在重复链接，请移除后再试。'):xt('未能保存，请确认原作和收藏文件。')}
      finally{root.inert=false;saving=false;sync()}
    }
@@ -299,7 +299,7 @@ class BrowsePicks extends Modal{
        if(site==='老福特')button(line,xt('打开原文'),e=>{e?.preventDefault?.();e?.stopPropagation?.();backToWeb();go(item.url)},'xs-plain')
        const updateItem=x=>{
          t.children[0].textContent=x.title||fallback
-         t.children[1].textContent=[x.author||(x.pending?xt('正在读取作者…'):site==='AO3'?'匿名':''),x.url].filter(Boolean).join(' · ')
+         t.children[1].textContent=[x.author||(x.pending?xt('正在读取作者…'):site==='AO3'?xt('匿名'):''),x.url].filter(Boolean).join(' · ')
        }
        const bind=()=>{const x=all.get(key(item.url));if(x){x.candidate=updateItem;updateItem(x)}}
        bind()
@@ -319,7 +319,7 @@ class BrowsePicks extends Modal{
        const wipe=bpEnd(view,site,p).then(r=>{
          const text=r==='cleared'?xt('已清理本次本机会话。'):xt('已关闭临时页面，未能确认缓存清除。')
          if(live()&&token===generation)state.textContent=text
-         else if(r!=='cleared')new Notice(site+' · '+text)
+         else if(r!=='cleared')new Notice(xt(site)+' · '+text)
        })
        rememberErase(wipe)
      }

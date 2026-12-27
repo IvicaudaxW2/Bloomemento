@@ -59,7 +59,7 @@ function xsPickStart(flow,mode=false){
    if(!items.size||!alive())return
    const raw=[...items.values()]
    flow.clear()
-   await flow.offer(raw,xt('手选链接'),false)
+   await flow.offer(raw,xt('手选链接'),false,true)
  },'mod-cta xs-action-next')
  finish.disabled=true
  const pastePanel=element(manualPanel,'details','xf-help');element(pastePanel,'summary','',xt('或粘贴帖子链接'))
@@ -122,7 +122,7 @@ function xsPickStart(flow,mode=false){
      if(progress.textContent!==state)progress.textContent=state
    },undefined,watch)
    if(!live())return
-   halt();progress.textContent=msg
+   halt();progress.textContent=xt(msg)
  }
  manualPanel.hidden=scroll;scan.hidden=!scroll
  if(watch)group.classList.toggle('xin-watch-tools',true)

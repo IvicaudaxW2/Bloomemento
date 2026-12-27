@@ -32,7 +32,7 @@ function xsImportNav(f,root){
  element(other,'div','bp-label',xt('浏览并选中'))
  for(const [site,config] of Object.entries(xsBrowseSites)){
    const tile=button(other,'',()=>new BrowsePicks(f.view,site,{done:()=>f.close()}).open(),'bp-tile')
-   tile.setAttribute('aria-label',site+' · '+xt(config[1]))
+   tile.setAttribute('aria-label',xt(site)+' · '+xt(config[1]))
    tile.dataset.skin=xsSkins[site][0]
    xsSourceMark(tile,site);element(tile,'small','',xt(config[1]))
  }

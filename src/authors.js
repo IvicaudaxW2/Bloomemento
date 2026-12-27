@@ -64,7 +64,7 @@ function authorChoices(input,data,post){
    for(const g of authorGroups(collectionBin(data))){
     if(g.anonymous||g.missing||site!=='其他'&&g.site!==site||seen.has(g.name))continue
     seen.add(g.name)
-    const opt=doc.createElement('option');opt.value=g.name;opt.label=g.site+' · '+g.entries.length+xt(' 篇');list.append(opt)
+    const opt=doc.createElement('option');opt.value=g.name;opt.label=xt(g.site)+' · '+g.entries.length+xt(' 篇');list.append(opt)
    }
    input.dataset.xsSuggest=seen.size?'yes':'no'
  }

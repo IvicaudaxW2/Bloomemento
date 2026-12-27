@@ -8,6 +8,10 @@
 
 **支持 5 个平台**　哔哩哔哩 · 网易 LOFTER · 小红书 · X（原 Twitter） · Archive of Our Own（AO3）
 
+**Bloomemento** is an Obsidian desktop plugin for collecting fanfiction, art, edits, and official extras. Open a favorite book, show, or game to find everything you saved from X, Bilibili, LOFTER, Xiaohongshu (RedNote), and Archive of Our Own (AO3).
+
+**Import X likes in batches.** Bloomemento automatically matches posts to titles in your collection, skips duplicates, and leaves uncertain matches for you to review. Rate your favorites, jot down the scene you keep replaying, and share a few picks with a friend.
+
 [下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.0/Bloomemento-1.0.0.zip) · [安装](#安装) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](docs/STORAGE.md#picgo-图床) · [English](README.en.md)
 
 ## 打开收藏

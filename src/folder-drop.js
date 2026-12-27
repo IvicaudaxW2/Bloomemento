@@ -37,7 +37,7 @@ function xsFolderDrop(grid,strip,save,model){
      doc.body.append(ghost)
      const pic=card.querySelector('.pf-cover')
      if(pic)ghost.append(pic.cloneNode(false))
-     const label=element(ghost,'span','',count>1?count+xt(' 件衍生作品'):card.querySelector('.pf-title')?.textContent||'衍生作品')
+     const label=element(ghost,'span','',count>1?count+xt(' 件衍生作品'):card.querySelector('.pf-title')?.textContent||xt('衍生作品'))
      const author=card.querySelector('.pf-author')?.textContent
      if(count===1&&author)element(label,'small','',author)
      strip.classList.add('sf-dragging')

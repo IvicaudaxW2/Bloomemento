@@ -88,7 +88,7 @@ class CardAdd extends Modal{
    const b=button(tabs,xt(name),()=>{
      const d=parse(link.value)
      if(d&&fanSite(d)!==name){
-       hint.textContent=xt('链接属于')+fanSite(d)+xt('，请先清空或替换链接。');link.focus();return
+       hint.textContent=xt('链接属于')+(xsLang.startsWith('zh')?'':' ')+xt(fanSite(d))+xt('，请先清空或替换链接。');link.focus();return
      }
      hint.textContent='';select(name)
    },'pf-tab')

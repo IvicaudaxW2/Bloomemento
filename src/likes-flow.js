@@ -1,5 +1,5 @@
 import { xsMediaForm } from './medium-fields.js'
-import { xt } from './locale.js'
+import { xsLang, xt } from './locale.js'
 import { xsSerial } from './categories.js'
 import { xsOrigin } from './origin.js'
 import { collectionBin } from './collection-bin.js'
@@ -73,21 +73,21 @@ function workEvidence(w,tagMap,body){
   return new RegExp('(?:^|[^\\p{L}\\p{M}\\d])'+pat+'(?=$|[^\\p{L}\\p{M}\\d])','u').test(body)
  }
  const pairs=d.leads.map((s,i)=>[...new Set([s,...d.leadAliases[i]].filter(x=>simpleLabel(x).length>1))])
- const matches=pairs.map(names=>names.map(n=>exact(n,'角色')).find(Boolean))
+ const matches=pairs.map(names=>names.map(n=>exact(n,'')).find(Boolean))
  const characterKeys=new Set(pairs.flat().map(simpleLabel))
  const writerNames=wordList(d.writer),weakOnly=new Set([...characterKeys,...writerNames.map(simpleLabel)])
  // 在旧版被当成别名的单个角色或编剧，不能单独升格为作品识别词。
- const titles=[[w.title,xt(xsMediaForm(w.medium).title)],[d.englishTitle,'英文名'],...d.aliases.filter(x=>!weakOnly.has(simpleLabel(x))).map(x=>[x,'别名'])]
+ const titles=[[w.title,xsMediaForm(w.medium).title],[d.englishTitle,'英文名'],...d.aliases.filter(x=>!weakOnly.has(simpleLabel(x))).map(x=>[x,'别名'])]
  for(const [t,desc] of titles){
    if(!t)continue
    const why=exact(t,desc,true)
    if(why){strong.push(why);break}
  }
  const both=matches.every(Boolean)&&matches[0]!==matches[1]
- if(both)strong.push(matches.join(' + ').replace(/ \+ 角色 /,' + '))
+ if(both)strong.push('角色'+matches.join(' +'))
  else {
    const one=matches.find(Boolean)
-   if(one)weak.push(one)
+   if(one)weak.push('角色'+one)
    // 比较双方姓名拼成的 CP 标签，支持正逆顺序和中间的 x，避免将任意子串当人名。
    outer:for(const [tag,shown] of tagMap){
     for(const order of [pairs,pairs.slice().reverse()]){
@@ -102,7 +102,7 @@ function workEvidence(w,tagMap,body){
     }
    }
  }
- const writer=writerNames.map(n=>exact(n,xt(xsMediaForm(w.medium).writer))).find(Boolean)
+ const writer=writerNames.map(n=>exact(n,xsMediaForm(w.medium).writer)).find(Boolean)
  if(writer)weak.push(writer)
  if(!strong.length){
   const title=titles.find(([n])=>bodyHas(n))
@@ -119,12 +119,35 @@ function pickWork(text,works){
  const strong=hits.filter(m=>m.strong.length)
  if(strong.length===1){
   const hit=strong[0]
-  return {work:hit.id,reason:hit.strong.join(' · ')+(hit.weak.length?' · '+hit.weak.join(' · '):''),status:'match'}
+  const reasonKey=[...hit.strong,...hit.weak].join(' · ')
+  return {work:hit.id,reasonKey,reason:xsMatchText(reasonKey),status:'match'}
  }
- if(strong.length>1)return {work:'',reason:'多部匹配，待确认 · '+strong.map(m=>m.title).join(' / '),status:'ambiguous'}
+ if(strong.length>1)return {work:'',reason:xt('多部匹配，待确认')+' · '+strong.map(m=>m.title).join(' / '),status:'ambiguous'}
  const weak=hits.filter(m=>m.weak.length)
- if(weak.length)return {work:'',reason:'待确认 · '+weak.map(m=>m.title+'（'+m.weak.join('、')+'）').join(' / '),status:'possible'}
- return {work:'',reason:'未匹配原作',status:'unknown'}
+ if(weak.length)return {work:'',reason:xt('待确认')+' · '+weak.map(m=>m.title+' ('+m.weak.map(xsMatchText).join(', ')+')').join(' / '),status:'possible'}
+ return {work:'',reason:xt('未匹配原作'),status:'unknown'}
+}
+
+function xsLikeTitle(author,category){
+ const owner=author||'X',kind=xt(category||'收藏')
+ return owner+(xsLang.startsWith('zh')?' 的':' · ')+kind
+}
+// Old match notes contain UI labels and literal hashtags. Never rewrite a saved work or its tags.
+function xsMatchText(reason){
+ const message=String(reason)
+ // Work titles can themselves contain the separator and words such as “Video”.
+ const title=message.match(/^原文含(?:作品名|[剧劇]名)或[別别]名「(.*)」(.*)$/u)
+ if(title)return xt('原文含作品名或别名「')+title[1]+xt('」')+xsMatchTags(title[2])
+ if(message.startsWith('Post mentions “'))return message
+ return xsMatchTags(message)
+}
+function xsMatchTags(message){
+ const legacy={'別名':'别名','雙主角':'双主角','原文含兩位角色名':'原文含两位角色名','書名':'书名','漫畫名':'漫画名','遊戲名':'游戏名','動畫名':'动画名','劇名':'剧名','編劇':'编剧','開發商 / 製作團隊':'开发商 / 制作团队','原作 / 腳本':'原作 / 脚本','原作創作者':'原作创作者'}
+ return message.split(' · ').map(part=>{
+   const tag=part.indexOf(' #')
+   const key=tag>0?part.slice(0,tag):part
+   return xt(Object.hasOwn(legacy,key)?legacy[key]:key)+(tag>0?part.slice(tag):'')
+ }).join(' · ')
 }
 
 function classifyType(r,info){
@@ -184,8 +207,8 @@ function deriveRows(raw,data){
   // 只以显式标题、书名或作者命名，绝不把原帖第一段塞进「我的点评」。
   const name=shortHeading(r.body)
   const author=link.author||'X'
-  const title=norm(r.title||name).slice(0,90)||author+' 的'+(category||'收藏')
-  result.push({...link,title,category,work:match.work,reason:match.reason,matchedWork:match.work,media:thumbnail(r.media),
+  const title=norm(r.title||name).slice(0,90)||xsLikeTitle(author,category)
+  result.push({...link,title,category,work:match.work,reason:match.reason,reasonKey:match.reasonKey,matchedWork:match.work,media:thumbnail(r.media),
     selected:!!(match.work&&category)})
  }
  return {rows:result,skipped,invalid,audit}
@@ -208,7 +231,7 @@ function commitLikes(data,rows){
    const item={id:uid(),addedAt:new Date().toISOString(),title:norm(row.title).slice(0,90),url:link.url,author:link.author,serial:xsSerial(row.serial),category:row.category,review:'',rating:null,cover:row.cover||work.cover||''}
    const origin=xsOrigin(row.origin)
    if(origin)item.origin=origin
-   if(row.work===row.matchedWork&&row.reason)item.matchReason=row.reason.slice(0,360)
+   if(row.work===row.matchedWork&&row.reason)item.matchReason=(row.reasonKey||row.reason).slice(0,360)
    if(!row.cover&&thumbnail(row.media))item.pendingPic=thumbnail(row.media)
    work.items.push(item);keys.add(link.id);n++
  }
@@ -227,4 +250,4 @@ function xsFresh(raw,data){
  return {fresh,check,skipped:raw.length-fresh.length}
 }
 
-export { commitLikes, deriveRows, dossier, likeArchive, likeKinds, likesURL, nameForms, pickWork, postTags, simpleLabel, statusURL, thumbnail, wordList, workLabels, xsFresh }
+export { commitLikes, deriveRows, dossier, likeArchive, likeKinds, likesURL, nameForms, pickWork, postTags, simpleLabel, statusURL, thumbnail, wordList, workLabels, xsFresh, xsLikeTitle, xsMatchText }

@@ -7,6 +7,7 @@ function ok(value,name){assert(value,name);results.push(name)}
 class E{
  constructor(tag){this.tag=tag;this.children=[];this.ownerDocument=doc;this.classList={toggle(){}};this.style={setProperty(){}};this.dataset={};this.value=''}
  append(...xs){this.children.push(...xs);for(const node of xs)if(node instanceof E)node.parentElement=this}
+ get firstElementChild(){return this.children[0]||null}
  replaceChildren(){this.children=[]}
  empty(){this.replaceChildren()}
  getURL(){return this.at||this.src}
@@ -21,7 +22,7 @@ class E{
 const doc={createElement:s=>new E(s),createTextNode:()=>new E('text')}
 class Modal{constructor(){this.contentEl=new E('modal');this.modalEl=new E('window')}open(){this.onOpen()}close(){this.onClose()}}
 const expire=[],timers=[]
-const api=Function('require','module','document','setTimeout','clearTimeout',code+'\nxsAllowed=true;return {xsFanArt,xsSerial,xsSorted,xsCoverChoices,fanCategories,xsDeckPose,bpPostTitle,bpSession,bpEnd,bpAuth,bpNav,bpEnrich,bpCover,bpDetails,bpMatch,bpSameTab,BrowsePicks,xsVisibleWorks,xsSiteURL,xsBrowseRows,xsSavePicks,xsWorkLink,fanSite,xsCardFace,parse,xsErase,xsFormer,xsScrollRun,visibleLikes,xsProof,xsReturn,xsReadScopes,xsReadOnline,xsRequest,LikeFlow,CloudPanel,CardAdd,likeArchive,deriveRows,commitLikes,xsCloud,xsDirectory,locatePhoto,xsApproved,CardView,xsFresh,collectionCheck,resolve,setMeta:f=>resolve=f}')(
+const api=Function('require','module','document','setTimeout','clearTimeout',code+'\nxsAllowed=true;return {xsSetLanguage,xsFanArt,xsSerial,xsSorted,xsCoverChoices,fanCategories,xsDeckPose,bpPostTitle,bpSession,bpEnd,bpAuth,bpNav,bpEnrich,bpCover,bpDetails,bpMatch,bpSameTab,BrowsePicks,xsVisibleWorks,xsSiteURL,xsBrowseRows,xsSavePicks,xsWorkLink,fanSite,xsCardFace,parse,xsErase,xsFormer,xsScrollRun,visibleLikes,xsProof,xsReturn,xsReadScopes,xsReadOnline,xsRequest,LikeFlow,CloudPanel,CardAdd,likeArchive,deriveRows,commitLikes,xsCloud,xsDirectory,locatePhoto,xsApproved,CardView,xsFresh,collectionCheck,resolve,setMeta:f=>resolve=f}')(
  n=>{if(n==='obsidian')return {ItemView:class{},Modal,Plugin:class{},Notice:class{}}
   if(['https','electron','@electron/remote','node:http','node:net','node:os','node:fs/promises','node:path'].includes(n))return {}
   if(['crypto','node:crypto','buffer','zlib'].includes(n))return require(n)
@@ -33,6 +34,18 @@ const view=()=>({app:{},loc:{},data:{version:1,works:[structuredClone(work)]},ui
 const raw=Array.from({length:220},(_,i)=>({like:{tweetId:String(1000+i),expandedUrl:'https://x.com/blue/status/'+(1000+i),fullText:'#MoonField #fanart 《图集》\n原文不保存 '+i}}))
 const archive='window.YTD.like.part0 = '+JSON.stringify(raw)+';'
 async function main(){
+ api.xsSetLanguage('en')
+ const review=new LikeFlow(view());review.open()
+ await review.startRows([{url:'https://x.com/demo/status/321',body:'#fanart'},{url:'https://x.com/demo/status/322',body:'#fanart',media:'https://pbs.twimg.com/media/example.jpg'}],'X')
+ const photos=review.body.all().filter(n=>n.className==='xf-photo')
+ const kinds=review.body.all().filter(n=>n.className==='xs-status').map(n=>n.children[0])
+ ok(photos[0].textContent==='Image','Missing covers use the UI language')
+ for(const kind of kinds){kind.value='视频';kind.onchange()}
+ ok(photos[0].textContent==='Video'&&photos[1].firstElementChild?.tag==='img','Category changes update placeholders and preserve pending images')
+ photos[1].firstElementChild.onerror()
+ ok(photos[1].textContent==='Video','A failed image uses the most recent category')
+ review.close()
+ api.xsSetLanguage('zh')
  ok(!/insertCSS|sendInputEvent|\.reload\(|readFileSync|offline\.access|refresh_token\s*:|document\.cookie/i.test(code)&&code.match(/\.executeJavaScript\(/g)?.length===4&&code.includes('xsMewRead.toString()')&&!code.includes("setAttribute('partition','persist:"),'只保留 X 自动读取、同站跳转、手动选取和短喵公开搜索四处脚本入口，无自动刷新、持久登录、密钥文件读取或长期令牌申请')
  const v=view(),f=new LikeFlow(v);f.open()
  ok(f.screen==='home'&&f.nav.home.children.length===2&&f.foot.hidden&&f.option.hidden&&f.line.hidden&&f.nav.panel.hidden,'首屏保留 X 两种来源，不出现高级设置或完成按钮')

@@ -340,3 +340,31 @@ Object.assign(xsStrings['zh-TW'],{
  "衍生作品": "衍生作品",
  "件衍生作品": "件衍生作品"
 })
+
+// Labels for X review, including the fallback when there is no thumbnail.
+Object.assign(xsStrings.en,{
+ '背景风格':'Background style','已复制':'Copied','》':'”','」':'”',
+ '升级备份已保存，部分封面缺失。':'Pre-update backup saved. Some covers are missing.',
+ '未完成升级前备份。已暂停写入，请检查存储目录或从设置恢复。':'Pre-update backup failed. Saving is paused. Check the storage folder or restore a backup from settings.',
+ '双主角':'Character pair','原文含作品名或别名「':'Post mentions “','原文含两位角色名':'Both characters mentioned',
+ '多部匹配，待确认':'Multiple matches','待确认':'Review match',
+ '核对已收藏的':'Previously saved','篇 ·':'checked ·','篇与原归属一致':'with the same match',
+ '只核对前 200 篇已收藏记录，不修改原归属。':'Only the first 200 saved posts are checked. Their assignments stay unchanged.',
+ '一致':'Same match','也可能属于《':'Possible match “','保留原归属':'Keep existing assignment',
+ '请先进入自己的喜欢页。':'Open your X Likes page first.','已离开喜欢页。':'You left the Likes page.',
+ '未识别到喜欢列表。':'No Likes list found.','X 提示重试，已停止。请在 X 页面检查。':'X asked you to retry. Check the X page before resuming.',
+ '已达到所选数量。':'Reached the selected number of likes.',
+ '暂时没有新内容，可能已到底或加载较慢。':'No new posts yet. The page may be slow or you may have reached the end.',
+ '网页加载中断，已停止。':'Stopped because the page stopped loading.','已暂停。':'Paused.'
+})
+Object.assign(xsStrings['zh-TW'],{
+ '已复制':'已複製','》':'》','」':'」','双主角':'雙主角','原文含作品名或别名「':'原文含作品名或別名「','原文含两位角色名':'原文含兩位角色名',
+ '多部匹配，待确认':'多部符合，待確認','待确认':'待確認',
+ '核对已收藏的':'核對已收藏的','篇 ·':'篇 ·','篇与原归属一致':'篇與原歸屬一致',
+ '只核对前 200 篇已收藏记录，不修改原归属。':'只核對前 200 篇已收藏記錄，不修改原歸屬。',
+ '一致':'一致','也可能属于《':'也可能屬於《','保留原归属':'保留原歸屬',
+ '请先进入自己的喜欢页。':'請先進入自己的喜歡頁。','已离开喜欢页。':'已離開喜歡頁。',
+ '未识别到喜欢列表。':'未辨識到喜歡列表。','X 提示重试，已停止。请在 X 页面检查。':'X 提示重試，已停止。請在 X 頁面檢查。',
+ '已达到所选数量。':'已達到所選數量。','暂时没有新内容，可能已到底或加载较慢。':'暫時沒有新內容，可能已到底或載入較慢。',
+ '网页加载中断，已停止。':'網頁載入中斷，已停止。','已暂停。':'已暫停。'
+})

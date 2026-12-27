@@ -19,7 +19,7 @@ import { xsFolderDrop } from './folder-drop.js'
 import { choices, workChoices } from './import-ui.js'
 import { xsInlineRating } from './inline-score.js'
 import { initialCategories, key, norm, parse } from './legacy.js'
-import { dossier, likesURL } from './likes-flow.js'
+import { dossier, likesURL, xsMatchText } from './likes-flow.js'
 import { xsLang, xsLocalRoot, xsUnits, xt } from './locale.js'
 import { xsWord } from './manage.js'
 import { xsDuplicate, xsReadPhoto } from './original.js'
@@ -129,7 +129,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         details.append(el('summary','',say('查看草稿','View draft')),field)
         box.append(details)
         const copy=btn('',say('复制草稿','Copy draft'),async()=>{
-          try{await doc.defaultView.navigator.clipboard.writeText(text);copy.textContent=xt('已复制')}
+          try{await doc.defaultView.navigator.clipboard.writeText(text);copy.textContent=say('已复制','Copied')}
           catch{details.open=true;field.focus();field.select();copy.textContent=say('请手动复制','Copy manually')}
         })
         row.append(copy)
@@ -276,6 +276,8 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     ask.showModal();cancel.focus()
   }
   const pairText=w=>w.leads.filter(Boolean).join(' × ')
+  // Only translate generated placeholders. A creator's chosen name may itself match a UI label.
+  const creditLabel=g=>g.anonymous?xt('匿名'):g.missing?xt('待补署名'):g.name
   function creatorBook(){
     showAsk(xt('创作者'))
     ask.classList.add('xf-catalog')
@@ -292,7 +294,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
      const term=norm(q.value).normalize('NFKC').toLowerCase()
      const folders=new Map(bin.live().map(w=>[w,xsSeriesHits(w,term)]))
      const shown=groups.filter(g=>!site.value||site.value===g.site).map(g=>{
-       if(!term||xsBylineMatch(g.name,term)||xsSearchText(g.site).includes(term))return g
+       if(!term||xsBylineMatch(creditLabel(g),term)||xsSearchText(g.site).includes(term)||xsSearchText(xt(g.site)).includes(term))return g
        const entries=g.entries.filter(({w,p})=>[w.title,dossier(w).englishTitle].some(s=>xsSearchText(s).includes(term))||xsMatchesCard(p,term,folders.get(w)))
        return {...g,entries}
      }).filter(g=>g.entries.length)
@@ -302,7 +304,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
      if(!shown.length)list.append(div('xc-quiet',groups.length?xt('没有匹配的作者或作品'):xt('添加作品后，署名会出现在这里。')))
      for(const g of shown){
        const box=el('details','xc-group'),head=el('summary')
-       head.append(el('span','xc-name',g.name),el('span','xc-site',g.site),el('span','xc-count',g.entries.length+xt(' 篇')))
+       head.append(el('span','xc-name',creditLabel(g)),el('span','xc-site',xt(g.site)),el('span','xc-count',xsUnits(g.entries.length,' 篇')))
        box.append(head)
        box.open=!!term||shown.length<=4||g===shown[0]
        for(const {w,p} of g.entries){
@@ -312,7 +314,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
          const line=div('xc-text')
          line.append(el('b','',p.title),el('small','',[w.title,xsOriginLabel(p.origin),xt(p.category)].filter(Boolean).join(' · ')))
          jump.append(image(xsFanArt(w,p),'','xc-thumb'),line,icon('next'))
-         jump.setAttribute('aria-label',xt('打开 ')+g.name+' 的 '+p.title)
+         jump.setAttribute('aria-label',xt('打开 ')+creditLabel(g)+' · '+p.title)
          box.append(jump)
        }
        list.append(box)
@@ -847,9 +849,9 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       const b=btn('cv-assign',xt(kind),()=>{
         const n=model.move(kind)
         if(!n)return
-        mark();setManage(false);notify(xt('已将 ')+n+xt(' 篇归到「')+kind+'」')
+        mark();setManage(false);notify(xt('已将 ')+n+xt(' 篇归到「')+xt(kind)+(xsLang.startsWith('zh')?'」':'”'))
       })
-      b.setAttribute('aria-label',xt('移到')+kind);return b
+      b.setAttribute('aria-label',xt('移到 ')+xt(kind));return b
     })
     batch.append(bulk,total)
     const seriesBar=div('sf-strip')
@@ -968,7 +970,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       refine.textContent=say('筛选','Filters')+(n?' · '+n:'')
       const authors=authorGroups(bin,w).filter(a=>!model.site||a.site===model.site)
       if(model.creator&&!authors.some(g=>g.id===model.creator))model.byCreator('')
-      choices(person,[['',xt('全部作者')],...authors.map(g=>[g.id,g.name+' · '+g.site+' ('+g.entries.length+')'])],model.creator)
+      choices(person,[['',xt('全部作者')],...authors.map(g=>[g.id,creditLabel(g)+' · '+xt(g.site)+' ('+g.entries.length+')'])],model.creator)
       person.title=person.selectedOptions[0]?.textContent||xt('全部作者')
       person.classList.toggle('has-writer',!!model.creator)
       const items=model.visible(),counts=model.stats()
@@ -1033,7 +1035,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       }
       grid.replaceChildren(fragment)
       if(!items.length){
-        const empty=div('cv-empty',model.origin?say('没有符合筛选条件的作品','No works match these filters'):model.needle?xt('没找到匹配的衍生作品'):model.filter?xt('还没有收藏')+model.filter:model.series?xt('这个分组中没有匹配的衍生作品'):xt('还没有收藏衍生作品'))
+        const empty=div('cv-empty',model.origin?say('没有符合筛选条件的作品','No works match these filters'):model.needle?xt('没找到匹配的衍生作品'):model.filter?xt('还没有收藏')+(xsLang.startsWith('zh')?'':' · ')+xt(model.filter):model.series?xt('这个分组中没有匹配的衍生作品'):xt('还没有收藏衍生作品'))
         if(model.needle||model.filter||model.creator||model.site||model.series||model.origin)empty.append(btn('cv-back-all',xt('查看全部'),()=>{
           search.value='';model.bySeries('');model.search('');model.byCreator('');model.byPlatform('');model.byOrigin('');model.select('');render()
         }))
@@ -1238,11 +1240,11 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       const credits=div('xc-byline')
       xsSourceMark(credits,fanSite(p))
       if(xsOriginLabel(p.origin))credits.append(el('span','bm-origin',xsOriginLabel(p.origin)))
-      for(const author of fanCredits(p))credits.append(btn('xc-jump',author.name,()=>{
+      for(const author of fanCredits(p))credits.append(btn('xc-jump',creditLabel(author),()=>{
         if(author.missing){edit.click();body.querySelector('[data-field=author]')?.focus();return}
         modal.onclose=null;modal.close();panel.replaceChildren();groups.get(w).select('');openWork(w,author.id)
       }))
-      if(p.matchReason){const why=el('small','xc-match',p.matchReason);why.title=p.matchReason;credits.append(why)}
+      if(p.matchReason){const note=xsMatchText(p.matchReason),why=el('small','xc-match',note);why.title=note;credits.append(why)}
       body.append(top,heading,credits)
       if(p.summary)body.append(div('xp-summary',p.summary))
       const progress=div('cv-picker')
