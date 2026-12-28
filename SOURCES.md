@@ -50,4 +50,4 @@
 
 ## 使用说明与设置页
 
-- 左侧工具栏、设置、备份及封面选项截图取自 Windows 上的 Obsidian 1.16.2 和 Bloomemento 1.0.0 独立测试库，使用 Underwater 主题。截图未包含日常库数据。入口和快捷键参见 Obsidian 团队的 [Ribbon](https://help.obsidian.md/ribbon) 与 [Command palette](https://help.obsidian.md/plugins/command-palette)。
+- 桌面截图取自 Windows 上的 Obsidian 1.16.2 独立测试库。英文工具栏、英文设置和中英文封面搜索使用 Bloomemento 1.0.1 与 Seniblue 的 [Underwater](https://github.com/Seniblue/Underwater) 1.6.60 主题。中文工具栏、中文设置、备份及封面存储选项使用 Bloomemento 1.0.0。截图未包含日常库数据。入口和快捷键参见 Obsidian 团队的 [Ribbon](https://help.obsidian.md/ribbon) 与 [Command palette](https://help.obsidian.md/plugins/command-palette)。

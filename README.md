@@ -2,7 +2,7 @@
 
 **Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` in the desktop app.
 
-[简体中文](docs/README.zh-CN.md) · [Download 1.0.1](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [Installation](#installation) · [User guide](README.en.md) · [PicGo setup](docs/SETTINGS.en.md#picgo)
+[简体中文](docs/README.zh-CN.md) · [Download 1.0.1](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [Installation](#installation) · [User guide](README.en.md) · [Cover search](#cover-search) · [PicGo setup](docs/SETTINGS.en.md#picgo)
 
 **Bloomemento** is an Obsidian desktop plugin for collecting fanfiction, art, edits, and official extras. Open a favorite book, show, or game to find everything you saved from X, Bilibili, LOFTER, Xiaohongshu (RedNote), and Archive of Our Own (AO3).
 
@@ -12,7 +12,7 @@
 
 Click the **disc icon** on the left ribbon. If it’s hidden, press **Ctrl + P** (**⌘ + P** on Mac) and search for **Open my collection**.
 
-![The disc on the left ribbon, shown with the Chinese tooltip](docs/disc.png)
+![Bloomemento disc icon on the left ribbon](docs/disc-en.png)
 
 Choose **New work**, open the title and select **Add to collection**. A card can hold both the original post and a link to a file on your computer.
 
@@ -25,6 +25,14 @@ Search by title, creator, series, summary or your own notes. Type “never sent�
 Collect **fiction, games, comics, animation, audio dramas, and film or TV**. Each has its own look, from a hardcover to a movie ticket. Pick your own covers, switch to spines or group related works into a series.
 
 ![Books, cartridges, comics, animation art, tapes and tickets](docs/shelf-en.png)
+
+## Cover search
+
+Choose **Film and TV** and type a title. With **Search as I type** on, Bloomemento checks TVmaze and, if configured, TMDB. For short dramas, click **Search ShortMew** to look up that title. Pick a cover and save the work.
+
+![New work showing Search as I type, TVmaze and Search ShortMew](docs/cover-search-en.png)
+
+For fiction, comics, animation, games and audio dramas, use **Bangumi**. To fill in missing covers in bulk, click **Find covers** on the shelf. This keeps existing covers and skips ShortMew.
 
 ## Bulk import
 

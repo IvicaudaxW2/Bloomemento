@@ -10,7 +10,7 @@
 
 **支持 5 个平台**　哔哩哔哩 · 网易 LOFTER · 小红书 · X（原 Twitter） · Archive of Our Own（AO3）
 
-[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [安装](#安装) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](../README.md)
+[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [安装](#安装) · [搜索封面](#搜索封面) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](../README.md)
 
 ## 打开收藏
 
@@ -29,6 +29,14 @@
 **小说、游戏、漫画、动画、广播剧、影视**，分别做成精装书、卡带、漫画分格、动画原画、磁带和电影票根。可以换封面、切换竖排。同一系列的作品可拖进一个文件夹。
 
 ![六种原作的陈列样式](shelf.png)
+
+## 搜索封面
+
+新增或编辑原作时，选「影视」，勾选「输入名称自动搜索」，输入片名就能从 TVmaze 找封面。配置后也能查 TMDB。**找短剧或漫剧，点「手动搜短喵」**。选好图片，保存原作即可。
+
+![新增原作里的「输入名称自动搜索」和「手动搜短喵」](cover-search-zh.png)
+
+小说、漫画、动画、游戏和广播剧可以用 **Bangumi** 搜。多部原作缺图时，点首页「补齐封面」，已有封面会保留。短喵只支持单部手动搜索。
 
 ## 批量导入喜欢
 

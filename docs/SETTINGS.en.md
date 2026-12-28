@@ -4,7 +4,7 @@
 
 Click the gear in the lower left of Obsidian. Under Community plugins, choose **Bloomemento**, or search for `Bloomemento` in Settings.
 
-![Settings search in the Chinese interface](settings.png)
+![Bloomemento language, background and network settings](settings-en.png)
 
 The defaults work for saving links, writing notes, linking files and importing an X archive.
 
