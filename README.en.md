@@ -1,6 +1,6 @@
 # Bloomemento · 心上生花
 
-Collect fanfiction, art, edits and official extras from **5 platforms** in Obsidian for desktop. Import X likes in batches and Bloomemento matches posts to titles and skips duplicates.
+Available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua), Bloomemento lets you collect fanfiction, video edits, fan art, alternate universe (AU) works and official extras from **5 platforms** on desktop. Import X likes in batches and Bloomemento matches posts to titles and skips duplicates.
 
 [Install](#installation) · [Import X likes](#bulk-import) · [简体中文](https://github.com/IvicaudaxW2/Bloomemento/blob/main/docs/README.zh-CN.md) · **[Support on Afdian](https://afdian.com/a/IvicaudaxW10)**
 

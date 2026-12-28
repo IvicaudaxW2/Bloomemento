@@ -1,6 +1,6 @@
 # 心上生花 · Bloomemento
 
-把 **5 个平台** 的同人文、画作、剪辑和官方番外，按原作收进桌面版 Obsidian。批量导入 X 喜欢时，自动匹配原作、跳过重复内容。下次想重温那段剪辑，记得剧名就够了。
+心上生花已上架 [Obsidian 社区插件市场](https://community.obsidian.md/plugins/xinshangshenghua)，可在桌面端按原作收藏来自 **5 个平台** 的同人文、剪辑、同人图、二创 AU 和官方番外。批量导入 X 喜欢时，自动匹配原作、跳过重复内容。下次想重温那段剪辑，记得剧名就够了。
 
 [安装](#安装) · [批量导入喜欢](#批量导入喜欢) · [English](https://github.com/IvicaudaxW2/Bloomemento/blob/main/README.md) · **[爱发电支持作者](https://afdian.com/a/IvicaudaxW10)**
 
