@@ -1,6 +1,6 @@
 # Bloomemento
 
-**Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` in the desktop app.
+**Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` or `心上生花` in Community plugins on desktop.
 
 [简体中文](docs/README.zh-CN.md) · [Download 1.0.1](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [Installation](#installation) · [User guide](README.en.md) · [Cover search](#cover-search) · [PicGo setup](docs/SETTINGS.en.md#picgo)
 
@@ -62,7 +62,7 @@ See which creators you discovered through each title and how many of their works
 
 ## Installation
 
-In Obsidian for desktop, go to **Settings → Community plugins → Browse**. Search for **Bloomemento**, select **Install**, then **Enable**. [Open your collection](#open-your-collection)
+In Obsidian for desktop, go to **Settings → Community plugins → Browse**. Search for **Bloomemento** or **心上生花**, open **Bloomemento**, then select **Install** and **Enable**. [Open your collection](#open-your-collection)
 
 ### Manual installation
 

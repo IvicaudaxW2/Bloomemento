@@ -1,6 +1,6 @@
 # Bloomemento · 心上生花
 
-**Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` in the desktop app.
+**Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` or `心上生花` in Community plugins on desktop.
 
 In the original, they miss the last train. A fan recut the final thirty seconds so they could catch it.
 
@@ -64,7 +64,7 @@ See which creators you discovered through each title and how many of their works
 
 ## Installation
 
-In Obsidian for desktop, go to **Settings → Community plugins → Browse**. Search for **Bloomemento**, select **Install**, then **Enable**. [Open your collection](#open-your-collection)
+In Obsidian for desktop, go to **Settings → Community plugins → Browse**. Search for **Bloomemento** or **心上生花**, open **Bloomemento**, then select **Install** and **Enable**. [Open your collection](#open-your-collection)
 
 ### Manual installation
 

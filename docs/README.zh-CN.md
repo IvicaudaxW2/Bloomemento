@@ -1,6 +1,6 @@
 # 心上生花 · Bloomemento
 
-**心上生花已上架 [Obsidian 社区插件目录](https://community.obsidian.md/plugins/xinshangshenghua)。** 在桌面端搜索 `Bloomemento` 即可安装。
+**心上生花已上架 [Obsidian 社区插件目录](https://community.obsidian.md/plugins/xinshangshenghua)。** 在桌面端社区插件市场搜索 `心上生花` 或 `Bloomemento` 都能找到。
 
 原作里，两个人错过了末班车。后来有人把最后三十秒倒着剪了一遍，让他们赶上了。
 
@@ -64,7 +64,7 @@
 
 ## 安装
 
-在 Obsidian 桌面端打开「设置 → 第三方插件 → 浏览」，搜索 **Bloomemento**，点击「安装」，再点「启用」。[打开收藏](#打开收藏)
+在 Obsidian 桌面端打开「设置 → 第三方插件 → 浏览」，搜索 **心上生花** 或 **Bloomemento**。打开 **Bloomemento**，点击「安装」，再点「启用」。[打开收藏](#打开收藏)
 
 ### 手动安装
 
