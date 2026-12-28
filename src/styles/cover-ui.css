@@ -5,7 +5,7 @@
 .xf-modal .sm-box .xs-field{flex:1;min-width:180px;margin:6px 0}
 .xf-modal .sm-box .sm-grid{grid-template-columns:repeat(auto-fill,minmax(125px,145px));max-height:43vh}
 .xf-modal .sm-grid button.sm-cover[aria-pressed=true]{border:2px solid #347061;padding:5px;background:#d5ebdf;position:relative}
-.xf-modal button.sm-cover[aria-pressed=true]:after{content:"✓ 已选";position:absolute;top:10px;right:9px;background:#275749;color:white;font-size:12px;padding:4px 9px;border-radius:20px}
+.xf-modal button.sm-cover[aria-pressed=true]:after{content:"✓ " attr(data-selected);position:absolute;top:10px;right:9px;background:#275749;color:white;font-size:12px;padding:4px 9px;border-radius:20px}
 .xf-modal .sc-link{display:block;font-size:12px;color:#326457;text-decoration:underline;text-align:center;padding:5px}
 .xf-modal.sc-batch{width:min(94vw,855px);max-height:90vh}
 .xf-modal.sc-batch .modal-content{display:flex;flex-direction:column;overflow:auto;min-height:0}
@@ -13,7 +13,14 @@
 .xf-modal.sc-batch .xs-actions{flex-wrap:wrap;flex-shrink:0;gap:10px;margin-top:8px}
 .xf-modal.sc-batch .sc-item{padding:14px;margin-top:12px;background:#fffefa;border:1px solid #d6e5dc;border-radius:12px}
 .xf-modal .sc-item>small{margin-left:10px;color:#537063}
-.xf-modal.sc-batch .sm-grid:not(:empty){max-height:none}
+.xf-modal.sc-batch .sm-grid:not(:empty){max-height:none;grid-template-columns:repeat(auto-fill,minmax(min(126px,100%),1fr));margin:10px 0 0}
+.xf-modal.sc-batch .sc-tile{min-width:0}
+.xf-modal.sc-batch .sc-tile:only-child{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xf-modal.sc-batch .sc-tile:only-child button.sm-cover{flex:1 1 200px;display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:12px;align-content:center;align-items:center}
+.xf-modal.sc-batch .sc-tile:only-child .sm-cover img{grid-row:1/4}
+.xf-modal.sc-batch .sc-tile:only-child .sm-cover[aria-pressed=true]:after{position:static;grid-column:2;justify-self:start;padding:2px 8px}
+.xf-modal.sc-batch .sc-tile:only-child .sc-link{padding:10px}
+.xf-modal.sc-batch .xs-actions button{padding-inline:14px}
 .xf-modal.sc-batch .sm-bar{margin-top:10px}
 .xf-modal.sc-batch .sm-note{margin-top:3px}
 .xf-modal.sc-batch button:not(.sm-cover){min-height:36px;border-radius:16px}

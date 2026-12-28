@@ -32,3 +32,8 @@
 .xs-wide-text .xs-storage-row button{min-width:fit-content}
 .xin-dialog[dir="rtl"] .xin-arrow{transform:rotate(-135deg);margin:0 0 0 5px}
 .xin-dialog[dir="rtl"] .xin-back:before{transform:rotate(45deg)}
+
+.xs-credit-links{display:flex;flex-wrap:wrap;gap:6px 16px;flex-basis:100%}
+.xs-credit .xs-tmdb + p{flex:1 1 190px;font-size:var(--font-ui-smaller,12px)}
+/* The indexed settings page already renders the section name. */
+.xs-setting-section .xs-credit > strong:first-child{display:none}

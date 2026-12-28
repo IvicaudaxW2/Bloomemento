@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium}=require('playwright-core')
 require('./layout-qa.cjs')
 ;(async()=>{
- const b=await chromium.launch()
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
  try{
   const p=await b.newPage({viewport:{width:980,height:850},reducedMotion:'reduce'})
   const errors=[]
@@ -41,7 +41,7 @@ require('./layout-qa.cjs')
     f('original').value='标题';f('writer').value='旧值';f('edition').value='第七卷';f('aliases').value='不查询'
     for(const [k,name,who,what] of cases){
      change(k)
-     pass['type '+k]=label('original')===name&&label('writer')===who&&label('credit')===what&&btn('手动搜短喵').hidden===(k!=='影视')&&f('writer').value==='旧值'&&f('edition').value==='第七卷'
+     pass['type '+k]=label('original')===name&&label('writer')===who&&label('credit')===what&&m.contentEl.querySelector('[data-check=shortmew-single]').closest('.sc-options').hidden===(k!=='影视')&&f('writer').value==='旧值'&&f('edition').value==='第七卷'
      if(xsBgmTypes.has(k))await btn('用 Bangumi 搜封面').onclick()
     }
     pass.onlyBgm=calls.length===5&&calls.every(([a,q,token])=>a==='Bangumi'&&q==='标题'&&!token)

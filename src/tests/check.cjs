@@ -484,7 +484,7 @@ async function main(){
    ok(!categories.creator&&!categories.marked.size,'切换平台清除无效作者和勾选')
    const d={works:[w],removed:[{parent:w.id,ids:['2']}]}
    ok(api.xsCoverChoices(d,w.id).map(a=>a.cover).join(',')==='shared.jpg,local-123.webp','从二创挑图去重，排除已删除、沿用原作和缺图项')
-   ok(!code.includes('网上找封面')&&!code.includes('xsPosterGet')&&!code.includes('api.bgm.tv/search/subject/')&&code.includes('api.bgm.tv/v0/search/subjects?limit=8'),'短喵保留手动搜索，Bangumi 只接入分类检索 v0')
+   ok(!code.includes('网上找封面')&&!code.includes('xsPosterGet')&&!code.includes('api.bgm.tv/search/subject/')&&code.includes('api.bgm.tv/v0/search/subjects?limit=8'),'短喵按需搜索，Bangumi 只接入分类检索 v0')
    for(const n of [1,2,3,4,5,6,17,200]){
      const pos=2
      const visible=Array.from({length:n},(_,i)=>api.xsDeckPose(i,pos,n)).filter(o=>o.opacity>0)

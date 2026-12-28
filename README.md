@@ -2,7 +2,7 @@
 
 **Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` or `心上生花` in Community plugins on desktop.
 
-[简体中文](docs/README.zh-CN.md) · [Download 1.0.1](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [Installation](#installation) · [User guide](README.en.md) · [Cover search](#cover-search) · [PicGo setup](docs/SETTINGS.en.md#picgo)
+[简体中文](docs/README.zh-CN.md) · [Latest release](https://github.com/IvicaudaxW2/Bloomemento/releases/latest) · [Installation](#installation) · [User guide](README.en.md) · [Cover search](#cover-search) · [PicGo setup](docs/SETTINGS.en.md#picgo)
 
 **Bloomemento** is an Obsidian desktop plugin for collecting fanfiction, art, edits, and official extras. Open a favorite book, show, or game to find everything you saved from X, Bilibili, LOFTER, Xiaohongshu (RedNote), and Archive of Our Own (AO3).
 
@@ -30,11 +30,25 @@ Collect **fiction, games, comics, animation, audio dramas, and film or TV**. Eac
 
 ## Cover search
 
-Choose **Film and TV** and type a title. With **Search as I type** on, Bloomemento checks TVmaze and, if configured, TMDB. For short dramas, click **Search ShortMew** to look up that title. Pick a cover and save the work.
+### Search ShortMew as you type
 
-![New work showing Search as I type, TVmaze and Search ShortMew](docs/cover-search-en.png)
+For short dramas, choose **Film and TV**. Check **ShortMew · Short dramas** and **Search as I type**, then type a title. Covers appear when you pause. Click **ShortMew ↗** to check the source, or pick a cover and save the work.
 
-For fiction, comics, animation, games and audio dramas, use **Bangumi**. To fill in missing covers in bulk, click **Find covers** on the shelf. This keeps existing covers and skips ShortMew.
+![ShortMew example showing one match after typing a title](docs/cover-search-en.png)
+
+### Find missing covers in bulk
+
+When a work has no cover, **Find covers** appears on your shelf. Open it, check **ShortMew** and click **Search**. **Existing covers stay untouched.**
+
+Click **Select unique matches**. In the example, *Northbound* has one exact match, so it gets selected. *Summer Letters* has two versions to choose from. Review your picks, then click **Save selected**.
+
+![One unique match selected and two versions of Summer Letters awaiting a choice](docs/cover-batch-en.png)
+
+ShortMew is off by default. Enable it separately for each work or batch. It receives the title and, if needed, the English title. Aliases and pairing tags are never sent to ShortMew.
+
+For film and TV, you can also use TVmaze or optional TMDB. For fiction, comics, animation, games and audio dramas, use Bangumi.
+
+Thanks to [ShortMew](https://www.shortmew.cn/) for allowing personal cover searches and batch lookups, and to [TVmaze](https://www.tvmaze.com/api#licensing), [Bangumi](https://bgm.tv/) and [TMDB](https://www.themoviedb.org/) for their catalogs. [Credits and terms](docs/COVER-SOURCES.md).
 
 ## Bulk import
 
@@ -66,7 +80,7 @@ In Obsidian for desktop, go to **Settings → Community plugins → Browse**. Se
 
 ### Manual installation
 
-1. Download `Bloomemento-1.0.1.zip` from [Release assets](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.1). Use `SHA256SUMS.txt` there to verify the download.
+1. Download `Bloomemento-<version>.zip` from [Release assets](https://github.com/IvicaudaxW2/Bloomemento/releases/latest). Use `SHA256SUMS.txt` there to verify the download.
 2. Extract it and copy the entire `xinshangshenghua` folder into your vault’s `.obsidian/plugins/`.
 3. Reload Obsidian and enable Bloomemento in Community plugins. [Open your collection](#open-your-collection)
 
@@ -80,7 +94,7 @@ Click the gear in the lower left and search for `Bloomemento`. Local collections
 
 The plugin can read archives you select and files you link outside the vault. Linked files stay in place, so back them up separately. Share images are saved under Pictures. If you enable PicGo, Bloomemento writes the image to a temporary folder for upload and tries to remove it afterward. If cleanup fails, the plugin shows the folder name.
 
-Browsing and link previews contact the selected platform. Some pages require sign-in. Cover searches use TVmaze, Bangumi, optional TMDB or a manual ShortMew search. The X API and TMDB require your credentials. Third-party fees may apply.
+Browsing and link previews contact the selected platform. Some pages require sign-in. Cover searches use TVmaze, Bangumi, optional TMDB or ShortMew (opt in separately for each form or batch). The X API and TMDB require your credentials. Third-party fees may apply.
 
 The author has not experienced account restrictions or suspension while using the X web import. Check [X’s automation rules](https://help.x.com/en/rules-and-policies/x-automation) before using it.
 

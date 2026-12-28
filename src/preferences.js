@@ -129,10 +129,14 @@ function xsLocationNote(root,plugin,view){
 function xsCredits(root){
  const d=element(root,'section','xs-credit')
  element(d,'strong','',xt('关于与致谢'))
+ const links=element(d,'div','xs-credit-links')
+ for(const [name,url] of [[xt('短喵'),'https://www.shortmew.cn/'],['TVmaze · CC BY-SA 4.0','https://www.tvmaze.com/api#licensing'],['Bangumi','https://bgm.tv/'],['TMDB','https://www.themoviedb.org/']]){
+  const a=element(links,'a','',name+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+ }
+ element(d,'p','',xt('感谢短喵授权个人搜索与批量补齐封面，也感谢 TVmaze、Bangumi 和 TMDB 提供作品资料。封面版权归原权利人所有。'))
  const brand=element(d,'a','xs-tmdb');brand.href='https://www.themoviedb.org/';brand.rel='noreferrer noopener';brand.target='_blank'
  const im=element(brand,'img');im.alt='TMDB';im.src=xsLogoTMDB
  element(d,'p','','This product uses the TMDB API but is not endorsed or certified by TMDB.')
- const link=element(d,'a','','TVmaze · CC BY-SA 4.0');link.href='https://www.tvmaze.com/api#licensing';link.target='_blank';link.rel='noopener noreferrer'
 }
 function xsAppearanceUI(root,plugin,tab){
  const lang=element(root,'label','xs-pref-line')

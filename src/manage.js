@@ -12,7 +12,7 @@ function xsNetworkNotes(root){
  element(d,'summary','',xsWord('何时联网、发送什么？','When does the plugin connect?'))
  for(const [cn,en] of [
  ['输入作品名停顿约 1 秒，勾选自动搜索时会向所选来源发送名称与英文名。别名与 CP 标签需另勾选。','If auto-search is enabled, titles go to selected sources after a one-second pause. Aliases require another opt-in.'],
- ['影视使用 TVmaze 或 TMDB，短喵需手动点击。其他已支持的类型可选用 Bangumi，发送名称与类型。粘贴链接时，自动补全会读取对应平台的公开页和图片。','Film and TV use TVmaze or TMDB. Supported non-film titles can use Bangumi with the title and medium. ShortMew requires a separate click. Link completion reads public pages and images from the platform.'],
+ ['影视使用 TVmaze 或 TMDB。勾选短喵后，自动搜索、点击搜索或批量补图会发送片名和英文名，不发送别名和 CP 标签。其他类型可向 Bangumi 发送名称与类型。链接补全会读取对应平台的公开页和图片。','Film and TV use TVmaze or TMDB. If selected, ShortMew receives titles for automatic, manual or batch searches, without aliases or pairing tags. Bangumi receives titles and media types. Link previews read public pages and images.'],
  ['内嵌浏览会连接对应平台，自动滚动需主动选择。联网时可加载腾讯云和已确认域名的封面。PicGo 上传另行开启。','Embedded pages connect to their platforms. Auto-scroll is opt-in. Cloud covers load online. PicGo uploads require separate approval.'],
  ['自动备份只读本机文件。导出云端原图或检测云图需要再勾选。关闭联网不会撤回已发出的请求。','Auto backups stay local. Cloud verification or export requires an explicit selection. Turning off access cannot recall previous requests.']
  ])element(d,'p','',xsWord(cn,en))

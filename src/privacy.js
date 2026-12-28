@@ -78,8 +78,9 @@ function xsSettings(plugin,show){
      [xt('账号安全'),['Login','Session','登录','清理'],root=>{
       element(root,'h4','',xt('账号安全'))
       element(root,'p','',xt('免费归档不登录。X 内嵌浏览关闭时尝试清理。其余四个平台各自保留最多 20 分钟，可在平台入口立即清理。登录存在风险。'))
-      xsManageSession(root);xsCredits(root)
-     }]
+      xsManageSession(root)
+     }],
+     [xt('关于与致谢'),['短喵','ShortMew','TVmaze','TMDB','Bangumi'],root=>xsCredits(root)]
     ]
    }
    getSettingDefinitions(){

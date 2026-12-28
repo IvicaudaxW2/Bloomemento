@@ -131,8 +131,11 @@ for(const code of ['ja','ko'])xsLanguageNames[code]+=' · + English'
 for(const [code,dict] of Object.entries(xsStrings))if(code!=='zh-TW')dict['心上生花']='Bloomemento'
 
 Object.assign(xsStrings.en,{
- '手动搜短喵':'Search ShortMew',
- '短喵仅在手动点击时查询当前片名，未填片名时使用英文名。':'ShortMew only receives the title on click. An empty title falls back to the English title.',
+ '勾选短喵后，仅本次按片名和英文名搜索，不发送别名和 CP 标签。':'ShortMew uses only the title and English title for this work. It never receives aliases or pairing tags.',
+ '感谢短喵授权个人搜索与批量补齐封面，也感谢 TVmaze、Bangumi 和 TMDB 提供作品资料。封面版权归原权利人所有。':'Thanks to ShortMew for allowing personal cover searches and batch lookups, and to TVmaze, Bangumi and TMDB for their catalogs. Cover rights remain with their respective owners.',
+ '仅本次查询缺图影视的片名，未匹配时再查英文名。封面仅供个人收藏。':'For this batch, ShortMew searches by title, then by English title if needed. Covers are for personal use.',
+ '短喵还有更多结果，请手选或单独搜索。':'More ShortMew results available. Pick a cover or search this title separately.',
+ '已停止。':'Stopped.',
  '未能核验图床封面，已保存在本机。':'Could not verify the remote cover. Saved locally.',
  '封面保存与 PicGo':'Cover storage and PicGo',
  '保存后将通过 PicGo 上传':'Upload via PicGo on save',
@@ -147,7 +150,13 @@ Object.assign(xsStrings.en,{
  '请检查图床域名是否受支持，以及端口是否正确。':'Check the supported image hostname and port.',
  '允许本机联网读图 ·':'Allow loading images from'
 })
-Object.assign(xsStrings['zh-TW'],{'手动搜短喵':'手動搜尋短喵','封面保存与 PicGo':'封面儲存與 PicGo','本机 / PicGo 图床':'本機 / PicGo 圖床','图片域名（不含协议和路径）':'圖片網域（不含通訊協定和路徑）'})
+Object.assign(xsStrings['zh-TW'],{'封面保存与 PicGo':'封面儲存與 PicGo','本机 / PicGo 图床':'本機 / PicGo 圖床','图片域名（不含协议和路径）':'圖片網域（不含通訊協定和路徑）'})
+Object.assign(xsStrings['zh-TW'],{
+ '勾选短喵后，仅本次按片名和英文名搜索，不发送别名和 CP 标签。':'勾選短喵後，僅本次按片名和英文名搜尋，不傳送別名和 CP 標籤。',
+ '感谢短喵授权个人搜索与批量补齐封面，也感谢 TVmaze、Bangumi 和 TMDB 提供作品资料。封面版权归原权利人所有。':'感謝短喵授權個人搜尋與批次補齊封面，也感謝 TVmaze、Bangumi 和 TMDB 提供作品資料。封面版權歸原權利人所有。',
+ '仅本次查询缺图影视的片名，未匹配时再查英文名。封面仅供个人收藏。':'僅本次查詢缺圖影視的片名，未匹配時再查英文名。封面僅供個人收藏。',
+ '短喵还有更多结果，请手选或单独搜索。':'短喵還有更多結果，請手選或單獨搜尋。'
+})
 
 Object.assign(xsStrings.en,{'请填写不含 #、@ 或网址的片名，最多 120 个字符。':'Enter a title of up to 120 characters without #, @ or web links.','旧链接验证失败时重新上传，可能产生重复图片和费用。':'Retry uploads for failed links. This may create duplicates and incur charges.'})
 
@@ -259,7 +268,7 @@ Object.assign(xsStrings.en,{
  "向 Bangumi 查询作品名、英文名和类型。": "Search Bangumi by title, English title and medium.",
  "原作名或两位角色同时命中可匹配。单个角色或主创仅提示候选。": "A title or two character names can match. One character or creator only suggests a title.",
  "这里填作品简称和 CP 名。英文名、主创和角色别名在「编辑原作」里填写。": "Add shorthand or pairing names here. Use Edit original for other names and credits.",
- "影视使用所选影视来源，小说、漫画、动画、游戏和广播剧向 Bangumi 查询名称与类型。仅补缺图。": "Movies and TV use selected providers. Books, comics, animation, games and audio drama use Bangumi by title and type. Missing covers only.",
+ "影视使用所选影视来源，小说、漫画、动画、游戏和广播剧向 Bangumi 查询名称与类型。仅补缺图。": "Only missing covers are shown. Film and TV use the sources above. Other supported types use Bangumi.",
  "自选作品海报": "Custom poster",
  "没有找到可用封面，可换关键词或上传图片。": "No covers found. Try another keyword or upload an image.",
  "跳过，请指定类型或上传封面。": "Skipped. Choose a medium or upload a cover.",

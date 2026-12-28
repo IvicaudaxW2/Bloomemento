@@ -5,7 +5,7 @@
 - [PicGo 文档](https://picgo.github.io/PicGo-Doc/zh/guide/advance.html)，Molunerfinn 和 PicGo 社区维护的本机上传服务。参考 [Image Auto Upload](https://github.com/MarkShawn2020/obsidian-image-auto-upload-plugin) 的使用方式，没有引入其代码。
 - Obsidian 团队，[API](https://github.com/obsidianmd/obsidian-api)、[语言资源](https://github.com/obsidianmd/obsidian-translations)、[Importer](https://github.com/obsidianmd/obsidian-importer)。参考本机 1.15.1 的语言代号和按界面语言加载的方式。本项目译文单独编写，繁中初稿通过 Microsoft.VisualBasic 简繁转换并调整部分用词。
 - TMDB，[使用说明](https://developer.themoviedb.org/docs/faq)、[官方 SVG](https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg)。src/official-tmdb.js 以 Base64 保留原图。This product uses the TMDB API but is not endorsed or certified by TMDB.
-- TVmaze 团队，[API 与署名说明](https://www.tvmaze.com/api#licensing)，返回数据遵循 CC BY-SA。短喵与其他图片来源见 [封面说明](docs/COVER-SOURCES.md)。短喵仅用于手动搜索单部作品。
+- TVmaze 团队，[API 与署名说明](https://www.tvmaze.com/api#licensing)，返回数据遵循 CC BY-SA。短喵与其他图片来源见 [封面说明](docs/COVER-SOURCES.md)。短喵支持按次勾选的自动或手动搜索和批量补图，封面仅供用户个人收藏。
 - src/platforms.js 的既有图标来源为 [哔哩哔哩 9.23.0](https://apps.apple.com/cn/app/id736536022)、[网易 LOFTER 8.3.80](https://apps.apple.com/cn/app/id494514224)、[小红书 9.59](https://apps.apple.com/cn/app/id741292507)。仅作来源标识，相关权利属于原权利人。
 - X Corp.，[X API v2](https://docs.x.com/x-api/users/get-liked-posts)、[价格](https://docs.x.com/x-api/getting-started/pricing)、[自动化规则](https://help.x.com/en/rules-and-policies/x-automation)。其他平台包括 [哔哩哔哩](https://www.bilibili.com/)、[网易 LOFTER](https://www.lofter.com/)、[小红书](https://www.xiaohongshu.com/) 和 [OTW 的 AO3](https://archiveofourown.org/)。安装包不含收藏或账号。
 - Microsoft，[Playwright](https://github.com/microsoft/playwright) 1.65.2，Apache-2.0，仅在本地运行合成样本测试，未分发依赖。测试截图来自本项目布局验证页，未使用真实收藏。
@@ -50,4 +50,5 @@
 
 ## 使用说明与设置页
 
-- 桌面截图取自 Windows 上的 Obsidian 1.16.2 独立测试库。英文工具栏、英文设置和中英文封面搜索使用 Bloomemento 1.0.1 与 Seniblue 的 [Underwater](https://github.com/Seniblue/Underwater) 1.6.60 主题。中文工具栏、中文设置、备份及封面存储选项使用 Bloomemento 1.0.0。截图未包含日常库数据。入口和快捷键参见 Obsidian 团队的 [Ribbon](https://help.obsidian.md/ribbon) 与 [Command palette](https://help.obsidian.md/plugins/command-palette)。
+- 桌面截图取自 Windows 上的 Obsidian 1.16.2 独立测试库。英文工具栏和英文设置使用 Bloomemento 1.0.1 与 Seniblue 的 [Underwater](https://github.com/Seniblue/Underwater) 1.6.60 主题。中文工具栏、中文设置、备份及封面存储选项使用 Bloomemento 1.0.0。截图未包含日常库数据。入口和快捷键参见 Obsidian 团队的 [Ribbon](https://help.obsidian.md/ribbon) 与 [Command palette](https://help.obsidian.md/plugins/command-palette)。
+- 1.0.2 的中英文封面搜索和批量补齐截图使用本项目的本地测试界面，片名、封面和查询结果均为自制示例，不含短喵站内图片或用户收藏。

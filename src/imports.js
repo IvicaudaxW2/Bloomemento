@@ -10,6 +10,6 @@ import * as xsHttps from 'https'
 import * as xsBuffer from 'buffer'
 import * as xsZip from 'zlib'
 
-const xsReleaseVersion="1.0.1"
+const xsReleaseVersion="1.0.2"
 
 export { xsBuffer, xsElectron, xsFiles, xsHost, xsHttp, xsHttps, xsNet, xsNodeCrypto, xsNodePath, xsOs, xsReleaseVersion, xsZip }

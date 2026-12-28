@@ -110,7 +110,7 @@ function xsCoverGuest(wrap,key,signal,start){
      const r=await g.executeJavaScript('('+xsMewRead.toString()+').bind(null,document)('+JSON.stringify(key)+','+start+')')
      if(!Array.isArray(r.rows)||!Number.isSafeInteger(r.total))throw Error('format')
      const rows=r.rows.slice(0,6).filter(x=>/^[1-9]\d{0,14}$/.test(x.id)&&typeof x.title==='string'&&typeof x.pic==='string'&&x.pic.length<2000000&&/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(x.pic))
-     stop({more:r.total>start+6,rows:rows.map(x=>({url:'https://www.shortmew.cn/dramas/'+x.id,title:x.title,english:x.english||'',source:'短喵',bytes:Buffer.from(x.pic.split(',')[1],'base64')}))})
+     stop({more:r.total>start+6,partial:rows.length<Math.min(6,r.total-start),rows:rows.map(x=>({url:'https://www.shortmew.cn/dramas/'+x.id,title:x.title,english:x.english||'',source:'短喵',bytes:Buffer.from(x.pic.split(',')[1],'base64')}))})
     }catch{stop(Error('guest'))}
    },{once:true})
    g.addEventListener('did-fail-load',e=>{if(e.isMainFrame&&e.errorCode!==-3)stop(Error('load'))})
@@ -150,21 +150,24 @@ function xsCoverExact(row,terms){
 }
 async function xsCoverFind(w,opts,wrap,signal,add,progress,link='',page=null){
  const film=w.medium==='影视'
- const manual=opts.manualMew===true&&!link&&film
+ const allowMew=opts.includeMew===true&&!link&&film
  if(!film&&!link&&!xsBgmTypes.has(w.medium))return xt('请先选原作类型，或上传封面。')
- if(page&&!manual)return xt('请先选择搜索来源。')
- const words=manual?xsCoverTerms({title:norm(w.title)||w.englishTitle},false):xsCoverTerms(w,film&&opts.also),seen=new Set(),more=[],errors=new Set()
- const sources=link?['链接']:manual?['短喵']:!film?['Bangumi']:[opts.maze&&'TVmaze',opts.token&&'TMDB'].filter(Boolean)
+ if(page&&(!allowMew||!xsCoverTerms(w,false).includes(page.key)||!Number.isSafeInteger(page.start)||page.start<0))return xt('请先选择搜索来源。')
+ const words=xsCoverTerms(w,film&&opts.also),seen=new Set(),more=[],errors=new Set()
+ const sources=link?['链接']:page?['短喵']:!film?['Bangumi']:[opts.maze&&'TVmaze',opts.token&&'TMDB',allowMew&&'短喵'].filter(Boolean)
  if(!sources.length)return xt('请先选择搜索来源。')
- if(manual&&!words.length)return xt('请填写不含 #、@ 或网址的片名，最多 120 个字符。')
  if(!words.length&&!link)return xt('请填写作品名或英文名。')
  await Promise.all(sources.map(async name=>{
-  for(const key of link?[link]:page?[page.key]:words){
+  // Never send CP tags or aliases to ShortMew, even when enabled for other catalogs.
+  const terms=name==='短喵'?xsCoverTerms(w,false):words
+  if(!terms.length){errors.add(xt('请填写不含 #、@ 或网址的片名，最多 120 个字符。'));return}
+  for(const key of link?[link]:page?[page.key]:terms){
    if(signal.aborted)return
-   progress(name+' · '+(link?xt('读取公开页面'):key))
+   progress(xt(name)+' · '+(link?xt('读取公开页面'):key))
    try{
     const res=await xsCoverFetch(name,key,wrap,signal,name==='TMDB'?opts.token:'',page?.start||0,w.medium)
     if(res.more)more.push({key,start:(page?.start||0)+6})
+    if(res.partial)errors.add(xt(name)+' · '+xt('部分图片不可用'))
     let found=false
     for(const x of res.rows){
      if(signal.aborted)return
@@ -172,12 +175,17 @@ async function xsCoverFind(w,opts,wrap,signal,add,progress,link='',page=null){
      try{
       const data=await xsCoverPhoto(x,signal)
       if(signal.aborted)return
-      const exact=!x.manualOnly&&xsCoverExact(x,words)
+      const conflict=name==='短喵'&&norm(w.englishTitle)&&norm(x.english)&&
+       !xsCoverExact({english:x.english},[w.englishTitle])
+      const exact=!conflict&&!x.manualOnly&&xsCoverExact(x,terms)
       seen.add(x.url);add({...x,...data,exact});found||=exact
-     }catch{errors.add(name+xt(' 部分图片不可用'))}
+     }catch{errors.add(xt(name)+' · '+xt('部分图片不可用'))}
     }
     if(found)break
-   }catch(e){errors.add(name+(e.message==='host'?xt('域名暂不支持'):e.message==='meta'?xt('未提供封面'):e.message==='HTTP 401'?xt('令牌无效'):xt('暂不可用')))}
+   }catch(e){
+    errors.add(xt(name)+' · '+(e.message==='host'?xt('域名暂不支持'):e.message==='meta'?xt('未提供封面'):e.message==='HTTP 401'?xt('令牌无效'):xt('暂不可用')))
+    if(name==='短喵')break
+   }
   }
  }))
  return {more,errors:[...errors]}

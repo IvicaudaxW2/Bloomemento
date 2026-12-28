@@ -10,7 +10,7 @@
 
 **支持 5 个平台**　哔哩哔哩 · 网易 LOFTER · 小红书 · X（原 Twitter） · Archive of Our Own（AO3）
 
-[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [安装](#安装) · [搜索封面](#搜索封面) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](../README.md)
+[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/latest) · [安装](#安装) · [搜索封面](#搜索封面) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](../README.md)
 
 **遇到问题或有建议？** 欢迎发邮件到 [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=%E5%BF%83%E4%B8%8A%E7%94%9F%E8%8A%B1%20Bloomemento)。
 
@@ -34,11 +34,25 @@
 
 ## 搜索封面
 
-新增或编辑原作时，选「影视」，勾选「输入名称自动搜索」，输入片名就能从 TVmaze 找封面。配置后也能查 TMDB。**找短剧或漫剧，点「手动搜短喵」**。选好图片，保存原作即可。
+### 短喵自动搜索
 
-![新增原作里的「输入名称自动搜索」和「手动搜短喵」](cover-search-zh.png)
+找短剧或漫剧时，把原作类型选为「影视」，勾选 **「短喵 · 短剧 / 漫剧」** 和 **「输入名称自动搜索」**。输入片名，稍停一下就能看到候选封面。点「短喵 ↗」可以核对原作，点封面选用，保存原作后生效。
 
-小说、漫画、动画、游戏和广播剧可以用 **Bangumi** 搜。多部原作缺图时，点首页「补齐封面」，已有封面会保留。短喵只支持单部手动搜索。
+![短喵自动搜索示例，输入片名后出现一张候选封面](cover-search-zh.png)
+
+### 批量补齐封面
+
+首页有原作缺图时，点 **「补齐封面」**，勾选「短喵」，再点「开始搜索」。**已有封面会保留。**
+
+点「选中唯一同名图」后，示例里的《开往北方》会被选中。《夏日来信》有两个同名版本，需要自己挑。核对后点 **「保存所选」** 才会写入收藏。
+
+![批量补齐示例，一部已选中，一部有两张同名封面待选](cover-batch-zh.png)
+
+短喵每次打开默认关闭，单部和批量分别勾选。只向短喵发送片名，未匹配时再试英文名，不发送别名和 CP 标签。
+
+影视也可用 TVmaze 和可选的 TMDB。小说、漫画、动画、游戏和广播剧可以用 Bangumi。
+
+感谢[短喵](https://www.shortmew.cn/)授权个人收藏使用及批量补齐封面，感谢 [TVmaze](https://www.tvmaze.com/api#licensing)、[Bangumi](https://bgm.tv/) 和 [TMDB](https://www.themoviedb.org/) 提供作品资料。[来源与致谢](COVER-SOURCES.md)。
 
 ## 批量导入喜欢
 
@@ -68,7 +82,7 @@
 
 ### 手动安装
 
-1. 在[发布页](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.1)的 Assets 下载 `Bloomemento-1.0.1.zip`。同页提供 `SHA256SUMS.txt` 供校验。
+1. 在[发布页](https://github.com/IvicaudaxW2/Bloomemento/releases/latest)的 Assets 下载 `Bloomemento-版本号.zip`。同页提供 `SHA256SUMS.txt` 供校验。
 2. 解压，把整个 `xinshangshenghua` 文件夹放进库的 `.obsidian/plugins/`。
 3. 重载 Obsidian，在「第三方插件」启用心上生花。[打开收藏](#打开收藏)
 
@@ -84,7 +98,7 @@
 
 插件可读取你选择的归档和库外文件。关联的原文件留在原处，请单独备份。分享图保存在系统图片目录。启用 PicGo 后，插件会在系统临时目录暂存待上传的图片，上传后尝试清理。若清理失败，会显示文件夹名。
 
-浏览和链接补全会访问对应平台，部分页面需要登录。封面来源包括 TVmaze、Bangumi、可选的 TMDB 和手动搜索的短喵。X API 和 TMDB 需要自备凭据，第三方服务可能收费。
+浏览和链接补全会访问对应平台，部分页面需要登录。封面来源包括 TVmaze、Bangumi、可选的 TMDB 和短喵（单部和批量查询分别勾选）。X API 和 TMDB 需要自备凭据，第三方服务可能收费。
 
 作者本人使用 X 网页导入期间，暂未遇到账号受限或停用的情况。使用前请查看 [X 自动化规则](https://help.x.com/en/rules-and-policies/x-automation)。
 
