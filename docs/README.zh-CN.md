@@ -12,6 +12,8 @@
 
 [下载](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [安装](#安装) · [搜索封面](#搜索封面) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](../README.md)
 
+**遇到问题或有建议？** 欢迎发邮件到 [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=%E5%BF%83%E4%B8%8A%E7%94%9F%E8%8A%B1%20Bloomemento)。
+
 ## 打开收藏
 
 点 Obsidian 左侧工具栏的**光盘图标**。找不到时，按 **Ctrl + P**（Mac 用 **⌘ + P**），搜索「打开我的收藏」。

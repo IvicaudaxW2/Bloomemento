@@ -8,6 +8,8 @@
 
 **Import X likes in batches.** Bloomemento automatically matches posts to titles in your collection, skips duplicates, and leaves uncertain matches for you to review. Rate your favorites, jot down the scene you keep replaying, and share a few picks with a friend.
 
+**Questions or feedback?** Email [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=Bloomemento).
+
 ## Open your collection
 
 Click the **disc icon** on the left ribbon. If it’s hidden, press **Ctrl + P** (**⌘ + P** on Mac) and search for **Open my collection**.
