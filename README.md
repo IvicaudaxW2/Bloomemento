@@ -1,5 +1,7 @@
 # Bloomemento
 
+**Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` in the desktop app.
+
 [简体中文](docs/README.zh-CN.md) · [Download 1.0.1](https://github.com/IvicaudaxW2/Bloomemento/releases/download/1.0.1/Bloomemento-1.0.1.zip) · [Installation](#installation) · [User guide](README.en.md) · [PicGo setup](docs/SETTINGS.en.md#picgo)
 
 **Bloomemento** is an Obsidian desktop plugin for collecting fanfiction, art, edits, and official extras. Open a favorite book, show, or game to find everything you saved from X, Bilibili, LOFTER, Xiaohongshu (RedNote), and Archive of Our Own (AO3).
@@ -49,6 +51,10 @@ See which creators you discovered through each title and how many of their works
 <a name="安装"></a>
 
 ## Installation
+
+In Obsidian for desktop, go to **Settings → Community plugins → Browse**. Search for **Bloomemento**, select **Install**, then **Enable**. [Open your collection](#open-your-collection)
+
+### Manual installation
 
 1. Download `Bloomemento-1.0.1.zip` from [Release assets](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.1). Use `SHA256SUMS.txt` there to verify the download.
 2. Extract it and copy the entire `xinshangshenghua` folder into your vault’s `.obsidian/plugins/`.

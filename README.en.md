@@ -1,5 +1,7 @@
 # Bloomemento · 心上生花
 
+**Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` in the desktop app.
+
 In the original, they miss the last train. A fan recut the final thirty seconds so they could catch it.
 
 You tapped the little heart and kept scrolling. Years later, you’re digging through every bookmark just to watch those thirty seconds again.
@@ -51,6 +53,10 @@ Cards appear in descending rating order. Links are off by default. You decide wh
 See which creators you discovered through each title and how many of their works you saved. Dates reflect when you added each card.
 
 ## Installation
+
+In Obsidian for desktop, go to **Settings → Community plugins → Browse**. Search for **Bloomemento**, select **Install**, then **Enable**. [Open your collection](#open-your-collection)
+
+### Manual installation
 
 1. Download `Bloomemento-1.0.1.zip` from [Release assets](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.1). Use `SHA256SUMS.txt` there to verify the download.
 2. Extract it and copy the entire `xinshangshenghua` folder into your vault’s `.obsidian/plugins/`.

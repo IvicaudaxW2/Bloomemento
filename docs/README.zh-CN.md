@@ -1,5 +1,7 @@
 # 心上生花 · Bloomemento
 
+**心上生花已上架 [Obsidian 社区插件目录](https://community.obsidian.md/plugins/xinshangshenghua)。** 在桌面端搜索 `Bloomemento` 即可安装。
+
 原作里，两个人错过了末班车。后来有人把最后三十秒倒着剪了一遍，让他们赶上了。
 
 当时随手点了颗心。没想到几年后，还会为这三十秒翻遍收藏夹。
@@ -51,6 +53,10 @@
 按存入时间回顾这一年，看看因为哪部原作认识了哪些创作者，又收藏了他们多少篇作品。
 
 ## 安装
+
+在 Obsidian 桌面端打开「设置 → 第三方插件 → 浏览」，搜索 **Bloomemento**，点击「安装」，再点「启用」。[打开收藏](#打开收藏)
+
+### 手动安装
 
 1. 在[发布页](https://github.com/IvicaudaxW2/Bloomemento/releases/tag/1.0.1)的 Assets 下载 `Bloomemento-1.0.1.zip`。同页提供 `SHA256SUMS.txt` 供校验。
 2. 解压，把整个 `xinshangshenghua` 文件夹放进库的 `.obsidian/plugins/`。
