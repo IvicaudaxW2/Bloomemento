@@ -1,16 +1,16 @@
 # 心上生花 · Bloomemento
 
-**心上生花已上架 [Obsidian 社区插件目录](https://community.obsidian.md/plugins/xinshangshenghua)。** 在桌面端社区插件市场搜索 `心上生花` 或 `Bloomemento` 都能找到。
+把 **5 个平台** 的同人文、画作、剪辑和官方番外，按原作收进桌面版 Obsidian。批量导入 X 喜欢时，自动匹配原作、跳过重复内容。下次想重温那段剪辑，记得剧名就够了。
 
-原作里，两个人错过了末班车。后来有人把最后三十秒倒着剪了一遍，让他们赶上了。
+[安装](#安装) · [批量导入喜欢](#批量导入喜欢) · [English](https://github.com/IvicaudaxW2/Bloomemento/blob/main/README.md) · **[爱发电支持作者](https://afdian.com/a/IvicaudaxW10)**
 
-当时随手点了颗心。没想到几年后，还会为这三十秒翻遍收藏夹。
+![《月台以北》的六件收藏](cards.png)
 
-**心上生花**是给爱囤粮的人做的 Obsidian 桌面插件。把散落各处的同人文、剪辑、画作和官方番外按原作收在一起。打星、写点评，想重温时翻出来，也能挑几篇分享给朋友。
+哔哩哔哩 · 网易 LOFTER · 小红书 · X（原 Twitter） · Archive of Our Own（AO3）
 
-**支持 5 个平台**　哔哩哔哩 · 网易 LOFTER · 小红书 · X（原 Twitter） · Archive of Our Own（AO3）
+给收藏打星、写点评，再挑几篇做成推荐图发给朋友。
 
-[下载](https://github.com/IvicaudaxW2/Bloomemento/releases/latest) · [安装](#安装) · [搜索封面](#搜索封面) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床) · [English](../README.md)
+[搜索封面](#搜索封面) · [多图分享](#多图分享) · [插件设置](#插件设置) · [图床配置](STORAGE.md#picgo-图床)
 
 **遇到问题或有建议？** 欢迎发邮件到 [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=%E5%BF%83%E4%B8%8A%E7%94%9F%E8%8A%B1%20Bloomemento)。
 
@@ -21,8 +21,6 @@
 ![鼠标停在光盘图标上，会显示心上生花](disc.png)
 
 第一次用，点「新增原作」，再进入原作点「添加作品」。同一张卡可以保存原帖链接，也可以关联电脑里的文件。
-
-![《月台以北》的六件收藏](cards.png)
 
 首页能搜标题、创作者、系列、概述和点评。比如忘了《第十三封信》的篇名，搜点评里的「没有寄出去」也能找到。点开原作，还能按平台、创作者和类型筛选，按评分或收藏时间排序。
 
@@ -77,6 +75,8 @@
 按存入时间回顾这一年，看看因为哪部原作认识了哪些创作者，又收藏了他们多少篇作品。
 
 ## 安装
+
+心上生花已上架 [Obsidian 社区插件目录](https://community.obsidian.md/plugins/xinshangshenghua)。
 
 在 Obsidian 桌面端打开「设置 → 第三方插件 → 浏览」，搜索 **心上生花** 或 **Bloomemento**。打开 **Bloomemento**，点击「安装」，再点「启用」。[打开收藏](#打开收藏)
 

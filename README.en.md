@@ -1,16 +1,16 @@
 # Bloomemento · 心上生花
 
-**Now available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).** Search for `Bloomemento` or `心上生花` in Community plugins on desktop.
+Collect fanfiction, art, edits and official extras from **5 platforms** in Obsidian for desktop. Import X likes in batches and Bloomemento matches posts to titles and skips duplicates.
 
-In the original, they miss the last train. A fan recut the final thirty seconds so they could catch it.
+[Install](#installation) · [Import X likes](#bulk-import) · [简体中文](https://github.com/IvicaudaxW2/Bloomemento/blob/main/docs/README.zh-CN.md) · **[Support on Afdian](https://afdian.com/a/IvicaudaxW10)**
 
-You tapped the little heart and kept scrolling. Years later, you’re digging through every bookmark just to watch those thirty seconds again.
+![Six favorites from Northbound](docs/cards-en.png)
 
-**Bloomemento** is an Obsidian desktop plugin for people with bookmarks everywhere. Collect fanfiction, edits, art and official extras under each original title. Rate your favorites, jot down what you loved and share a few picks with friends.
+Bilibili · NetEase LOFTER · Xiaohongshu (RedNote) · X (formerly Twitter) · Archive of Our Own (AO3)
 
-**5 supported platforms**　Bilibili · NetEase LOFTER · Xiaohongshu (RedNote) · X (formerly Twitter) · Archive of Our Own (AO3)
+Open a book, show or game to revisit everything you saved for it. Rate what you saved, write a note or share a few favorites with a friend.
 
-[Latest release](https://github.com/IvicaudaxW2/Bloomemento/releases/latest) · [Install](#installation) · [Cover search](#cover-search) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](docs/SETTINGS.en.md#picgo) · [简体中文](docs/README.zh-CN.md)
+[Cover search](#cover-search) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](docs/SETTINGS.en.md#picgo)
 
 **Questions or feedback?** Email [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=Bloomemento).
 
@@ -21,8 +21,6 @@ Click the **disc icon** on the left ribbon. If it’s hidden, press **Ctrl + P**
 ![Bloomemento disc icon on the left ribbon](docs/disc-en.png)
 
 Choose **New work**, open the title and select **Add to collection**. A card can hold both the original post and a link to a file on your computer.
-
-![Six favorites from Northbound](docs/cards-en.png)
 
 Search by title, creator, series, summary or your own notes. Type “never sent” to find *The Thirteenth Letter* from a note you left months ago. Inside a title, filter by platform, creator or category and sort by rating or date.
 
@@ -77,6 +75,8 @@ Cards appear in descending rating order. Links are off by default. You decide wh
 See which creators you discovered through each title and how many of their works you saved. Dates reflect when you added each card.
 
 ## Installation
+
+Bloomemento is available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua).
 
 In Obsidian for desktop, go to **Settings → Community plugins → Browse**. Search for **Bloomemento** or **心上生花**, open **Bloomemento**, then select **Install** and **Enable**. [Open your collection](#open-your-collection)
 
