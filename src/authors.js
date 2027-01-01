@@ -1,11 +1,21 @@
 import { xsOriginLabel } from './origin.js'
+import { xsCustomTemplate, xsCustomParse } from './custom-links.js'
 import { collectionBin } from './collection-bin.js'
 import { uid } from './desktop.js'
 import { address, norm } from './legacy.js'
 import { dossier, nameForms, simpleLabel, statusURL } from './likes-flow.js'
 import { xt } from './locale.js'
 // 沿用本项目小红书版 folio-fan-authors.js 的按平台统计与多署名规则。无网络查询。
+function xsCardTemplate(p){
+ if(!p?.customPlatform)return null
+ return p.url?xsCustomParse(p.url,[p.customPlatform])?.customPlatform:xsCustomTemplate(p.customPlatform)
+}
+function xsSiteLabel(site){
+ return ['B站','老福特','小红书','AO3','X','其他','本地文件'].includes(site)?xt(site):site
+}
 function fanSite(p){
+ const t=xsCardTemplate(p)
+ if(t)return t.name
  if(!p.url&&p.localRef)return '本地文件'
  const tag=address(String(p.url||''))?.tag
  return tag==='黑色错误'?'X':tag||(['B站','老福特','小红书','AO3','X','本地文件'].includes(p.platform)?p.platform:'其他')
@@ -64,7 +74,7 @@ function authorChoices(input,data,post){
    for(const g of authorGroups(collectionBin(data))){
     if(g.anonymous||g.missing||site!=='其他'&&g.site!==site||seen.has(g.name))continue
     seen.add(g.name)
-    const opt=doc.createElement('option');opt.value=g.name;opt.label=xt(g.site)+' · '+g.entries.length+xt(' 篇');list.append(opt)
+    const opt=doc.createElement('option');opt.value=g.name;opt.label=xsSiteLabel(g.site)+' · '+g.entries.length+xt(' 篇');list.append(opt)
    }
    input.dataset.xsSuggest=seen.size?'yes':'no'
  }
@@ -76,6 +86,7 @@ function workTerms(w){
  return [w.title,d.englishTitle,...d.leads,...d.leadAliases.flat(),...d.aliases,d.writer,d.originalCredit].filter(Boolean)
 }
 function xsSearchText(text){return norm(text).normalize('NFKC').toLowerCase()}
+export { xsCardTemplate, xsSiteLabel }
 function xsBylineMatch(name,term){
  const t=xsSearchText(term).replace(/^@/,'')
  return !!t&&xsSearchText(name).replace(/^@/,'').includes(t)

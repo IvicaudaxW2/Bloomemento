@@ -1,3 +1,4 @@
+import * as xsDns from 'node:dns'
 import * as xsNodeCrypto from 'node:crypto'
 import * as xsFiles from 'node:fs/promises'
 import * as xsNet from 'node:net'
@@ -10,6 +11,6 @@ import * as xsHttps from 'https'
 import * as xsBuffer from 'buffer'
 import * as xsZip from 'zlib'
 
-const xsReleaseVersion="1.0.2"
+const xsReleaseVersion="1.0.3"
 
-export { xsBuffer, xsElectron, xsFiles, xsHost, xsHttp, xsHttps, xsNet, xsNodeCrypto, xsNodePath, xsOs, xsReleaseVersion, xsZip }
+export { xsDns, xsBuffer, xsElectron, xsFiles, xsHost, xsHttp, xsHttps, xsNet, xsNodeCrypto, xsNodePath, xsOs, xsReleaseVersion, xsZip }

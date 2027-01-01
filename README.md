@@ -1,6 +1,8 @@
 # Bloomemento
 
-Available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/xinshangshenghua), Bloomemento lets you collect fanfiction, video edits, fan art, alternate universe (AU) works and official extras from **5 platforms** on desktop. Import X likes in batches and Bloomemento matches posts to titles and skips duplicates.
+[Bloomemento](https://community.obsidian.md/plugins/xinshangshenghua) is an Obsidian Community plugin for collecting fanfiction, video edits, fan art, alternate universe (AU) works and official extras. Open a book, show or game to revisit everything you saved for it.
+
+Start with **5 built-in platforms** or add a website of your own. Import X likes in batches, match posts to titles automatically and skip duplicates.
 
 [Install](#installation) · [Import X likes](#bulk-import) · [简体中文](https://github.com/IvicaudaxW2/Bloomemento/blob/main/docs/README.zh-CN.md) · **[Support on Afdian](https://afdian.com/a/IvicaudaxW10)**
 
@@ -8,7 +10,7 @@ Available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/
 
 Bilibili · NetEase LOFTER · Xiaohongshu (RedNote) · X (formerly Twitter) · Archive of Our Own (AO3)
 
-Open a book, show or game to revisit everything you saved for it. Rate what you saved, write a note or share a few favorites with a friend.
+Rate what you saved, write a note or share a few favorites with a friend.
 
 [User guide](README.en.md) · [Cover search](#cover-search) · [Share images](#share-images) · [Settings](#settings) · [PicGo setup](docs/SETTINGS.en.md#picgo)
 
@@ -24,9 +26,23 @@ Choose **New work**, open the title and select **Add to collection**. A card can
 
 Search by title, creator, series, summary or your own notes. Type “never sent” to find *The Thirteenth Letter* from a note you left months ago. Inside a title, filter by platform, creator or category and sort by rating or date.
 
+## Custom platforms
+
+To save a Pixiv story, paste its public link in **Add to collection** and choose **＋ Custom**. Set the name, domain, default format and card color. Once you save a card, Bloomemento remembers the template for links from that site. You can also import and export templates.
+
+- **Auto-fill** is optional for each site. Bloomemento looks for a public title, creator and cover.
+- **Read in browser** appears when details are missing. Scroll to the item, choose **Pick title**, **Pick creator** or **Pick cover**, and click the item. Review your choices and select **Apply picks**. Only the visible part of the image is captured.
+- **Manual entry** is always available. If the site asks you to sign in or verify, you can return to the form and enter details or upload a cover. Your edits are preserved.
+
+## Ongoing works and series
+
+Set a work to **Ongoing** to add a bookmark in the top right of its card. Filter by **Ongoing** on the shelf or inside a title. You set the status yourself. Bloomemento does not check for updates or send notifications.
+
+When a story spans several posts, create a series under the title and drag the cards into it.
+
 ## Original work types
 
-Collect **fiction, games, comics, animation, audio dramas, and film or TV**. Each has its own look, from a hardcover to a movie ticket. Pick your own covers, switch to spines or group related works into a series.
+Collect **fiction, games, comics, animation, audio dramas, and film or TV**. Each has its own look, from a hardcover to a movie ticket. Choose your own covers or switch to a spine view.
 
 ![Books, cartridges, comics, animation art, tapes and tickets](docs/shelf-en.png)
 
@@ -98,7 +114,9 @@ Click the gear in the lower left and search for `Bloomemento`. Local collections
 
 The plugin can read archives you select and files you link outside the vault. Linked files stay in place, so back them up separately. Share images are saved under Pictures. If you enable PicGo, Bloomemento writes the image to a temporary folder for upload and tries to remove it afterward. If cleanup fails, the plugin shows the folder name.
 
-Browsing and link previews contact the selected platform. Some pages require sign-in. Cover searches use TVmaze, Bangumi, optional TMDB or ShortMew (opt in separately for each form or batch). The X API and TMDB require your credentials. Third-party fees may apply.
+Custom link auto-fill is opt-in per site. It requests public details and thumbnails from that site and supported preview services without login cookies. Pages opened in the embedded browser may load third-party resources. You can clear permissions in settings.
+
+Some built-in platforms require sign-in for browsing. Cover searches use TVmaze, Bangumi, optional TMDB or ShortMew (opt in separately for each form or batch). The X API and TMDB require your credentials. Third-party fees may apply.
 
 The author has not experienced account restrictions or suspension while using the X web import. Check [X’s automation rules](https://help.x.com/en/rules-and-policies/x-automation) before using it.
 

@@ -5,6 +5,43 @@ const init=()=>{
  const full=['origin.js','authors.js','categories.js'].filter(f=>fs.existsSync('src/'+f)).map(f=>body(f)).join('\n')
  return Function('xsWord','norm','address','statusURL','dossier','simpleLabel','nameForms',full+'\nreturn {fanCategories,matchesLibrary}')(c=>c,x=>String(x||'').trim().replace(/\s+/g,' '),()=>null,()=>null,()=>({leads:[],leadAliases:[],aliases:[]}),x=>x,()=>[])
 }
+test('仅显示连载中，忽略已完结的旧追更标记，可与类型、作者、系列及搜索交叉筛选',()=>{
+ const cards=fixture()
+ Object.assign(cards[0],{serial:'已完结',following:true})
+ Object.assign(cards[1],{serial:'连载中',author:'Nami',seriesId:'a'})
+ Object.assign(cards[2],{serial:'连载中',author:'小满',seriesId:'b'})
+ const m=init().fanCategories({items:cards},new Map())
+ assert.equal(m.ongoing,false)
+ assert.equal(m.ongoingCount(),2)
+ m.selectAll();m.byOngoing(true)
+ assert.deepEqual(m.stats(),[2,0,1,1])
+ assert.deepEqual([...m.marked],cards.slice(1,3))
+ m.select('小说');assert.deepEqual(m.visible(),[cards[1]])
+ m.bySeries('b');assert.equal(m.ongoingCount(),0)
+ m.select('');m.byCreator('X|小满');m.byPlatform('X')
+ assert.deepEqual(m.visible(),[cards[2]])
+ m.search('旅行');assert.equal(m.visible().length,0)
+ m.search('雨夜');assert.equal(m.ongoingCount(),1)
+ m.byOrigin('extra');assert.equal(m.visible().length,0)
+ m.byOrigin('');m.byCreator('');m.bySeries('');m.byPlatform('');m.search('')
+ m.byOngoing(false)
+ assert.deepEqual(m.visible(),cards)
+})
+test('完结、取消状态和已移除的卡片不计入连载，保留旧收藏信息',()=>{
+ const cards=fixture(),m=init().fanCategories({items:cards},new Map(),()=>cards.slice(0,3))
+ Object.assign(cards[0],{rating:9,serial:'连载中',review:'想再看一遍'})
+ cards[3].serial='连载中'
+ cards[1].following=true
+ m.byOngoing(true)
+ assert.deepEqual(m.visible(),[cards[0]])
+ cards[0].serial='已完结'
+ assert.equal(m.ongoingCount(),0)
+ cards[0].serial=''
+ assert.deepEqual(m.visible(),[])
+ assert.equal(cards[1].following,true)
+ assert.equal(cards[0].rating,9)
+ assert.equal(cards[0].review,'想再看一遍')
+})
 test('作品性质和媒体分类可交叉筛选，切换时不保留隐藏的勾选',()=>{
  const cards=fixture(),m=init().fanCategories({items:cards},new Map())
  m.selectAll()

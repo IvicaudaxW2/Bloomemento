@@ -34,7 +34,7 @@ async function xsCover(view,file){
  try{const im=new Image();im.src=url;await im.decode();return im}finally{URL.revokeObjectURL(url)}
 }
 // Translate display labels only. Persisted category and platform keys also select the poster palette.
-function xsSite(p){const s=fanSite(p);return xt(s==='X'?'黑色错误':s)}
+function xsSite(p){const s=fanSite(p);return p.customPlatform&&s===p.customPlatform.name?s:xt(s==='X'?'黑色错误':s)}
 function xsAlbumCategory(p){
  const key=p.category
  return ['视频','图片','小说','图文','文本','其他'].includes(key)?xt(key):key
@@ -53,12 +53,26 @@ function xsAlbumHeading(items){
 }
 // Keep the full bookmark for private reopening. Export only the public path of a note.
 // The short-link path itself may still be specific to the sender.
-function xsAlbumSource(value){
+function xsAlbumSource(value,custom=false){
  if(!value)return ''
  try{
   const url=new URL(value)
   if(!['https:','http:'].includes(url.protocol)||url.username||url.password)return ''
   const host=url.hostname.replace(/\.$/,'')
+  if(custom){
+    url.hash=''
+    const video=/^(?:www\.|m\.)?youtube\.com$/.test(host)&&url.pathname==='/watch'
+    const webtoon=/^(?:www\.|m\.)?webtoons\.com$/.test(host)&&/\/(?:list|viewer)\/?$/.test(url.pathname)
+    for(const k of [...url.searchParams.keys()]){
+      const values=url.searchParams.getAll(k)
+      if(values.length===1){
+       if(video&&k==='v'&&/^[-\w]{11}$/.test(values[0]))continue
+       if(webtoon&&/^(?:title_no|episode_no)$/.test(k)&&/^\d{1,24}$/.test(values[0]))continue
+      }
+      if(!/^(?:id|work_id|novel_id|artwork_id|chapter|p|page|post_id)$/i.test(k)||url.searchParams.getAll(k).some(v=>!/^\d{1,24}$/.test(v)))url.searchParams.delete(k)
+    }
+    return url.href
+  }
   if(/(^|\.)(bilibili\.com|b23\.tv|bili2233\.cn|lofter\.com|x\.com|twitter\.com)$/i.test(host)){
    const tweet=/(^|\.)(x|twitter)\.com$/i.test(host)
    for(const name of [...url.searchParams.keys()]){
@@ -87,7 +101,7 @@ function xsPostText(w,items,year,links,tags){
   xsAlbumRating(p.rating),
   w&&p.summary?xt('概述')+'　'+p.summary:'',
   p.review?xt('点评')+'　'+p.review:'',
-  w&&links?xsAlbumSource(p.url):''
+  w&&links?xsAlbumSource(p.url,!!p.customPlatform):''
  ].filter(Boolean).join('\n'))
  const hashtags=wordList(tags).map(t=>'#'+t.replace(/[#＃\s]/g,'')).join(' ')
  return [first,...text,hashtags].filter(Boolean).join('\n\n')

@@ -124,6 +124,14 @@ function key(url){
  }
  if(host==='lofter.com'&&u.searchParams.get('collectionId'))return 'lofter:'+u.searchParams.get('collectionId')
  if(host==='xiaohongshu.com'&&(m=p.match(/\/([a-f0-9]{24})$/i)))return 'red:'+m[1]
+ // Custom sites can identify different works by query string or a hash route.
+ if(!address(u.href)){
+   // Mutating URLSearchParams also changes unrelated escapes (%20, + and ~).
+   const query=u.search.slice(1).split('&').filter(pair=>{
+     try{return !/^utm_/i.test(decodeURIComponent(pair.split('=',1)[0]))}catch{return true}
+   }).join('&')
+   return 'custom:'+u.hostname.replace(/^www\./,'')+u.pathname+(query?'?'+query:'')+u.hash
+ }
  return host+p
 }
 function format(buf){

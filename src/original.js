@@ -3,7 +3,7 @@ import { xsEdition, xsSetFit } from './binding.js'
 import { xsWord } from './manage.js'
 import { xsMediaForm } from './medium-fields.js'
 import { xsFormatsByMedium } from './medium.js'
-import { fanSite } from './authors.js'
+import { fanSite, xsSiteLabel } from './authors.js'
 import { collectionBin } from './collection-bin.js'
 import { cosURL, goodLocal, withCover } from './cos.js'
 import { xsShortMew } from './cover-ui.js'
@@ -85,7 +85,7 @@ class XSArtChooser extends Modal{
        img.onerror=()=>{tile.disabled=true;img.alt=xt('图片不可用')}
        img.src=view.sourceFor(x.cover)
        element(tile,'strong','',x.title)
-       element(tile,'small','',xt(x.site)+' · '+x.work)
+       element(tile,'small','',xsSiteLabel(x.site)+' · '+x.work)
      }
      if(!grid.children.length)element(grid,'p','xf-help',xt('暂无可用的独立作品封面。可先上传图片，或从其他原作选择。'))
    }

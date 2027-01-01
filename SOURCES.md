@@ -52,3 +52,9 @@
 
 - 桌面截图取自 Windows 上的 Obsidian 1.16.2 独立测试库。英文工具栏和英文设置使用 Bloomemento 1.0.1 与 Seniblue 的 [Underwater](https://github.com/Seniblue/Underwater) 1.6.60 主题。中文工具栏、中文设置、备份及封面存储选项使用 Bloomemento 1.0.0。截图未包含日常库数据。入口和快捷键参见 Obsidian 团队的 [Ribbon](https://help.obsidian.md/ribbon) 与 [Command palette](https://help.obsidian.md/plugins/command-palette)。
 - 1.0.2 的中英文封面搜索和批量补齐截图使用本项目的本地测试界面，片名、封面和查询结果均为自制示例，不含短喵站内图片或用户收藏。
+
+## 1.0.3 · 自定义平台
+
+- 公开链接预览使用 [oEmbed](https://oembed.com/) 及其[提供方列表](https://oembed.com/providers.json)、[Open Graph](https://ogp.me/) 和 [Schema.org CreativeWork](https://schema.org/CreativeWork)。作品、署名和图片归相应权利人所有。
+- 临时网页与点选参考 Electron 团队的 [webview](https://www.electronjs.org/docs/latest/api/webview-tag)、[NativeImage](https://www.electronjs.org/docs/latest/api/native-image) 和 MDN 贡献者的 [elementsFromPoint](https://developer.mozilla.org/docs/Web/API/Document/elementsFromPoint) 文档。
+- src/tests/browser-read.cjs 和 src/tests/browser-pick.cjs 列出各站公开作品的链接，供离线路径测试。测试不附带原文或图片。

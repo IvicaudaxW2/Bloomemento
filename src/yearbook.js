@@ -1,7 +1,7 @@
 import { Modal, button, element, header } from './legacy.js'
 import { xsLang, xt } from './locale.js'
 import { collectionBin } from './collection-bin.js'
-import { fanCredits, fanSite } from './authors.js'
+import { fanCredits, fanSite, xsSiteLabel } from './authors.js'
 import { XSAlbum } from './album.js'
 import { xsFormatName } from './medium.js'
 import { xsWord } from './manage.js'
@@ -48,8 +48,8 @@ function xsYearData(data,year){
   add(days,d.toDateString(),d)
   add(works,w.id,w.title,xsFormatName(w))
   add(formats,p.category||'其他',xt(p.category||'其他'))
-  add(sites,fanSite(p),xt(fanSite(p)))
-  for(const a of fanCredits(p))if(!a.missing&&!a.anonymous&&!/^(anonymous|匿名|佚名|待补署名)$/i.test(a.name))add(artists,a.id,a.name,xt(a.site))
+  add(sites,fanSite(p),xsSiteLabel(fanSite(p)))
+  for(const a of fanCredits(p))if(!a.missing&&!a.anonymous&&!/^(anonymous|匿名|佚名|待补署名)$/i.test(a.name))add(artists,a.id,a.name,xsSiteLabel(a.site))
  }
  const top=m=>[...m.values()].sort((a,b)=>b.n-a.n)
  return {years:[...years].sort((a,b)=>b-a),newTitles,unknown,rows,months,works:top(works),artists:top(artists),days:top(days),formats:top(formats),sites:top(sites),reviews:rows.filter(r=>r.p.review?.trim()),stars:rows.filter(r=>r.p.rating===10)}

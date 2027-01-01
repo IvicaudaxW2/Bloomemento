@@ -1,11 +1,11 @@
 {
   "name": "xinshangshenghua",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
   "scripts": {
     "build": "node src/build/build-desktop.cjs",
-    "test": "npm run build && node src/tests/verify-assets.cjs && node src/tests/local-test.cjs && node src/tests/check.cjs && node src/tests/qa087.cjs && node --test src/tests/qa-language.cjs src/tests/find-origin-test.cjs src/tests/import-origin-test.cjs src/tests/year-origin-test.cjs src/tests/link-key.test.cjs"
+    "test": "npm run build && node src/tests/verify-assets.cjs && node src/tests/local-test.cjs && node src/tests/check.cjs && node src/tests/qa087.cjs && node --test src/tests/qa-language.cjs src/tests/find-origin-test.cjs src/tests/import-origin-test.cjs src/tests/year-origin-test.cjs src/tests/link-key.test.cjs src/tests/custom-links.cjs src/tests/public-info.cjs src/tests/browser-read.cjs src/tests/browser-pick.cjs"
   },
   "devDependencies": {
     "typescript": "5.9.3"

@@ -24,7 +24,7 @@ class Modal{constructor(){this.contentEl=new E('modal');this.modalEl=new E('wind
 const expire=[],timers=[]
 const api=Function('require','module','document','setTimeout','clearTimeout',code+'\nxsAllowed=true;return {xsSetLanguage,xsFanArt,xsSerial,xsSorted,xsCoverChoices,fanCategories,xsDeckPose,bpPostTitle,bpSession,bpEnd,bpAuth,bpNav,bpEnrich,bpCover,bpDetails,bpMatch,bpSameTab,BrowsePicks,xsVisibleWorks,xsSiteURL,xsBrowseRows,xsSavePicks,xsWorkLink,fanSite,xsCardFace,parse,xsErase,xsFormer,xsScrollRun,visibleLikes,xsProof,xsReturn,xsReadScopes,xsReadOnline,xsRequest,LikeFlow,CloudPanel,CardAdd,likeArchive,deriveRows,commitLikes,xsCloud,xsDirectory,locatePhoto,xsApproved,CardView,xsFresh,collectionCheck,resolve,setMeta:f=>resolve=f}')(
  n=>{if(n==='obsidian')return {ItemView:class{},Modal,Plugin:class{},Notice:class{}}
-  if(['https','electron','@electron/remote','node:http','node:net','node:os','node:fs/promises','node:path'].includes(n))return {}
+  if(['node:dns','https','electron','@electron/remote','node:http','node:net','node:os','node:fs/promises','node:path'].includes(n))return {}
   if(['crypto','node:crypto','buffer','zlib'].includes(n))return require(n)
   throw Error('禁止访问外部资源 '+n)
  },{},doc,(cb,t)=>{if(t===500)timers.push(cb);if(t===1200000)expire.push(cb);return cb},()=>{})
@@ -46,7 +46,7 @@ async function main(){
  ok(photos[1].textContent==='Video','A failed image uses the most recent category')
  review.close()
  api.xsSetLanguage('zh')
- ok(!/insertCSS|sendInputEvent|\.reload\(|readFileSync|offline\.access|refresh_token\s*:|document\.cookie/i.test(code)&&code.match(/\.executeJavaScript\(/g)?.length===4&&code.includes('xsMewRead.toString()')&&!code.includes("setAttribute('partition','persist:"),'只保留 X 自动读取、同站跳转、手动选取和短喵公开搜索四处脚本入口，无自动刷新、持久登录、密钥文件读取或长期令牌申请')
+ ok(!/insertCSS|sendInputEvent|\.reload\(|readFileSync|offline\.access|refresh_token\s*:|document\.cookie/i.test(code)&&code.match(/\.executeJavaScript\(/g)?.length===5&&code.includes('xsBrowserFields.toString()')&&code.includes('xsMewRead.toString()')&&!code.includes("setAttribute('partition','persist:"),'只保留 X 自动读取、同站跳转、手动选取、短喵公开搜索和自定义平台公开作品读取与点选五处脚本入口，无自动刷新、持久登录、密钥文件读取或长期令牌申请')
  const v=view(),f=new LikeFlow(v);f.open()
  ok(f.screen==='home'&&f.nav.home.children.length===2&&f.foot.hidden&&f.option.hidden&&f.line.hidden&&f.nav.panel.hidden,'首屏保留 X 两种来源，不出现高级设置或完成按钮')
  f.nav.settings.onclick()

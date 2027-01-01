@@ -1,27 +1,21 @@
-# Bloomemento 1.0.2 · 心上生花
+# 心上生花 · Bloomemento 1.0.3
 
-### 短喵自动搜索与批量补齐封面
+## 自定义平台和网页点选
 
-- 新增或编辑影视原作时，勾选「短喵」和「输入名称自动搜索」，输入片名即可选图。
-- 在首页点「补齐封面」，勾选「短喵」后开始搜索。同名结果唯一时可批量选中，重名的自己挑。点「保存所选」才写入，已有封面会保留。
-- 修复封面搜索时英文界面夹杂中文、单张封面误用复数的问题。
+- 现在可以给其他网站建收藏卡。设置平台名、域名、默认分类和卡片颜色，保存后就能复用，也可以导入或导出模板。
+- 按网站开启自动补全。标题、作者或封面没读全时，可以打开公开网页，点选缺少的内容。也可以一直手填。
+- 连载作品在右上角显示书签。首页和原作内都可以筛选「连载中」。状态由你标记，不会自动检查更新。
+- 修复分享时 YouTube 视频和 WEBTOON 章节链接丢失编号的问题。
 
-短喵默认关闭，单部与批量分别勾选。仅发送片名和必要的英文名，不发送别名或 CP 标签。感谢[短喵](https://www.shortmew.cn/)支持个人收藏使用。
+**更新前**建议[导出完整收藏](https://github.com/IvicaudaxW2/Bloomemento/blob/main/docs/STORAGE.md)。在 Obsidian 桌面端进入「设置 → 第三方插件」检查更新。手动更新时，先停用插件，只替换 `main.js`、`manifest.json` 和 `styles.css`，保留原来的收藏、设置和封面。
 
-**第一次安装**　选择 Releases → Assets 下的 `Bloomemento-1.0.2.zip`。解压整份插件文件夹，按[安装说明](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.2/docs/README.zh-CN.md#安装)启用。
+## Custom platforms and page picking
 
-**更新插件**　先[导出备份到库外](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.2/docs/STORAGE.md)。停用插件，只替换 `main.js`、`manifest.json` 和 `styles.css`，保留原来的收藏、封面和设置。文件校验值见 `SHA256SUMS.txt`。
+- Create reusable card templates for other websites. Choose a name, domain, default format and card color. Import and export templates as JSON.
+- Enable auto-fill per site. If a title, creator or cover is missing, pick it on the public page in the embedded browser or enter it manually.
+- Mark works as ongoing and filter them on your shelf or inside a title. The bookmark reflects your choice. It does not check for new chapters.
+- Shared YouTube and WEBTOON links now keep their video and episode IDs.
 
-## English
+[Back up your collection](https://github.com/IvicaudaxW2/Bloomemento/blob/main/docs/SETTINGS.en.md) before updating. In Obsidian on desktop, check for updates in **Settings → Community plugins**. For a manual update, disable the plugin and replace only `main.js`, `manifest.json` and `styles.css`.
 
-### ShortMew cover search and batch lookup
-
-- Enable **ShortMew** and **Search as I type** for film and TV. Type a title, choose a cover and save the work.
-- Open **Find covers** on your shelf to fill gaps. Select unique matches in one click and review titles with multiple results. **Save selected** keeps existing covers intact.
-- Fixed untranslated source names and singular counts in cover search.
-
-ShortMew is off by default for each work and batch. Only the title and, if needed, the English title are sent to ShortMew. Thanks to [ShortMew](https://www.shortmew.cn/) for supporting personal collections.
-
-Download `Bloomemento-1.0.2.zip` under Releases → Assets. See [installation](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.2/README.en.md#installation). To update, back up your collection, disable the plugin and replace only `main.js`, `manifest.json` and `styles.css`.
-
-[PolyForm Noncommercial 1.0.0](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.2/LICENSE) · [NOTICE](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.2/NOTICE) · [Credits](https://github.com/IvicaudaxW2/Bloomemento/blob/1.0.2/SOURCES.md)
+[PolyForm Noncommercial 1.0.0](https://github.com/IvicaudaxW2/Bloomemento/blob/main/LICENSE) · [NOTICE](https://github.com/IvicaudaxW2/Bloomemento/blob/main/NOTICE) · [Credits](https://github.com/IvicaudaxW2/Bloomemento/blob/main/SOURCES.md)

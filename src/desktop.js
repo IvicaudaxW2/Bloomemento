@@ -1,4 +1,7 @@
+import { XSBrowserRead, xsBrowserPlan, xsBrowserMerge } from './browser-read.js'
 import { collectionBin } from './collection-bin.js'
+import { xsCustomUrl } from './custom-links.js'
+import { xsTemplateEditor } from './custom-ui.js'
 import { xsOrigin, xsOriginChoices } from './origin.js'
 import { xsFileField, xsFileError } from './local-files.js'
 import { authorChoices, fanSite, xsFanArt } from './authors.js'
@@ -16,7 +19,8 @@ import { bpAllowedEntry, bpEnrich, bpMatch } from './lookup.js'
 import { xsOpenBackup, xsWord } from './manage.js'
 import { OriginalForm, xsExisting, xsGrade } from './original.js'
 import { xsCardFace } from './platforms.js'
-import { xsAccess, xsAllowed, xsBoot, xsDecision } from './preferences.js'
+import { xsPublicDetails, xsPublicPlan } from './public-meta.js'
+import { xsAccess, xsAllowed, xsBoot, xsDecision, xsPublicListeners, xsPublicSites, xsSetPublicSite } from './preferences.js'
 import { xsSettings } from './privacy.js'
 import { shelfUI } from './shelf.js'
 import { xsCheckLocation, xsContext, xsDaily, xsInitStorage, xsIssueText, xsReplace, xsShelfPath } from './storage.js'
@@ -87,13 +91,14 @@ class CardAdd extends Modal{
   for(const name of ['B站','老福特','小红书','AO3','X']){
    const b=button(tabs,xt(name),()=>{
      const d=parse(link.value)
-     if(d&&fanSite(d)!==name){
-       hint.textContent=xt('链接属于')+(xsLang.startsWith('zh')?'':' ')+xt(fanSite(d))+xt('，请先清空或替换链接。');link.focus();return
+     if((d&&fanSite(d)!==name)||xsCustomUrl(link.value)){
+       hint.textContent=xt('链接属于')+(xsLang.startsWith('zh')?'':' ')+(d?xt(fanSite(d)):xsCustomUrl(link.value).domain)+xt('，请先清空或替换链接。');link.focus();return
      }
-     hint.textContent='';select(name)
+     hint.textContent='';custom.hide();select(name)
    },'pf-tab')
    buttons.set(name,b)
   }
+  const customSlot=element(tabs,'span','pt-slot')
   const browse=button(tabs,xt('浏览并选中'),()=>{
     if(!xsBrowseSites[site]||saving||this.closed)return
     if(link.value.trim()){hint.textContent=xt('请先清空链接，再从网页选择作品。');return}
@@ -115,8 +120,9 @@ class CardAdd extends Modal{
     link.value='';link.dispatchEvent(new link.ownerDocument.defaultView.Event('input',{bubbles:true}));link.focus()
   },'bm-other-link')
   replaceLink.hidden=true
+  const customHost=element(fan,'div','pt-host')
   const local=xsFileField(fan,view,null,(name,type)=>{
-    if(!link.value.trim())select(name?'本地文件':'B站')
+    if(!link.value.trim()&&!custom.active)select(name?'本地文件':'B站')
     if(!title.dataset.manual&&!link.value.trim()){title.value=name.slice(0,90);matchTitle({})}
     if(type&&!kind.dataset.fixed)kind.value=type
     hint.textContent='';paint()
@@ -160,10 +166,70 @@ class CardAdd extends Modal{
   const actions=element(s,'div','xs-actions')
   const hint=element(actions,'div','xs-hint')
   hint.setAttribute('role','status')
+  const custom=xsTemplateEditor(customHost,customSlot,link,view.data,()=>{
+    // Editing a swatch or a display name must not restart a request or lose its cover.
+    const host=customDomain()
+    if(host!==currentDomain){stopLookup();hint.textContent=''}
+    select(custom.value()?.name||'其他')
+    maybeFetchCustom()
+  },hint)
+  const autoLabel=element(customHost,'label','xf-tick pt-auto')
+  const autoSite=element(autoLabel,'input')
+  autoSite.type='checkbox'
+  const siteNote=element(autoLabel,'span')
+  let currentDomain='',requested='',inferredKind=''
+  const customDomain=()=>{
+    if(!custom.active)return ''
+    const d=xsCustomUrl(link.value),template=custom.value()
+    if(!link.value.trim())return template?.domain||''
+    if(!d||custom.host!==d.domain||template&&d.domain!==template.domain)return ''
+    return d.domain
+  }
+  function syncSite(){
+    currentDomain=customDomain()
+    autoLabel.hidden=!custom.active
+    autoSite.disabled=!currentDomain
+    autoSite.checked=xsAllowed&&xsPublicSites.has(currentDomain)
+    siteNote.textContent=xsWord('自动补全公开信息','Auto-fill public details')+(currentDomain?' · '+currentDomain:'')
+  }
+  this.siteChange=()=>{
+    if(!custom.active||saving||this.closed)return
+    syncSite()
+    if(!autoSite.checked&&requested){stopLookup(true);hint.textContent=''}
+    paint()
+  }
+  xsPublicListeners.add(this.siteChange)
+  autoSite.onchange=async()=>{
+    const host=customDomain(),enabled=autoSite.checked
+    if(!host||host!==currentDomain||saving||this.closed)return
+    if(enabled&&!xsAllowed){
+      autoSite.disabled=true
+      const ok=await xsAccess(true)
+      if(this.closed||saving||host!==customDomain())return
+      if(!ok){syncSite();paint();return}
+    }
+    xsSetPublicSite(host,enabled)
+    if(!enabled)stopLookup(true)
+    hint.textContent='';syncSite();paint();maybeFetchCustom()
+  }
+  function maybeFetchCustom(){
+    if(!custom.active||!currentDomain||saved||!xsAllowed||!xsPublicSites.has(currentDomain))return
+    const d=xsCustomUrl(link.value)
+    if(!d||d.domain!==currentDomain||requested===d.url)return
+    if(!xsBrowserPlan(d.url,currentDomain)){hint.textContent=xsWord('此链接只可手填，请使用公开作品链接。','Use a public work link or fill in the fields manually.');return}
+    fetchCard({...d,external:true,platform:site})
+  }
+  // Keep the template under the preview on desktop and beside the link on narrow panes.
+  const wide=layout.ownerDocument.defaultView?.matchMedia?.('(min-width:761px)')
+  if(wide){
+    const place=()=>wide.matches?caption.before(customHost):replaceLink.after(customHost)
+    place();wide.addEventListener('change',place)
+    this.detachTemplate=()=>wide.removeEventListener('change',place)
+  }
   button(actions,xt('取消'),()=>this.close(),'xs-plain')
   const ok=button(actions,xt('存入收藏'),async()=>{
     if(saving||this.closed)return
-    const d=parse(link.value),name=norm(title.value)
+    const d=custom.read(),name=norm(title.value)
     const hit=showSaved(d?.url)
     if(hit){
       if(hasInput&&!leaveConfirmed){
@@ -173,8 +239,10 @@ class CardAdd extends Modal{
       }
       this.close();view.ui.locateSaved(hit.w,hit.p);return
     }
+    if(!custom.validate())return
     if(!name){title.focus();hint.textContent=xt('请填写标题。');return}
-    if(link.value.trim()&&(!d||!sourceLink(d.url)||likesURL(d.url))){hint.textContent=xt('请填写支持的 HTTPS 原帖链接，或留空。');link.focus();return}
+    if(link.value.trim()&&(!d||(!sourceLink(d.url)&&!d.customPlatform)||likesURL(d.url))){hint.textContent=xt('请填写支持的 HTTPS 原帖链接，或留空。');link.focus();return}
+    const template=custom.value()
     if(!dest.value||dest.value==='+'){
       hint.textContent=xsWord('请选择所属原作，或在列表里新增原作。','Choose an original or create one from the list.')
       dest.setAttribute('aria-invalid','true');dest.focus();return
@@ -192,6 +260,10 @@ class CardAdd extends Modal{
       const row={id,title:name,cover,noCover:photoMode==='none',review:opinion.value.trim(),summary:summary.value.trim(),rating:rate(),addedAt:new Date().toISOString(),
         url:d?.url||'',platform:d?fanSite(d):local.active()?'本地文件':site,serial:xsSerial(serial.value),category:kind.value,author:norm(author.value)}
       if(xsOrigin(origin.value))row.origin=origin.value
+      if(template){
+        custom.remember(prefs,template)
+        row.platform=template.name;row.customPlatform=template
+      }
       current.items.push(row)
       if(this.closed)return
       await local.save(row,prefs,()=>view.applyData(prefs))
@@ -219,7 +291,9 @@ class CardAdd extends Modal{
   layout.addEventListener('input',markInput)
   layout.addEventListener('change',markInput)
   layout.addEventListener('click',e=>{if(e.target.closest?.('.xp-grade,.pf-art-tools,.xs-file-field .xs-plain'))markInput(e)})
+  let refreshBrowser=null
   const paint=()=>{
+    refreshBrowser?.()
     if(saved){
       card.replaceChildren()
       const photo=xsFanArt(saved.w,saved.p)
@@ -235,19 +309,19 @@ class CardAdd extends Modal{
     const coverHint=photoMode==='none'?xt('保存后不显示封面。'):
       photo?'':site==='老福特'?xt('没有配图时使用纯文字卡片。'):
       orig?.cover?xsWord('缺图时沿用原作封面。','If no image is available, the original cover is used.'):''
-    const sourceHint=isLocal?xt('可同时保留原帖链接。'):
+    const sourceHint=custom.active?(autoSite.checked?xsWord('只读取公开信息和预览图，可手动修改。','Public details and thumbnails only. You can edit all fields.'):xsWord('可手填。勾选后记住此网站，联网读取公开信息和预览图。','Enter details manually or allow public previews for this site on this device.')):isLocal?xt('可同时保留原帖链接。'):
       site==='X'?xsWord('X 链接仅在本地识别，标题和作者可补填。','X links are parsed locally. Fill in the title and creator if needed.'):
       optBoxRef.checked&&xsAllowed?xsWord('粘贴链接后读取公开信息。','Public details are fetched when you paste a link.'):
       xsWord('可手动填写作品信息。','You can enter the details manually.')
     caption.textContent=[sourceHint,coverHint,view.data.useCos?xt('上传的新封面会通过 PicGo 保存。'):''].filter(Boolean).join(xsLang.startsWith('zh')?'':' ')
-    xsCardFace(card,{origin:origin.value,platform:!link.value.trim()&&local.active()?'本地文件':site,title:title.value.trim(),author:author.value.trim(),summary:summary.value.trim(),review:opinion.value.trim(),rating:rate(),serial:xsSerial(serial.value),category:kind.value},this.uri||(photoMode!=='none'&&site!=='老福特'&&orig?.cover?view.sourceFor?.(orig.cover):''))
+    xsCardFace(card,{customPlatform:custom.value(),origin:origin.value,platform:isLocal?'本地文件':site,title:title.value.trim(),author:author.value.trim(),summary:summary.value.trim(),review:opinion.value.trim(),rating:rate(),serial:xsSerial(serial.value),category:kind.value},this.uri||(photoMode!=='none'&&site!=='老福特'&&orig?.cover?view.sourceFor?.(orig.cover):''))
   }
   const select=name=>{
-    site=name;browse.hidden=!xsBrowseSites[site]
-    optBoxRef.parentElement.hidden=site==='X'
+    site=name;syncSite();browse.hidden=custom.active||!xsBrowseSites[site]
+    optBoxRef.parentElement.hidden=custom.active||site==='X'
     for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===site))
-    if(!kind.dataset.fixed)kind.value=local.kind()||({'B站':'视频','老福特':'小说','AO3':'小说'})[site]||'图片'
-    authorList.update({platform:site});paint()
+    if(!kind.dataset.fixed)kind.value=local.kind()||(custom.active?inferredKind||custom.category:({'B站':'视频','老福特':'小说','AO3':'小说'})[site])||'图片'
+    authorList.update({platform:site,customPlatform:custom.value()});paint()
   }
   const matchTitle=row=>{
     if(assigned)return
@@ -255,56 +329,117 @@ class CardAdd extends Modal{
     if(id){dest.value=currentId=id;dest.removeAttribute('aria-invalid');detected=true}
     else if(detected){dest.value=currentId='';detected=false}
   }
-  const stopLookup=()=>{
-    window.clearTimeout(this.waitMeta);this.lookup?.abort();this.lookup=null
+  const readerButton=button(customHost,xsWord('通过内嵌浏览器读取','Read in browser'),()=>{},'pt-browser-open')
+  readerButton.hidden=true
+  const offerBrowser=(row,live,host)=>{
+   const plan=xsBrowserPlan(row.url,host)
+   const needPhoto=()=>!photo&&!photoMode
+   const missing=()=>!title.value.trim()&&!title.dataset.manual||!author.value.trim()&&!author.dataset.manual||needPhoto()
+   const valid=key=>live()&&custom.active&&!saved&&xsAllowed&&xsPublicSites.has(host)&&customDomain()===host&&(key!=='needPhoto'||needPhoto())&&
+    (key!=='fill-title'||!title.value.trim())&&(key!=='fill-author'||!author.value.trim())&&(key!=='fill-photo'||needPhoto())&&
+    (key!=='pick-title'||!title.dataset.manual)&&(key!=='pick-author'||!author.dataset.manual)&&(key!=='pick-photo'||!['manual','none'].includes(photoMode))
+   if(!plan||plan.site!==host||!valid())return
+   refreshBrowser=()=>{readerButton.hidden=!valid()||!missing()}
+   refreshBrowser()
+   readerButton.onclick=()=>{
+    if(!valid()||this.reader||!missing())return
+    const apply=(data,picked=new Set())=>{
+     if(!valid())return false
+     const patch=xsBrowserMerge(data,{
+       title:picked.has('title')?'':title.value.trim(),author:picked.has('author')?'':author.value.trim(),
+       manualTitle:title.dataset.manual,manualAuthor:author.dataset.manual,
+       noPhoto:!needPhoto()&&!(picked.has('photo')&&photoMode==='auto')
+     })
+     if(!Object.keys(patch).length)return false
+     if(patch.title)title.value=patch.title
+     if(patch.author)author.value=patch.author
+     if(patch.photo){
+      if(this.uri)URL.revokeObjectURL(this.uri)
+      photo=patch.photo;photoMode='auto'
+      this.uri=URL.createObjectURL(new Blob([photo.bytes],{type:'image/jpeg'}))
+     }
+     matchTitle({title:title.value,author:author.value});paint()
+     readerButton.hidden=!missing()
+     hint.textContent=missing()?xsWord('已补全部分信息，还可以重试或手填。','Some details filled. Retry or fill in the rest manually.'):xsWord('已补齐，请核对后再保存。','Details filled. Review before saving.')
+     return true
+    }
+    this.reader=new XSBrowserRead(view.app,plan,valid,apply,()=>{this.reader=null})
+    this.reader.open()
+   }
+  }
+  const stopLookup=(keepDraft=false)=>{
+    this.reader?.close();refreshBrowser=null;readerButton.hidden=true;readerButton.onclick=null
+    window.clearTimeout(this.waitMeta);this.lookup?.abort();this.lookup=null;requested='';if(!keepDraft)inferredKind=''
     if(!saving)ok.disabled=false
-    if(photoMode==='auto'){
+    if(!keepDraft&&photoMode==='auto'){
       if(this.uri)URL.revokeObjectURL(this.uri)
       this.uri='';photo=null;photoMode=''
     }
   }
   const fetchCard=row=>{
-    stopLookup()
-    if(!bpAllowedEntry(row.platform,row.url))return
+    stopLookup(row.external===true)
+    const external=row.external===true,host=external&&customDomain()
+    if(external?(!host||!xsAllowed||!xsPublicSites.has(host)||xsCustomUrl(row.url)?.domain!==host):!bpAllowedEntry(row.platform,row.url))return
+    if(external)requested=row.url
     const c=this.lookup=new AbortController()
     const live=()=>this.lookup===c&&!this.closed&&!saving&&link.value===start
     const start=link.value
-    const auto=optBoxRef.checked
+    const auto=external?autoSite.checked:optBoxRef.checked
     matchTitle(row);paint()
     if(!auto)return
+    if(external&&!xsPublicPlan(row.url)){offerBrowser(row,live,host);return}
     if(!xsAllowed){if(xsDecision===null)xsAccess().then(ok=>{if(!ok){optBoxRef.checked=false;if(!this.closed)paint()}else if(live())fetchCard(row)});hint.textContent=xt('离线模式，可手动填写。');return}
     hint.textContent=xt('正在读取公开信息…');ok.disabled=true
     this.waitMeta=window.setTimeout(async()=>{
       if(!live())return
       const timeout=window.setTimeout(()=>c.abort(),15000)
       try{
-        const data=await bpEnrich(row,c.signal)
-        if(!live())return
-        if(!title.dataset.manual&&data.title)title.value=data.title
-        if(!author.dataset.manual&&data.author)author.value=data.author
+        const permitted=()=>!external||(xsAllowed&&xsPublicSites.has(host)&&customDomain()===host)
+        if(!permitted())return
+        const data=external?await xsPublicDetails(row.url,c.signal):await bpEnrich(row,c.signal)
+        if(!live()||!permitted())return
+        if(external&&data.category)inferredKind=data.category
+        if(!title.dataset.manual&&data.title&&(!external||!row.title&&!title.value.trim()))title.value=data.title
+        if(!author.dataset.manual&&data.author&&(!external||!row.author&&!author.value.trim()))author.value=data.author
         if(!kind.dataset.fixed&&data.category)kind.value=data.category
-        if(data.photo&&!['manual','none'].includes(photoMode)){
+        if(data.photo&&(!external||!photo)&&!['manual','none'].includes(photoMode)){
           photo=data.photo;photoMode='auto'
           this.uri=URL.createObjectURL(new Blob([photo.bytes]))
         }
         matchTitle(data);paint()
+        if(external&&!data.title&&!data.author&&!data.photo){hint.textContent=xsWord('自动补全未成功，可从网页点选或手填。','No public details found. Pick from the page or enter manually.');return}
         hint.textContent=[detected?xt('已匹配原作'):'',!title.value?xt('标题待补'):'',!author.value?(site==='AO3'?xt('匿名'):xt('作者待补')):'',photoMode==='none'?xt('不使用封面'):photoMode==='auto'?xt('已读取封面'):!photo?(site==='老福特'?xt('纯文字卡片'):xt('沿用原作封面')):''].filter(Boolean).join(' · ')
       }catch{if(live())hint.textContent=xt('未能补全，可手动填写。')}
-      finally{window.clearTimeout(timeout);if(live())ok.disabled=false}
+      finally{window.clearTimeout(timeout);if(live()){ok.disabled=false;if(external)offerBrowser(row,live,host)}}
     },480)
   }
   const optBoxRef=optBox(side,xsWord('自动补全公开信息','Fill in public details automatically'),xsDecision!==false)
   optBoxRef.onchange=()=>{if(!optBoxRef.checked){stopLookup();hint.textContent='';paint()}else if(!xsAllowed)xsAccess(true).then(ok=>{optBoxRef.checked=ok;if(!this.closed){if(ok)link.oninput();else paint()}});else link.oninput()}
-  title.oninput=()=>{title.dataset.manual=title.value?'1':'';matchTitle({});paint()}
-  author.oninput=()=>{author.dataset.manual=author.value||site==='AO3'?'1':'';paint()}
+  // A deliberately cleared field stays empty for this link, even when a late preview arrives.
+  let clearedFor=''
+  const manualValue=field=>{
+    if(field.value||field===author&&site==='AO3')return '1'
+    if(custom.active&&link.value.trim()){clearedFor=link.value;return 'empty'}
+    return ''
+  }
+  title.oninput=()=>{title.dataset.manual=manualValue(title);matchTitle({});paint()}
+  author.oninput=()=>{author.dataset.manual=manualValue(author);paint()}
   kind.onchange=()=>{kind.dataset.fixed='1';paint()}
   summary.oninput=opinion.oninput=paint
   link.oninput=()=>{
+    if(clearedFor&&clearedFor!==link.value){
+      for(const field of [title,author])if(field.dataset.manual==='empty')field.dataset.manual=''
+      clearedFor=''
+    }
     stopLookup();hint.textContent=''
     const likes=likesURL(link.value)
-    const d=likes?null:parse(link.value)
+    const standard=likes?null:parse(link.value)
+    const external=!likes&&!standard&&xsCustomUrl(link.value)
+    const d=standard||external
     // A duplicate is only a lookup. It must not change the draft platform or its default category.
     if(showSaved(d?.url))return
+    if(likes||standard)custom.hide()
+    else if(external)custom.open()
     if(likes){
       if(!title.dataset.manual)title.value=''
       if(!author.dataset.manual)author.value=''
@@ -312,13 +447,14 @@ class CardAdd extends Modal{
     }
     if(!title.dataset.manual)title.value=d?.title||local.name().slice(0,90)
     if(!author.dataset.manual)author.value=d?.author||''
-    select(d?fanSite(d):local.active()?'本地文件':site)
+    select(custom.active?custom.value()?.name||'其他':standard?fanSite(standard):local.active()?'本地文件':site)
     matchTitle({});paint()
-    if(d&&site!=='X')fetchCard({url:d.url,platform:site,title:d.title,author:d.author,serial:xsSerial(serial.value),category:kind.value,pasted:true})
+    if(external)maybeFetchCustom()
+    if(standard&&site!=='X')fetchCard({url:d.url,platform:site,title:d.title,author:d.author,serial:xsSerial(serial.value),category:kind.value,pasted:true})
   }
   select(site)
  }
- onClose(){this.closed=true;window.clearTimeout(this.waitMeta);this.lookup?.abort();if(this.uri)URL.revokeObjectURL(this.uri);this.contentEl.empty()}
+ onClose(){this.closed=true;this.reader?.close();xsPublicListeners.delete(this.siteChange);this.detachTemplate?.();window.clearTimeout(this.waitMeta);this.lookup?.abort();if(this.uri)URL.revokeObjectURL(this.uri);this.contentEl.empty()}
 }
 class CardView extends ItemView{
  constructor(leaf,plugin){super(leaf);this.navigation=true;this.plugin=plugin;this.loc=locations(plugin)}

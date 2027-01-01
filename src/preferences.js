@@ -5,18 +5,32 @@ import { TYPE, locations } from './desktop.js'
 import { choices } from './import-ui.js'
 import { Modal, Notice, button, element, header } from './legacy.js'
 import { xsLanguage, xsLanguageNames, xsSetLanguage, xt } from './locale.js'
-import { xsNetworkNotes, xsThemeMenu } from './manage.js'
+import { xsNetworkNotes, xsThemeMenu, xsWord } from './manage.js'
 import { xsLogoTMDB } from './official-tmdb.js'
 import { xsIssueText } from './storage.js'
 // Vault-local preferences. Obsidian API https://docs.obsidian.md/Reference/TypeScript+API/App
 // TMDB terms https://developer.themoviedb.org/docs/faq ; approved unmodified asset and attribution in SOURCES.md.
 const xsPrefsKey='xinshangshenghua.prefs.v1'
 let xsOwner=null,xsAllowed=false,xsDecision=null,xsPrompt=null
+// Device and vault local only. A JSON template cannot grant network access.
+const xsPublicSites=new Set()
+const xsPublicListeners=new Set()
+function xsNotifySites(){
+ for(const fn of [...xsPublicListeners])fn()
+}
+function xsSetPublicSite(domain,allow){
+ if(!domain)return
+ if(allow&&xsAllowed)xsPublicSites.add(domain)
+ else xsPublicSites.delete(domain)
+ xsNotifySites();xsRemember()
+}
 const xsOnlineGuests=new Set(),xsConnections=new Set()
 function xsBoot(plugin){
  xsOwner=plugin
  let p={}
  try{p=plugin.app.loadLocalStorage(xsPrefsKey)||{}}catch{ /* Missing local preference or closed resource. */ }
+ xsPublicSites.clear()
+ if(Array.isArray(p.publicSites))for(const host of p.publicSites)if(typeof host==='string'&&host.length<=253)xsPublicSites.add(host)
  xsTrustedImages.clear()
  if(Array.isArray(p.imageHosts))for(const h of p.imageHosts)if(typeof h==='string'&&xsPicHost(h))xsTrustedImages.add(h)
  xsDecision=typeof p.network==='boolean'?p.network:null
@@ -28,11 +42,12 @@ function xsBoot(plugin){
 function xsRemember(){
  try{
   if(typeof xsOwner?.app?.saveLocalStorage!=='function')throw Error('unsupported')
-  xsOwner.app.saveLocalStorage(xsPrefsKey,{imageHosts:[...xsTrustedImages],network:xsDecision,language:xsLanguage,look:xsOwner.xsLook})
+  xsOwner.app.saveLocalStorage(xsPrefsKey,{publicSites:[...xsPublicSites],imageHosts:[...xsTrustedImages],network:xsDecision,language:xsLanguage,look:xsOwner.xsLook})
  }catch{new Notice(xt('本次有效，无法保存本机偏好。'))}
 }
 function xsShutdownNet(){
  xsAllowed=false
+ xsNotifySites()
  for(const connection of [...xsConnections]){try{connection.destroy()}catch{ /* Missing local preference or closed resource. */ }}
  xsConnections.clear()
  for(const g of [...xsOnlineGuests]){try{g.remove()}catch{ /* Missing local preference or closed resource. */ }}
@@ -156,8 +171,13 @@ function xsConnectivityUI(root,plugin,tab){
   tab.display()
  },'xs-plain')
  element(root,'p','',xt('本地收藏和归档无需联网。联网用于浏览平台、查封面、补全链接和读取云端图片。'))
+ if(xsPublicSites.size){
+  const approved=element(root,'div','xs-pref-line')
+  element(approved,'span','',xsWord('自定义平台自动补全','Custom link auto-fill')+' · '+xsPublicSites.size)
+  button(approved,xsWord('清除授权','Clear permissions'),()=>{xsPublicSites.clear();xsNotifySites();xsRemember();tab.display()},'xs-plain')
+ }
  xsNetworkNotes(root)
  xsLocationNote(root,plugin,plugin.app.workspace.getLeavesOfType(TYPE)[0]?.view)
 }
 
-export { xsAccess, xsAllowed, xsAppearanceUI, xsBoot, xsConnectivityUI, xsCredits, xsDecision, xsGuardConnection, xsLocationNote, xsNeedAccess, xsNetAction, xsOwner, xsPathLabel, xsRemember, xsTrackGuest }
+export { xsPublicListeners, xsPublicSites, xsSetPublicSite, xsAccess, xsAllowed, xsAppearanceUI, xsBoot, xsConnectivityUI, xsCredits, xsDecision, xsGuardConnection, xsLocationNote, xsNeedAccess, xsNetAction, xsOwner, xsPathLabel, xsRemember, xsTrackGuest }

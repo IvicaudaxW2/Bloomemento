@@ -15,19 +15,23 @@ function xsSorted(items,order){
 }
 const xsSerialOptions=[['','进度未标'],['连载中','连载中'],['已完结','已完结']]
 function xsSerial(value){return xsSerialOptions.some(([k])=>k===value)?value:''}
+function xsOngoing(p){return p?.serial==='连载中'}
 function fanCategories(work,initial,active=()=>work.items){
   const kinds=['视频','图片','小说']
   for(const p of work.items){
     const fromImport=initial.get(p.id)
     if(!kinds.includes(p.category)&&kinds.includes(fromImport))p.category=fromImport
   }
-  let filter='',needle='',creator='',site='',series='',origin='',last=null
+  let filter='',needle='',creator='',site='',series='',origin='',last=null,ongoing=false
   const marked=new Set()
-  function entries(){
+  function entries(onlyOngoing=ongoing){
     const folders=xsSeriesHits(work,needle)
-    return active().filter(p=>(!origin||(xsOrigin(p.origin)||'unknown')===origin)&&(!series||(series==='-'?!p.seriesId:p.seriesId===series))&&(!site||fanSite(p)===site)&&(!creator||fanCredits(p).some(c=>c.id===creator))&&xsMatchesCard(p,needle,folders))
+    return active().filter(p=>(!onlyOngoing||xsOngoing(p))&&(!origin||(xsOrigin(p.origin)||'unknown')===origin)&&(!series||(series==='-'?!p.seriesId:p.seriesId===series))&&(!site||fanSite(p)===site)&&(!creator||fanCredits(p).some(c=>c.id===creator))&&xsMatchesCard(p,needle,folders))
   }
-  function visible(){return entries().filter(p=>!filter||p.category===filter)}
+  function inCategory(p){return !filter||p.category===filter}
+  function visible(){return entries().filter(inCategory)}
+  function ongoingCount(){return entries(true).filter(inCategory).length}
+  function byOngoing(on){ongoing=on===true;limit()}
   function stats(){
     const items=entries()
     return ['',...kinds].map(name=>name?items.filter(p=>p.category===name).length:items.length)
@@ -75,7 +79,8 @@ function fanCategories(work,initial,active=()=>work.items){
     filter=last.filter;last=null;marked.clear();return true
   }
   return {kinds,marked,select,byOrigin(value){origin=value==='unknown'?value:xsOrigin(value);limit()},get origin(){return origin},bySeries(id){series=id||'';limit()},get series(){return series},search,byCreator,byPlatform,get site(){return site},get creator(){return creator},visible,stats,toggle,selectAll,move,undo,
+    byOngoing,ongoingCount,get ongoing(){return ongoing},
     get filter(){return filter},get needle(){return needle},get canUndo(){return !!last}}
 }
 
-export { fanCategories, xsOrders, xsSerial, xsSerialOptions, xsSorted }
+export { fanCategories, xsOngoing, xsOrders, xsSerial, xsSerialOptions, xsSorted }

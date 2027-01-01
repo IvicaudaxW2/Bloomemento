@@ -13,6 +13,7 @@ function xsNetworkNotes(root){
  for(const [cn,en] of [
  ['输入作品名停顿约 1 秒，勾选自动搜索时会向所选来源发送名称与英文名。别名与 CP 标签需另勾选。','If auto-search is enabled, titles go to selected sources after a one-second pause. Aliases require another opt-in.'],
  ['影视使用 TVmaze 或 TMDB。勾选短喵后，自动搜索、点击搜索或批量补图会发送片名和英文名，不发送别名和 CP 标签。其他类型可向 Bangumi 发送名称与类型。链接补全会读取对应平台的公开页和图片。','Film and TV use TVmaze or TMDB. If selected, ShortMew receives titles for automatic, manual or batch searches, without aliases or pairing tags. Bangumi receives titles and media types. Link previews read public pages and images.'],
+ ['自定义平台按网站授权。自动补全只向该站及支持的预览服务请求作品信息和缩略图，不携带登录信息。主动打开内嵌网页时，页面还可能加载第三方资源。可在设置中清除授权。','Allow auto-fill per site. Automatic requests go to that site and supported preview services without login cookies. Pages you open in the embedded browser may also load third-party resources. Clear permissions in settings.'],
  ['内嵌浏览会连接对应平台，自动滚动需主动选择。联网时可加载腾讯云和已确认域名的封面。PicGo 上传另行开启。','Embedded pages connect to their platforms. Auto-scroll is opt-in. Cloud covers load online. PicGo uploads require separate approval.'],
  ['自动备份只读本机文件。导出云端原图或检测云图需要再勾选。关闭联网不会撤回已发出的请求。','Auto backups stay local. Cloud verification or export requires an explicit selection. Turning off access cannot recall previous requests.']
  ])element(d,'p','',xsWord(cn,en))

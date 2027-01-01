@@ -16,6 +16,8 @@ Follow Obsidian or select a language and background. After changing the language
 
 Enable network access to browse platforms, look up covers, complete links or load remote images. Expand the details to see what the plugin sends. PicGo uploads require a separate choice. This section also shows the current collection and cover paths.
 
+Allow custom auto-fill per site. It only contacts the site and supported preview services without login cookies. Embedded pages may load third-party resources. Choose **Clear permissions** to revoke custom auto-fill permissions.
+
 ## Backup and restore
 
 - **Move storage**　Export a backup first. Enter a folder relative to the vault, such as `Media/Library`. Check the destination, confirm the move, then reopen the collection. Old files remain in place.

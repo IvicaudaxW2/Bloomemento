@@ -4,7 +4,7 @@ import { XSYearbook, xsYearData, xsYearOrigins } from './yearbook.js'
 import { xsOriginLabel } from './origin.js'
 import { bmChronicle } from './memories.js'
 import { xsFace } from './binding.js'
-import { xsFanArt } from './authors.js'
+import { xsFanArt, xsSiteLabel } from './authors.js'
 import { XSAlbum } from './album.js'
 
 // All stories derive from dated, live works. No read history, tracking or extra requests.
@@ -29,7 +29,7 @@ class BMJournal extends Modal{
    im.onerror=()=>{const n=doc.createElement('span');n.className='bj-blank';n.textContent=fallback||t('暂无封面','No cover');im.replaceWith(n)}
    im.src=url;return im
   }
-  const cover=(p,r)=>image(p,xsFanArt(r.w,r.p),'',xt(r.site))
+  const cover=(p,r)=>image(p,xsFanArt(r.w,r.p),'',xsSiteLabel(r.site))
   const top=add(root,'header','bj-header'),year=add(top,'select','bj-select')
   year.setAttribute('aria-label',xt('回顾年份'))
   const now=new Date().getFullYear(),initial=xsYearData(view.data,now)
@@ -59,7 +59,7 @@ class BMJournal extends Modal{
     cover(row,r)
     const text=div(row,'')
     add(text,'strong','',r.p.title||xt(r.p.category||'其他'))
-    add(text,'small','',[r.w.title,byline(r),xt(r.site),date(r.d),r.p.rating?'★ '+r.p.rating/2:''].filter(Boolean).join(' · '))
+    add(text,'small','',[r.w.title,byline(r),xsSiteLabel(r.site),date(r.d),r.p.rating?'★ '+r.p.rating/2:''].filter(Boolean).join(' · '))
     if(r.p.review?.trim())add(text,'p','',r.p.review)
    }
   }
@@ -115,7 +115,7 @@ class BMJournal extends Modal{
    }
    for(const a of people.slice(offset,offset+5)){
     const row=btn(side,'',()=>inspect(a.name,a.rows),'bj-person');anchors.push(row)
-    add(row,'strong','',a.name);add(row,'small','',xt(a.site));add(row,'i');add(row,'em','',num(a.rows.length)+'  ›')
+    add(row,'strong','',a.name);add(row,'small','',xsSiteLabel(a.site));add(row,'i');add(row,'em','',num(a.rows.length)+'  ›')
    }
    const missing=rr.filter(r=>!r.credits.length)
    if(missing.length)btn(side,t('匿名或未署名','Uncredited')+' · '+missing.length,()=>inspect(book.title,missing),'bj-return')
@@ -157,7 +157,7 @@ class BMJournal extends Modal{
    }
    if(m.allYear.length){
     const a=m.allYear
-    lines.push([t('从年初到年末','January to December'),t('1 月和 12 月，都收藏了 ','In both months: ')+a.map(x=>x.name+' · '+xt(x.site)).join('、')+t(' 的作品。',''),[...new Set(a.flatMap(x=>x.rows))]])
+    lines.push([t('从年初到年末','January to December'),t('1 月和 12 月，都收藏了 ','In both months: ')+a.map(x=>x.name+' · '+xsSiteLabel(x.site)).join('、')+t(' 的作品。',''),[...new Set(a.flatMap(x=>x.rows))]])
    }
    for(const {a,first,second} of m.across){
     lines.push([t('在另一部原作里重逢','Across originals'),t(date(first.d)+' 在'+title(first.w)+'收藏了 '+a.name+' 的作品，'+date(second.d)+' 又在'+title(second.w)+'遇见了这位创作者。',a.name+' · '+date(first.d)+' '+first.w.title+' → '+date(second.d)+' '+second.w.title),a.rows])
@@ -177,7 +177,7 @@ class BMJournal extends Modal{
    const last=late.at(-1),batch=late.filter(r=>r.ord===last.ord),first=batch[0]
    const groups=m.group(batch,r=>r.time)
    const latest=groups.get(last.time)
-   const nightTitle=latest.length>1?t('一同存下了 '+num(latest.length),num(latest.length)+' saved together'):t('存下了'+(last.p.title?title(last.p):'一件作品'),'Saved '+(last.p.title||xt(last.site)))
+   const nightTitle=latest.length>1?t('一同存下了 '+num(latest.length),num(latest.length)+' saved together'):t('存下了'+(last.p.title?title(last.p):'一件作品'),'Saved '+(last.p.title||xsSiteLabel(last.site)))
    intro((cn?'凌晨 '+Number(last.time.slice(0,2))+' 点 '+last.time.slice(3)+' 分':last.time)+' · '+nightTitle,date(last.d)+t('，这天凌晨存下了 '+num(batch.length)+'作品，来自 '+size(batch)+' 部原作。',' · '+num(batch.length)+' across '+size(batch)+' originals.'))
    body.classList.toggle('bj-night-page',true)
    const pair=div(body,'bj-pair')
@@ -185,8 +185,8 @@ class BMJournal extends Modal{
    for(const r of groups.size>1?[first,last]:[last]){
     const rr=groups.get(r.time),b=btn(pair,'',()=>selectTime(r))
     cover(b,r)
-    const info=div(b,'');add(info,'em','',r.time);add(info,'strong','',rr.length>1?num(rr.length)+' · '+[...new Set(rr.map(x=>xt(x.site)))].join(' / '):r.p.title||xt(r.p.category))
-    add(info,'small','',rr.length>1?size(rr)+t(' 部原作',' originals'):byline(r)+' · '+xt(r.site))
+    const info=div(b,'');add(info,'em','',r.time);add(info,'strong','',rr.length>1?num(rr.length)+' · '+[...new Set(rr.map(x=>xsSiteLabel(x.site)))].join(' / '):r.p.title||xt(r.p.category))
+    add(info,'small','',rr.length>1?size(rr)+t(' 部原作',' originals'):byline(r)+' · '+xsSiteLabel(r.site))
     if(size(rr)===1)add(info,'small','',title(r.w))
    }
    const b=m.ranked(new Map([...m.group(batch,r=>r.w)].map(([w,items])=>[w,[...m.group(items,r=>r.time).values()]])))
@@ -203,7 +203,7 @@ class BMJournal extends Modal{
     const reading=div(story,'')
     add(reading,'h3','',t('凌晨存下的 '+novels.length+' 篇小说',novels.length+' stories after midnight'))
     if(novels.length>1&&size(novels)===1)add(reading,'p','',t('都来自','All from ')+title(novels[0].w))
-    for(const r of novels)btn(reading,(r.p.title||xt(r.site))+' · '+byline(r)+' ›',()=>inspect(r.p.title,[r]),'bj-return')
+    for(const r of novels)btn(reading,(r.p.title||xsSiteLabel(r.site))+' · '+byline(r)+' ›',()=>inspect(r.p.title,[r]),'bj-return')
    }
   }
   function daily(){
@@ -216,7 +216,7 @@ class BMJournal extends Modal{
     const row=btn(axis,'',()=>selectTime(rr[0]))
     pressed(row,key===time)
     add(row,'time','',key||t('未知','N/A'))
-    add(row,'span','',[...new Set(rr.map(r=>xt(r.site)))].join(' / '))
+    add(row,'span','',[...new Set(rr.map(r=>xsSiteLabel(r.site)))].join(' / '))
     const bar=add(row,'i');bar.style.setProperty('--bj-volume',rr.length/max*100+'%')
     add(row,'span','',num(rr.length))
     if(key===time)axis.scrollTop=row.offsetTop-axis.offsetTop-70
@@ -268,7 +268,7 @@ class BMJournal extends Modal{
     const b=btn(grid,'',()=>inspect(r.w.title,[r]))
     b.title=byline(r)+' · '+r.p.title;b.setAttribute('aria-label',b.title);cover(b,r)
    }
-   div(body,'bj-source',m.ranked(m.group(rows,r=>r.site)).map(([k,rs])=>xt(k)+' × '+rs.length).join('　'))
+   div(body,'bj-source',m.ranked(m.group(rows,r=>r.site)).map(([k,rs])=>xsSiteLabel(k)+' × '+rs.length).join('　'))
   }
   function again(){
    const repeat=[...m.authors.values()].filter(a=>a.rows.length>1).sort((a,b)=>b.rows.length-a.rows.length)
@@ -277,7 +277,7 @@ class BMJournal extends Modal{
    for(const a of repeat){
     const b=btn(grid,'',()=>inspect(a.name,a.rows)),stack=div(b,'bj-bundle')
     for(const r of a.rows.slice(0,3))cover(stack,r)
-    const info=div(b,'');add(info,'strong','',a.name);add(info,'small','',xt(a.site)+' · '+num(a.rows.length))
+    const info=div(b,'');add(info,'strong','',a.name);add(info,'small','',xsSiteLabel(a.site)+' · '+num(a.rows.length))
    }
   }
   function favorite(){
@@ -291,7 +291,7 @@ class BMJournal extends Modal{
    const info=div(layout,'')
    if(stars.length)add(info,'span','bj-gold','★★★★★')
    add(info,'h3','',r.p.title||r.w.title)
-   add(info,'p','',byline(r)+' · '+xt(r.site)+' · '+r.w.title)
+   add(info,'p','',byline(r)+' · '+xsSiteLabel(r.site)+' · '+r.w.title)
    if(r.p.review?.trim())add(info,'blockquote','',r.p.review)
    const strip=div(info,'bj-thumbnails')
    picks.forEach((v,i)=>{

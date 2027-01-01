@@ -7,8 +7,8 @@ import { bmSeason } from './memories.js'
 import { xsDevices, xsShape, xsFormatName, xsFormatsByMedium, xsMedium, xsObject } from './medium.js'
 import { xsFileField, xsFileError, xsFileMapped, xsOpenFile } from './local-files.js'
 import { XSAlbum, xsAlbumFanLimit } from './album.js'
-import { authorChoices, authorGroups, fanByline, fanCredits, fanSite, matchesLibrary, prepareMove, xsFanArt, xsBylineMatch, xsMatchesCard, xsSeriesHits, xsSearchText } from './authors.js'
-import { fanCategories, xsOrders, xsSorted } from './categories.js'
+import { authorChoices, authorGroups, fanByline, fanCredits, fanSite, matchesLibrary, prepareMove, xsFanArt, xsBylineMatch, xsMatchesCard, xsSeriesHits, xsSearchText, xsCardTemplate, xsSiteLabel } from './authors.js'
+import { fanCategories, xsOngoing, xsOrders, xsSorted } from './categories.js'
 import { collectionBin } from './collection-bin.js'
 import { withCover } from './cos.js'
 import { XSCoverBatch } from './cover-ui.js'
@@ -19,11 +19,12 @@ import { xsFolderDrop } from './folder-drop.js'
 import { choices, workChoices } from './import-ui.js'
 import { xsInlineRating } from './inline-score.js'
 import { initialCategories, key, norm, parse } from './legacy.js'
+import { xsCustomParse } from './custom-links.js'
 import { dossier, likesURL, xsMatchText } from './likes-flow.js'
 import { xsLang, xsLocalRoot, xsUnits, xt } from './locale.js'
 import { xsWord } from './manage.js'
 import { xsDuplicate, xsReadPhoto } from './original.js'
-import { xsCardFace, xsSkins, xsSmallPhoto, xsSourceMark } from './platforms.js'
+import { xsSerialIcon, xsCardFace, xsSkins, xsSmallPhoto, xsSourceMark } from './platforms.js'
 import { xsSeriesUI } from './series.js'
 import { glint, lettering, queen } from './signature.js'
 // 自编的共享卡片界面。来源、图片署名与官方文档在本项目的 README.md。
@@ -54,6 +55,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     n.type='button';n.onclick=click;return n
   }
   const paths={
+
     photo:'M3 4H21V20H3ZM3 16L9 10L14 15L17 12L21 16M16 8a1 1 0 1 1-2 0a1 1 0 1 1 2 0',
     novel:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
     spines:'M4 3v18M9 3v18M14 4l5 16M2 21h20',
@@ -289,7 +291,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     const groups=authorGroups(bin),filters=div('xc-tools'),q=el('input')
     q.type='search';q.placeholder=say('搜作者、作品或概述','Search creators, works or summaries');q.title=say('搜创作者、作品、系列或概述。多个线索用空格隔开','Search creators, works, series or summaries. Separate clues with spaces');q.setAttribute('aria-label',q.title)
     const sites=[...new Set(groups.map(g=>g.site))]
-    const site=choices(el('select'),[['',xt('全部平台')],...sites.map(x=>[x,xt(x)])],'')
+    const site=choices(el('select'),[['',xt('全部平台')],...sites.map(x=>[x,xsSiteLabel(x)])],'')
     site.setAttribute('aria-label',xt('作者平台'))
     const close=named('close',xt('关闭作者簿'),()=>ask.close())
     filters.append(q,site,close)
@@ -299,7 +301,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
      const term=norm(q.value).normalize('NFKC').toLowerCase()
      const folders=new Map(bin.live().map(w=>[w,xsSeriesHits(w,term)]))
      const shown=groups.filter(g=>!site.value||site.value===g.site).map(g=>{
-       if(!term||xsBylineMatch(creditLabel(g),term)||xsSearchText(g.site).includes(term)||xsSearchText(xt(g.site)).includes(term))return g
+       if(!term||xsBylineMatch(creditLabel(g),term)||xsSearchText(g.site).includes(term)||xsSearchText(xsSiteLabel(g.site)).includes(term))return g
        const entries=g.entries.filter(({w,p})=>[w.title,dossier(w).englishTitle].some(s=>xsSearchText(s).includes(term))||xsMatchesCard(p,term,folders.get(w)))
        return {...g,entries}
      }).filter(g=>g.entries.length)
@@ -309,7 +311,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
      if(!shown.length)list.append(div('xc-quiet',groups.length?xt('没有匹配的作者或作品'):xt('添加作品后，署名会出现在这里。')))
      for(const g of shown){
        const box=el('details','xc-group'),head=el('summary')
-       head.append(el('span','xc-name',creditLabel(g)),el('span','xc-site',xt(g.site)),el('span','xc-count',xsUnits(g.entries.length,' 篇')))
+       head.append(el('span','xc-name',creditLabel(g)),el('span','xc-site',xsSiteLabel(g.site)),el('span','xc-count',xsUnits(g.entries.length,' 篇')))
        box.append(head)
        box.open=!!term||shown.length<=4||g===shown[0]
        for(const {w,p} of g.entries){
@@ -442,7 +444,12 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     disc.append(image(w.cover,'','cv-art'));bed.append(disc)
     return bed
   }
-  let query='',pendingSearch=null,mode='ticket'
+  let query='',pendingSearch=null,mode='ticket',homeOngoing=false
+  function ongoingFilter(cls,click){
+    const b=btn('bm-ongoing-only '+cls,'',click)
+    b.append(xsSerialIcon(b),el('span','',xt('连载中')),el('small'))
+    return b
+  }
   const smallCount=n=>String(n).padStart(2,'0')
   const pref='xinshang.card.mode.v3',fanPref='xinshang.card.display'
   let deck=false
@@ -570,7 +577,8 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         if(app.isConnected)show()
       })
     })
-    tools.append(medium,sortField('works',()=>show()),fit,...(gaps?[btn('xc-authors',xt('补齐封面 · ')+gaps,()=>new XSCoverBatch(bridge.view).open())]:[]),authors,recent,remove)
+    const ongoing=ongoingFilter('bm-home-ongoing',()=>{homeOngoing=!homeOngoing;selected.clear();show()})
+    tools.append(ongoing,medium,sortField('works',()=>show()),fit,...(gaps?[btn('xc-authors',xt('补齐封面 · ')+gaps,()=>new XSCoverBatch(bridge.view).open())]:[]),authors,recent,remove)
     const spotlight=bmSeason(new Date()),chinese=xsLang.startsWith('zh')
     const openYear=y=>new BMJournal(bridge.view,y).open()
     const more=btn('xc-authors bj-more','•••',()=>{menu.hidden=!menu.hidden;more.setAttribute('aria-expanded',String(!menu.hidden))})
@@ -607,14 +615,27 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     }
     function show(){
       const term=xsSearchText(query),hits=new Map()
+      let totalOngoing=0
+      const byTitle=new Set()
       const works=xsSorted(bin.live().filter(w=>{
         if(medium.value&&valueOf(w)!==medium.value)return false
-        if(!term)return true
-        const folders=xsSeriesHits(w,term)
-        const count=bin.live(w).filter(p=>xsMatchesCard(p,term,folders)).length
-        if(count)hits.set(w,count)
-        return count||matchesLibrary(w,[],term)||(w.medium&&xsFormatName(w).toLowerCase().includes(term))
+        const folders=term?xsSeriesHits(w,term):null
+        const matchWork=!term||matchesLibrary(w,[],term)||(w.medium&&xsFormatName(w).toLowerCase().includes(term))
+        let count=0,serialCount=0
+        for(const p of bin.live(w)){
+          const hit=term&&xsMatchesCard(p,term,folders)
+          if(xsOngoing(p)&&(matchWork||hit))serialCount++
+          if(hit&&(!homeOngoing||xsOngoing(p)))count++
+        }
+        if(matchWork)byTitle.add(w)
+        totalOngoing+=serialCount
+        if(homeOngoing&&!serialCount)return false
+        if(count||homeOngoing)hits.set(w,homeOngoing?serialCount:count)
+        return count||matchWork
       }),sortBy.works)
+      ongoing.hidden=removing||(!totalOngoing&&!homeOngoing)
+      ongoing.setAttribute('aria-pressed',String(homeOngoing))
+      ongoing.lastChild.textContent=totalOngoing
       fit.hidden=mode==='spine'||removing||!bridge.view||!works.some(w=>w.cover)
       authors.hidden=removing
       watchObjects?.disconnect()
@@ -624,7 +645,8 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       action.hidden=!removing;grid.classList.toggle('cv-picking',removing)
       subject.textContent=term?xt('搜索结果'):xt('我的收藏')
       stats.textContent=xsUnits(works.length,' 部原作　·　')+(works.some(w=>xsHasOfficial(bin.live(w)))?countOf(works)+say(' 件收藏',' saved'):xsUnits(countOf(works),' 件衍生作品'))
-      if(hits.size&&!removing){
+      if(homeOngoing&&!removing)stats.textContent=xsUnits(works.length,' 部原作　·　')+xt('连载中')+' '+totalOngoing
+      else if(hits.size&&!removing){
         const matched=[...hits.values()].reduce((sum,n)=>sum+n,0)
         stats.textContent=xsUnits(works.length,' 部原作　·　')+say('命中 '+matched+' 件收藏',matched+(matched===1?' matching item':' matching items'))
       }
@@ -638,7 +660,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         const index=data.works.indexOf(w)
         const b=(mode==='spine'?spine:ticket)(w,index,()=>{
           if(!removing){
-            pendingSearch=term?{id:w.id,text:query.trim()}:null
+            pendingSearch={id:w.id,text:homeOngoing&&byTitle.has(w)?'':query.trim(),ongoing:homeOngoing}
             homeTop=page.scrollTop;railLeft=shelf.scrollLeft
             if(bridge.navigate)bridge.navigate(w.id)
             else openWork(w)
@@ -677,15 +699,15 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       }
       sync()
       if(!works.length){
-        const empty=div('cv-empty',term||medium.value?xt('没有符合条件的原作。'):xt('暂无原作，可从「最近删除」恢复。'))
-        if(!term&&!medium.value&&recent.hidden&&bridge.add){
+        const empty=div('cv-empty',homeOngoing?say('没有符合条件的连载作品','No ongoing works match'):term||medium.value?xt('没有符合条件的原作。'):xt('暂无原作，可从「最近删除」恢复。'))
+        if(!homeOngoing&&!term&&!medium.value&&recent.hidden&&bridge.add){
           empty.classList.add('bm-welcome')
           empty.replaceChildren(el('strong','',say('把同一部原作的图、文和剪辑放在一起','Keep art, stories and edits together by original')),
             el('span','',say('先选一部喜欢的原作，再贴链接或关联本地文件。','Start with an original. Then add a link or a local file.')),
             btn('bm-begin',say('收藏第一篇','Save your first item'),()=>bridge.add(null)))
           if(bridge.likes)empty.append(btn('bm-import',say('已有收藏？批量导入','Import existing favorites'),()=>bridge.likes('')))
         }
-        if(term||medium.value)empty.append(btn('bm-reset',xt('清除筛选'),()=>{query=q.value='';sortBy.medium=medium.value='';show()}))
+        if(term||medium.value||homeOngoing)empty.append(btn('bm-reset',xt('清除筛选'),()=>{query=q.value='';sortBy.medium=medium.value='';homeOngoing=false;show()}))
         grid.append(empty)
       }
     }
@@ -810,6 +832,8 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     const model=groups.get(w),selected=model.marked
     model.bySeries('');model.search('');model.byOrigin('');model.byPlatform('');model.byCreator(creator);selected.clear()
     const term=pendingSearch?.id===w.id?pendingSearch.text:''
+    model.byOngoing(pendingSearch?.id===w.id&&pendingSearch.ongoing)
+    if(model.ongoing)model.select('')
     pendingSearch=null
     if(term&&!creator&&!focusPost){
       model.select('');model.search(term)
@@ -845,7 +869,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     }
     origin.before(sortField('cards',()=>render()))
     row.append(layout,btn('xc-authors',xt('多图分享'),()=>new XSAlbum(bridge.view,w,
-      model.origin||model.filter||model.series||model.needle||model.creator||model.site
+      model.ongoing||model.origin||model.filter||model.series||model.needle||model.creator||model.site
         ?xsSorted(model.visible(),'high').slice(0,xsAlbumFanLimit):null).open()),manager,direct)
     if(bridge.add)row.append(btn('cv-new-fan',xt('＋ 添加作品'),()=>bridge.add(w)))
     manager.hidden=direct.hidden=!bin.live(w).length
@@ -854,6 +878,17 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       const b=btn('cv-filter','',()=>{model.select(kind);render()})
       b.append(el('span','',xt(kind)||xt('全部')),el('small'));tabs.append(b);return b
     })
+    const ongoing=ongoingFilter('bm-ongoing-filter',()=>{
+      model.byOngoing(!model.ongoing)
+      selected.clear();notice.hidden=true;render()
+    })
+    function syncOngoing(){
+      ongoing.setAttribute('aria-pressed',String(model.ongoing))
+      const count=model.ongoingCount()
+      ongoing.lastChild.textContent=count
+      ongoing.hidden=!count&&!model.ongoing
+    }
+    tabs.after(ongoing)
     const bulk=btn('cv-all',xt('全选'),()=>{model.selectAll();syncBatch()})
     const total=el('span','cv-chosen'),destinations=model.kinds.map(kind=>{
       const b=btn('cv-assign',xt(kind),()=>{
@@ -873,7 +908,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     refine.setAttribute('aria-expanded',String(body.classList.contains('bm-filters-visible')))
     refine.setAttribute('aria-controls','bm-filters-'+(++seq))
     platform.parentElement.id=refine.getAttribute('aria-controls')
-    tabs.after(refine)
+    ongoing.after(refine)
     const series=xsSeriesUI({w,bin,model,root:seriesBar,collection:body,ask,showAsk,commit,controls:batch,
       thumb:src=>image(src,'','sf-thumb'),
       created:(id,name)=>{
@@ -886,7 +921,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       assign:id=>{model.bySeries(id);selected.clear();notice.hidden=true;render()},
       refresh:id=>{
         search.value='';model.search('');model.byPlatform('');model.byCreator('');model.byOrigin('');model.select('')
-        model.bySeries(id);notice.hidden=true;setManage(false)
+        model.byOngoing(false);model.bySeries(id);notice.hidden=true;setManage(false)
       }})
     const transfer=btn('sf-transfer',xt('移动到其他原作'),()=>moveOriginal(w,model.visible().filter(p=>selected.has(p))))
     const shareMany=btn('xs-share-many',xt('分享所选'),()=>{
@@ -972,7 +1007,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       const countsBySite=new Map()
       for(const post of bin.live(w))countsBySite.set(fanSite(post),(countsBySite.get(fanSite(post))||0)+1)
       if(!countsBySite.has(model.site))model.byPlatform('')
-      choices(platform,[['',xt('全部平台')],...[...countsBySite].map(([key,n])=>[key,xt(key)+' · '+n])],model.site)
+      choices(platform,[['',xt('全部平台')],...[...countsBySite].map(([key,n])=>[key,xsSiteLabel(key)+' · '+n])],model.site)
       platform.classList.toggle('has-writer',!!model.site)
       choices(origin,[['',say('全部性质','All origins')],...xsOriginChoices().map(([k,v])=>[k||'unknown',v])],model.origin)
       origin.title=origin.selectedOptions[0]?.textContent||''
@@ -982,10 +1017,11 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       refine.textContent=say('筛选','Filters')+(n?' · '+n:'')
       const authors=authorGroups(bin,w).filter(a=>!model.site||a.site===model.site)
       if(model.creator&&!authors.some(g=>g.id===model.creator))model.byCreator('')
-      choices(person,[['',xt('全部作者')],...authors.map(g=>[g.id,creditLabel(g)+' · '+xt(g.site)+' ('+g.entries.length+')'])],model.creator)
+      choices(person,[['',xt('全部作者')],...authors.map(g=>[g.id,creditLabel(g)+' · '+xsSiteLabel(g.site)+' ('+g.entries.length+')'])],model.creator)
       person.title=person.selectedOptions[0]?.textContent||xt('全部作者')
       person.classList.toggle('has-writer',!!model.creator)
       const items=model.visible(),counts=model.stats()
+      syncOngoing()
       chips.forEach((b,i)=>{
         const kind=model.kinds[i-1]||''
         b.lastChild.textContent=counts[i]
@@ -1009,6 +1045,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         card.classList.add('pf-card');card.dataset.entry=p.id
         const photo=xsFanArt(w,p)
         const sheet=xsCardFace(card,p,photo?imageURL(photo):'')
+        if(xsOngoing(p))card.setAttribute('aria-label',card.getAttribute('aria-label')+' · '+xt('连载中'))
         if(!managing&&p.localRef){
           const mapped=xsFileMapped(bridge.view?.app,p.localRef)
           const open=el('span',mapped?'xs-file-jump':'xs-file-relink',mapped?xt('打开文件')+' ↗':xsWord('重新关联','Relink'))
@@ -1049,9 +1086,9 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       }
       grid.replaceChildren(fragment)
       if(!items.length){
-        const empty=div('cv-empty',model.origin?say('没有符合筛选条件的作品','No works match these filters'):model.needle?xt('没找到匹配的衍生作品'):model.filter?xt('还没有收藏')+(xsLang.startsWith('zh')?'':' · ')+xt(model.filter):model.series?xt('这个分组中没有匹配的衍生作品'):xt('还没有收藏衍生作品'))
-        if(model.needle||model.filter||model.creator||model.site||model.series||model.origin)empty.append(btn('cv-back-all',xt('查看全部'),()=>{
-          search.value='';model.bySeries('');model.search('');model.byCreator('');model.byPlatform('');model.byOrigin('');model.select('');render()
+        const empty=div('cv-empty',model.ongoing?say('当前筛选下没有连载中的作品。','No ongoing works match these filters.'):model.origin?say('没有符合筛选条件的作品','No works match these filters'):model.needle?xt('没找到匹配的衍生作品'):model.filter?xt('还没有收藏')+(xsLang.startsWith('zh')?'':' · ')+xt(model.filter):model.series?xt('这个分组中没有匹配的衍生作品'):xt('还没有收藏衍生作品'))
+        if(model.ongoing||model.needle||model.filter||model.creator||model.site||model.series||model.origin)empty.append(btn('cv-back-all',xt('查看全部'),()=>{
+          search.value='';model.byOngoing(false);model.bySeries('');model.search('');model.byCreator('');model.byPlatform('');model.byOrigin('');model.select('');render()
         }))
         grid.append(empty)
       }
@@ -1129,17 +1166,27 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
     if(idx<0)return
     function step(by){
       if(panel.querySelector('.xf-edit')||idx+by<0||idx+by>=entries.length)return
-      idx+=by;draw()
+      const target=entries[idx+by]
+      if(model.ongoing&&!xsOngoing(entries[idx])){
+        entries=model.visible()
+        idx=entries.indexOf(target)
+        if(idx<0){exit();return}
+      }else idx+=by
+      draw()
     }
     const exit=()=>{if(!modal.inert)modal.close()}
     function draw(){
       const p=entries[idx]
       const art=xsFanArt(w,p),figure=art?frame({...p,cover:art}):null,body=div('cv-story'),top=div('cv-reader-top')
-      body.dataset.skin=xsSkins[fanSite(p)][0]
+      const template=xsCardTemplate(p)
+      const readPost=text=>parse(text)||xsCustomParse(text,[template,...(Array.isArray(data.platformTemplates)?data.platformTemplates:[])])
+      body.dataset.skin=template?'custom':xsSkins[fanSite(p)][0]
+      if(template)body.style.setProperty('--pt-ink',template.color)
       const close=named('close',xt('关闭卡片'),exit)
       top.append(el('span','',w.title),close)
       const foot=div('cv-footer'),link=el('a','cv-link',xt('查看原帖'))
-      if(/^https:\/\/x\.com\/[a-zA-Z0-9_]+\/status\/\d+$/.test(p.url)||bridge.isSource?.(p.url)){
+      if(/^https:\/\/x\.com\/[a-zA-Z0-9_]+\/status\/\d+$/.test(p.url)||bridge.isSource?.(p.url)||(template&&p.url&&xsCustomParse(p.url,[template])?.url===p.url)){
+        if(template){link.title=template.domain;link.textContent+=' · '+template.domain}
         link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';link.append(icon('external'));foot.append(link)
       }
       const linkFile=btn('xs-file-link',p.localRef?xsWord('在本机重新关联','Relink on this device'):xt('关联本地文件'),()=>{
@@ -1186,7 +1233,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         nature.setAttribute('aria-label',say('作品性质','Work origin'))
         const select=choices(el('select'),workChoices(data),w.id);select.setAttribute('aria-label',xt('所属原作'))
         const url=el('input');url.value=p.url||'';url.setAttribute('aria-label',xt('原帖链接'))
-        url.oninput=()=>options.update({url:parse(url.value)?.url||'',platform:fanSite(p)})
+        url.oninput=()=>options.update(readPost(url.value)||{platform:fanSite(p),customPlatform:template})
         const summary=el('textarea');summary.value=p.summary||'';summary.setAttribute('aria-label',xt('内容概述'))
         const cover=div('xp-art'),preview=el('img'),tip=div('xp-message')
         preview.hidden=true;cover.append(preview)
@@ -1212,8 +1259,8 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
         const submit=btn('cv-done',xt('保存'),async()=>{
           const to=bin.live().find(t=>t.id===select.value)
           if(!to||!title.value.trim()){title.focus();return}
-          const address=url.value.trim()?parse(url.value.trim()):{url:''},index=w.items.indexOf(p)
-          if(!address||(address.url&&!bridge.isSource(address.url))||likesURL(address.url)){tip.textContent=xt('请填写支持的 HTTPS 原帖链接。');url.focus();return}
+          const address=url.value.trim()?readPost(url.value.trim()):{url:'',customPlatform:template},index=w.items.indexOf(p)
+          if(!address||(address.url&&!address.customPlatform&&!bridge.isSource(address.url))||likesURL(address.url)){tip.textContent=xt('请填写支持的 HTTPS 原帖链接。');url.focus();return}
           if(index<0||to!==w&&to.items.some(x=>x.id===p.id)||xsDuplicate(data,p,address.url)){tip.textContent=xt('该链接已收藏，请检查最近删除。');return}
           submit.disabled=true;modal.inert=true
           try{
@@ -1228,12 +1275,14 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
            else if(address.url!==row.url)delete row.matchReason
            if(noCover||photo)delete row.keepFanArt
            if(noCover||photo||address.url!==row.url)delete row.pendingPic
-           row.platform=address.url?fanSite(address):local.active()?'本地文件':fanSite(p)==='本地文件'?'其他':fanSite(p);row.url=address.url
+           if(address.customPlatform)row.customPlatform=address.customPlatform
+           else delete row.customPlatform
+           row.platform=address.customPlatform?.name||(address.url?fanSite(address):local.active()?'本地文件':fanSite(p)==='本地文件'?'其他':fanSite(p));row.url=address.url
            if(to!==w){src.items.splice(index,1);dst.items.push(row)}
            await local.save(row,next,()=>persist(JSON.stringify(next,null,2)))
            if(next.waitingCos)data.waitingCos=next.waitingCos
            if(next.coverLocations)data.coverLocations=next.coverLocations
-           delete p.keepFanArt;delete p.matchReason;delete p.pendingPic;delete p.localRef;delete p.origin;Object.assign(p,row)
+           delete p.keepFanArt;delete p.matchReason;delete p.pendingPic;delete p.localRef;delete p.origin;delete p.customPlatform;Object.assign(p,row)
            if(to===w){changed(false);entries=model.visible();if(!entries.includes(p))entries=[p];idx=entries.indexOf(p);draw()}else{delete p.matchReason;delete p.seriesId;w.items.splice(index,1);to.items.push(p);modal.onclose=null;modal.close();panel.replaceChildren();groups.get(to).select('');openWork(to)}
           }catch(e){submit.disabled=false;tip.textContent=xsFileError(e)||xt('请检查存档')}finally{modal.inert=false}
         })
@@ -1253,7 +1302,7 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       })
       edit.prepend(icon('pen'));top.insertBefore(edit,close)
       const credits=div('xc-byline')
-      xsSourceMark(credits,fanSite(p))
+      xsSourceMark(credits,fanSite(p),template)
       if(xsOriginLabel(p.origin))credits.append(el('span','bm-origin',xsOriginLabel(p.origin)))
       for(const author of fanCredits(p))credits.append(btn('xc-jump',creditLabel(author),()=>{
         if(author.missing){edit.click();body.querySelector('[data-field=author]')?.focus();return}
@@ -1267,16 +1316,22 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       progress.append(el('span','cv-label',xt('连载状态')))
       for(const value of ['连载中','已完结']){
         const toggle=btn('cv-assign',xt(value),()=>{
-          p.serial=p.serial===value?'':value;mark();changed(false)
-          for(const b of progress.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.serial===p.serial))
+          p.serial=p.serial===value?'':value;mark();syncPosition();changed(false)
+          for(const b of progress.querySelectorAll('button[data-serial]'))b.setAttribute('aria-pressed',String(b.dataset.serial===p.serial))
         })
         toggle.dataset.serial=value;toggle.setAttribute('aria-pressed',String(value===p.serial));progress.append(toggle)
       }
+      const position=el('span')
+      function syncPosition(){
+        position.textContent=model.ongoing&&!xsOngoing(p)?xt(p.serial||'进度未标'):smallCount(idx+1)+' / '+smallCount(entries.length)
+      }
+      syncPosition()
+
       body.append(picker,progress,review(p,false),foot)
       const controls=div('cv-turn')
       const prev=named('back',xt('上一张'),()=>step(-1)),next=named('next',xt('下一张'),()=>step(1))
       prev.disabled=idx===0;next.disabled=idx===entries.length-1
-      controls.append(prev,el('span','',smallCount(idx+1)+' / '+smallCount(entries.length)),next)
+      controls.append(prev,position,next)
       panel.classList.remove('cv-editing','cv-small-photo')
       modal.classList.toggle('xd-text-only',!figure)
       panel.classList.toggle('xd-text',!figure)
@@ -1295,7 +1350,11 @@ function shelfUI(root, data, imageURL, persist,bridge={}) {
       else if(!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
     }
     modal.onclick=e=>{if(e.target===modal)exit()}
-    modal.onclose=()=>{panel.replaceChildren();finish(entries[idx])}
+    modal.onclose=()=>{
+      panel.replaceChildren()
+      const p=entries[idx]
+      finish(model.ongoing&&!xsOngoing(p)?entries[idx+1]||entries[idx-1]||p:p)
+    }
     draw();modal.showModal()
   }
   const backKey=e=>{

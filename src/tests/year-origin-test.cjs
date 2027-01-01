@@ -23,7 +23,7 @@ function fixture(lang='zh'){
  class Modal{constructor(){this.modalEl=this.contentEl=element()}}
  const button=(p,label,click,c)=>Object.assign(element(p,'button',c,label),{click})
  const group=(rows,key)=>{const m=new Map();for(const r of rows){const k=key(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return m}
- const env={URL,xsOriginLabel,xsHasOfficial,xsWord,xsLang:lang,xt:s=>s,wordList:()=>[],norm:s=>String(s||'').trim(),
+ const env={URL,xsSiteLabel:s=>s,xsOriginLabel,xsHasOfficial,xsWord,xsLang:lang,xt:s=>s,wordList:()=>[],norm:s=>String(s||'').trim(),
    stars:n=>n?'★'.repeat(n/2):'',fanSite:p=>p.platform,fanByline:p=>p.author,fanCredits:()=>[],xsFormatName:()=>'',
    xsFanArt:()=>'',xsMediaForm:()=>({}),Modal,element,button,header:m=>m.contentEl,activeDocument:doc,
    collectionBin:data=>({live:w=>w?data:[work]}),
@@ -99,9 +99,26 @@ test('Sharing a note keeps its address, excluding personal parameters from gener
  assert.ok(send('https://x.com/demo/status/123?s=20&t=DEMO').endsWith('/status/123'))
  assert.ok(send('https://www.lofter.com/front/blog/collection/share?collectionId=123&incantation=DEMO').endsWith('collectionId=123'))
  assert.ok(send('https://example.net/watch?p=123#alpha').endsWith('?p=123#alpha'))
+ const extra={...old,platform:'pixiv',customPlatform:{name:'pixiv'},url:'https://example.net/post?id=345&key=secret#token'}
+ assert.ok(x.xsPostText(work,[extra],2026,true,'').endsWith('/post?id=345'))
+ assert.equal(extra.url,'https://example.net/post?id=345&key=secret#token')
  assert.equal(JSON.stringify(data),raw)
  assert.match(send('https://xhslink.com/o/abc?share_user_id=EXAMPLE&xsec_token=DEMO'),/https:\/\/xhslink.com\/o\/abc$/)
  assert.doesNotMatch(send('https://www.rednote.com/explore/0123456789abcdef01234567?XSEC_TOKEN=DEMO'),/DEMO/)
  assert.doesNotMatch(send('https://www.xiaohongshu.com/user/profile/user/0123456789abcdef01234567?xsec_token=DEMO'),/DEMO/)
  assert.ok(send('https://archiveofourown.org/works/123/chapters/345#endnotes').includes('#endnotes'))
+})
+
+test('Custom shares keep public video and episode IDs without private parameters',()=>{
+ const x=fixture()
+ const copy=(url,links=true)=>x.xsPostText(work,[{...old,platform:'Custom',customPlatform:{name:'Custom'},url}],2026,links,'')
+ for(const id of ['A1234567890','B1234567890','cD1_f-GH234']){
+   const url='https://www.youtube.com/watch?v='+id
+   assert.ok(copy(url+'&list=private&si=personal#more').endsWith(url))
+   assert.doesNotMatch(copy(url,false),/https?:/)
+ }
+ for(const u of ['https://lookalike.org/watch?v=A1234567890','https://youtube.com/other?v=A1234567890','https://youtube.com/watch?v=A1234567890&v=B1234567890','https://www.youtube.com/watch?v=BAD'])assert.doesNotMatch(copy(u),/v=/)
+ const comic='https://www.webtoons.com/en/romance/demo/viewer?title_no=1320&episode_no=23'
+ assert.ok(copy(comic+'&share_id=private#more').endsWith(comic))
+ assert.doesNotMatch(copy('https://example.org/post?title_no=1234'),/title_no/)
 })
